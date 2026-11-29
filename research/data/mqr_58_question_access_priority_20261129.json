@@ -1,0 +1,71 @@
+{
+  "date": "2026-11-29 KST",
+  "candidatePhase": "5.8",
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "choices": [
+    {
+      "id": "unified question-directed access model",
+      "score": [
+        0.99,
+        0.99,
+        0.94,
+        0.99,
+        0.93
+      ],
+      "decision": "execute",
+      "reason": "synthesize measurement, causal and open-support results into executable core; compare prior DRD"
+    },
+    {
+      "id": "external calibration application",
+      "score": [
+        0.99,
+        0.99,
+        0.88,
+        0.98,
+        0.91
+      ],
+      "decision": "embed as one witness; empirical calibration remains open"
+    },
+    {
+      "id": "repeat sensitivity simulations",
+      "score": [
+        0.43,
+        0.31,
+        0.99,
+        0.24,
+        0.74
+      ],
+      "decision": "defer"
+    },
+    {
+      "id": "independent historical concept formation",
+      "score": [
+        0.99,
+        0.95,
+        0.81,
+        0.98,
+        0.85
+      ],
+      "decision": "retain"
+    }
+  ],
+  "protocol": {
+    "model": "finite worlds; deterministic non-disturbing probes; overlapping valid-answer regions; positive cost, monotone world-independent capability acquisitions; exact DP over (world subset,capabilities); expected and worst case costs",
+    "tests": [
+      "overlap triple obstruction",
+      "zero-information prerequisite",
+      "conditional access acquisition",
+      "same proxy covariance with differing beta sign",
+      "blind polynomial support",
+      "random 100 tasks: 8 worlds, 2 target regions, 3 ordinary binary tests, 1 unlocked binary target test, 1 acquisition, uniform prior; compare expected optimal versus greedy immediate entropy with fallback unlock"
+    ],
+    "verification": "exhaustively replay selected policy on every true world; compare expected/worst cost to independent recursive minimax/expected enumeration for small fixed tasks; infeasibility report rather than false conclusion"
+  },
+  "prior": "Javdani et al. 2014 DRD, fixed test set and hyperedge cutting; extension here is scoped acquisition of capabilities, no originality claim"
+}
