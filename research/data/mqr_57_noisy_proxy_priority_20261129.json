@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-29 KST",
+  "phase": "5.7",
+  "previousPriority": "additional physical variable",
+  "attempt": {
+    "source": "https://www.pmel.noaa.gov/tao/wwv/data/wwv.dat",
+    "web": "header only, numeric rows inaccessible",
+    "container": "DNS NameResolutionError",
+    "tigramite": "not installed"
+  },
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "candidates": [
+    {
+      "id": "WWV physical data",
+      "scores": [
+        0.99,
+        0.99,
+        0.18,
+        0.98,
+        0.37
+      ],
+      "decision": "blocked; retain"
+    },
+    {
+      "id": "noisy proxy stress test",
+      "scores": [
+        0.99,
+        0.98,
+        0.97,
+        0.96,
+        0.94
+      ],
+      "decision": "execute",
+      "reason": "distinguish new variable availability from actual confounder identification"
+    },
+    {
+      "id": "native LPCMCI",
+      "scores": [
+        0.99,
+        0.97,
+        0.35,
+        0.97,
+        0.59
+      ],
+      "decision": "blocked dependency; learn paper"
+    },
+    {
+      "id": "active support expansion",
+      "scores": [
+        0.99,
+        0.98,
+        0.96,
+        0.9,
+        0.93
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "repeat bivariate tests",
+      "scores": [
+        0.43,
+        0.3,
+        0.99,
+        0.22,
+        0.75
+      ],
+      "decision": "defer"
+    }
+  ],
+  "protocol": {
+    "model": "H stationary AR(.8), X_t=rho X_(t-1)+.6H_t+epsilonX, Y_t=rho Y_(t-1)+.6H_t+beta X_(t-1)+epsilonY, rho=.9; W_t=H_t+eta independent measurement error",
+    "beta": [
+      0,
+      0.2
+    ],
+    "measurementNoiseSD": [
+      0,
+      0.25,
+      0.5,
+      1,
+      2,
+      4
+    ],
+    "proxyCount": [
+      1,
+      4
+    ],
+    "replicates": 1000,
+    "T": 240,
+    "burnIn": 100,
+    "seed": 20261129,
+    "controls": "X_(t-2), Y_(t-1), proxy means at t-1,t; compare no-proxy and oracle H controls",
+    "metrics": "partial r, OLS coefficient, nominal |t|>1.97 rejection; no causal interpretation for noisy proxy",
+    "scope": "paired comparisons with identical simulated data within replicate; synthetic only; proxy timing assumes measurements of current and past H, not necessarily available in actual climate data"
+  }
+}
