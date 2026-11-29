@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-29 KST",
+  "phase": "5.7",
+  "sources": [
+    "Atkinson-Fedorov T-optimality",
+    "AI Feynman 2.0"
+  ],
+  "design": {
+    "support": [
+      -1,
+      -0.5,
+      0,
+      0.5,
+      1
+    ],
+    "n": 36,
+    "enumerate": "all symmetric integer allocations",
+    "axes": [
+      "linear slope information",
+      "quadratic residual information",
+      "cubic residual information",
+      "quartic residual information"
+    ],
+    "selection": "Pareto and maximin normalized by per-axis attainable maxima; diagnostic not universal weighted utility"
+  },
+  "replay": {
+    "source": "Pontius existing 40 rows, two blocks of 20",
+    "budget": 6,
+    "designs": [
+      "edge concentrated",
+      "three-band",
+      "space filling"
+    ],
+    "candidateDegrees": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "selection": "BIC on acquired six points; compare degrees separately; no physical new measurements; compare other block full grid"
+  },
+  "limits": [
+    "known polynomial basis",
+    "fixed support and cost",
+    "no causal or originality claim",
+    "historical data replay"
+  ]
+}
