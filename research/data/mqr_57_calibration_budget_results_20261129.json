@@ -1,0 +1,162 @@
+[
+  {
+    "curve": 0,
+    "design": "spread",
+    "n": 12,
+    "m": 48,
+    "N": 5000,
+    "coverage": 0.95,
+    "unbounded": 0.023,
+    "meanWidth": 0.7164410582484165
+  },
+  {
+    "curve": 0,
+    "design": "spread",
+    "n": 24,
+    "m": 36,
+    "N": 5000,
+    "coverage": 0.9488,
+    "unbounded": 0,
+    "meanWidth": 0.6061376028679945
+  },
+  {
+    "curve": 0,
+    "design": "spread",
+    "n": 36,
+    "m": 24,
+    "N": 5000,
+    "coverage": 0.9444,
+    "unbounded": 0,
+    "meanWidth": 0.5855734047804738
+  },
+  {
+    "curve": 0,
+    "design": "spread",
+    "n": 48,
+    "m": 12,
+    "N": 5000,
+    "coverage": 0.9542,
+    "unbounded": 0,
+    "meanWidth": 0.6447957157675362
+  },
+  {
+    "curve": 0,
+    "design": "endpoints",
+    "n": 12,
+    "m": 48,
+    "N": 5000,
+    "coverage": 0.9488,
+    "unbounded": 0,
+    "meanWidth": 0.6851745051583845
+  },
+  {
+    "curve": 0,
+    "design": "endpoints",
+    "n": 24,
+    "m": 36,
+    "N": 5000,
+    "coverage": 0.9526,
+    "unbounded": 0,
+    "meanWidth": 0.5698307864854065
+  },
+  {
+    "curve": 0,
+    "design": "endpoints",
+    "n": 36,
+    "m": 24,
+    "N": 5000,
+    "coverage": 0.9556,
+    "unbounded": 0,
+    "meanWidth": 0.5474706384776147
+  },
+  {
+    "curve": 0,
+    "design": "endpoints",
+    "n": 48,
+    "m": 12,
+    "N": 5000,
+    "coverage": 0.9544,
+    "unbounded": 0,
+    "meanWidth": 0.6245644202460217
+  },
+  {
+    "curve": 0.8,
+    "design": "spread",
+    "n": 12,
+    "m": 48,
+    "N": 5000,
+    "coverage": 0.9536,
+    "unbounded": 0.0322,
+    "meanWidth": 0.7470713358284315
+  },
+  {
+    "curve": 0.8,
+    "design": "spread",
+    "n": 24,
+    "m": 36,
+    "N": 5000,
+    "coverage": 0.9548,
+    "unbounded": 0.0002,
+    "meanWidth": 0.6230693428972868
+  },
+  {
+    "curve": 0.8,
+    "design": "spread",
+    "n": 36,
+    "m": 24,
+    "N": 5000,
+    "coverage": 0.9626,
+    "unbounded": 0,
+    "meanWidth": 0.5978441930959787
+  },
+  {
+    "curve": 0.8,
+    "design": "spread",
+    "n": 48,
+    "m": 12,
+    "N": 5000,
+    "coverage": 0.9532,
+    "unbounded": 0,
+    "meanWidth": 0.6564139369211492
+  },
+  {
+    "curve": 0.8,
+    "design": "endpoints",
+    "n": 12,
+    "m": 48,
+    "N": 5000,
+    "coverage": 0.7576,
+    "unbounded": 0,
+    "meanWidth": 0.7738306687961534
+  },
+  {
+    "curve": 0.8,
+    "design": "endpoints",
+    "n": 24,
+    "m": 36,
+    "N": 5000,
+    "coverage": 0.5956,
+    "unbounded": 0,
+    "meanWidth": 0.5774337706116728
+  },
+  {
+    "curve": 0.8,
+    "design": "endpoints",
+    "n": 36,
+    "m": 24,
+    "N": 5000,
+    "coverage": 0.5726,
+    "unbounded": 0,
+    "meanWidth": 0.55933449196207
+  },
+  {
+    "curve": 0.8,
+    "design": "endpoints",
+    "n": 48,
+    "m": 12,
+    "N": 5000,
+    "coverage": 0.6858,
+    "unbounded": 0,
+    "meanWidth": 0.6625472267783321
+  }
+]
