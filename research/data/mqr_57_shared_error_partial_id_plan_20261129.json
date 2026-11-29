@@ -1,0 +1,60 @@
+{
+  "date": "2026-11-29",
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "choices": [
+    {
+      "id": "bounded shared-error partial identification",
+      "score": [
+        0.99,
+        0.99,
+        0.96,
+        0.97,
+        0.94
+      ],
+      "decision": "execute"
+    },
+    {
+      "id": "independent measurement design",
+      "score": [
+        0.99,
+        0.98,
+        0.86,
+        0.98,
+        0.87
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "support expansion",
+      "score": [
+        0.99,
+        0.98,
+        0.96,
+        0.9,
+        0.93
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "WWV",
+      "score": [
+        0.99,
+        0.99,
+        0.18,
+        0.98,
+        0.37
+      ],
+      "decision": "blocked last cycle"
+    }
+  ],
+  "model": "Gaussian H variance v unknown; X=aH+eX; Y=beta X+gH+eY; Wj=H+ej; unknown a,g; e1,e2 may correlate, independent of H,eX,eY. Observed x-proxy and y-proxy covariances equal across instruments.",
+  "population": "derive sharp feasible v interval from PSD and shared-error bounds, constructive covariance-equivalent SCMs; example v=1, a=g=1, beta=.2, sigma=2, c=1; c in [0,1.5]",
+  "sampling": "n=240,2400; sigma=.5,2; true c=0 or sigma²*.25; 1000 rep/cell; c band [0,sigma²*.5]; compare plug-in endpoint interval ignoring sampling, projection of asymptotic studentized moment test over c, and misspecified c=0. Width within fixed beta display grid [-1,1], true inclusion directly optimized over c. No claim finite-sample exact.",
+  "seed": 20261129
+}
