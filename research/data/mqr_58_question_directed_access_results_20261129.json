@@ -1,0 +1,9802 @@
+{
+  "cases": [
+    {
+      "id": "overlap-triple",
+      "expected": {
+        "expected": 1,
+        "worst": 1,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "binary"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "binary"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              2
+            ],
+            "path": [
+              "binary"
+            ]
+          }
+        ]
+      },
+      "worst": {
+        "expected": 1,
+        "worst": 1,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "binary"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "binary"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              2
+            ],
+            "path": [
+              "binary"
+            ]
+          }
+        ]
+      },
+      "greedy": {
+        "expected": 1,
+        "worst": 1,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "binary"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "binary"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              2
+            ],
+            "path": [
+              "binary"
+            ]
+          }
+        ]
+      },
+      "blockers": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "states": 2
+    },
+    {
+      "id": "overlap-pairwise-insufficient",
+      "expected": {
+        "expected": "INFEASIBLE",
+        "worst": "INFEASIBLE",
+        "paths": [
+          {
+            "world": 0,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          },
+          {
+            "world": 1,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          },
+          {
+            "world": 2,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          }
+        ]
+      },
+      "worst": {
+        "expected": "INFEASIBLE",
+        "worst": "INFEASIBLE",
+        "paths": [
+          {
+            "world": 0,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          },
+          {
+            "world": 1,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          },
+          {
+            "world": 2,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          }
+        ]
+      },
+      "greedy": {
+        "expected": "INFEASIBLE",
+        "worst": "INFEASIBLE",
+        "paths": [
+          {
+            "world": 0,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          },
+          {
+            "world": 1,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          },
+          {
+            "world": 2,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": []
+          }
+        ]
+      },
+      "blockers": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "states": 2
+    },
+    {
+      "id": "calibration-sign",
+      "expected": {
+        "expected": 3,
+        "worst": 3,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1,
+              2
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1,
+              2
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          }
+        ]
+      },
+      "worst": {
+        "expected": 3,
+        "worst": 3,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1,
+              2
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1,
+              2
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          }
+        ]
+      },
+      "greedy": {
+        "expected": 3,
+        "worst": 3,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1,
+              2
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1,
+              2
+            ],
+            "path": [
+              "acquire-independent-calibration",
+              "calibrated-sign-threshold"
+            ]
+          }
+        ]
+      },
+      "blockers": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "states": 4
+    },
+    {
+      "id": "polynomial-support",
+      "expected": {
+        "expected": 3,
+        "worst": 3,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0
+            ],
+            "path": [
+              "extend-support",
+              "new-site"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1
+            ],
+            "path": [
+              "extend-support",
+              "new-site"
+            ]
+          }
+        ]
+      },
+      "worst": {
+        "expected": 3,
+        "worst": 3,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0
+            ],
+            "path": [
+              "extend-support",
+              "new-site"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1
+            ],
+            "path": [
+              "extend-support",
+              "new-site"
+            ]
+          }
+        ]
+      },
+      "greedy": {
+        "expected": 3,
+        "worst": 3,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0
+            ],
+            "path": [
+              "extend-support",
+              "new-site"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              1
+            ],
+            "path": [
+              "extend-support",
+              "new-site"
+            ]
+          }
+        ]
+      },
+      "blockers": [
+        [
+          0,
+          1
+        ]
+      ],
+      "states": 4
+    },
+    {
+      "id": "conditional-acquisition",
+      "expected": {
+        "expected": 2.5,
+        "worst": 4,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "ordinary"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "ordinary"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 4,
+            "success": true,
+            "remaining": [
+              2
+            ],
+            "path": [
+              "ordinary",
+              "acquire",
+              "fine"
+            ]
+          },
+          {
+            "world": 3,
+            "cost": 4,
+            "success": true,
+            "remaining": [
+              3
+            ],
+            "path": [
+              "ordinary",
+              "acquire",
+              "fine"
+            ]
+          }
+        ]
+      },
+      "worst": {
+        "expected": 3,
+        "worst": 3,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": [
+              "acquire",
+              "fine"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": [
+              "acquire",
+              "fine"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              0,
+              1,
+              2
+            ],
+            "path": [
+              "acquire",
+              "fine"
+            ]
+          },
+          {
+            "world": 3,
+            "cost": 3,
+            "success": true,
+            "remaining": [
+              3
+            ],
+            "path": [
+              "acquire",
+              "fine"
+            ]
+          }
+        ]
+      },
+      "greedy": {
+        "expected": 2.5,
+        "worst": 4,
+        "paths": [
+          {
+            "world": 0,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "ordinary"
+            ]
+          },
+          {
+            "world": 1,
+            "cost": 1,
+            "success": true,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": [
+              "ordinary"
+            ]
+          },
+          {
+            "world": 2,
+            "cost": 4,
+            "success": true,
+            "remaining": [
+              2
+            ],
+            "path": [
+              "ordinary",
+              "acquire",
+              "fine"
+            ]
+          },
+          {
+            "world": 3,
+            "cost": 4,
+            "success": true,
+            "remaining": [
+              3
+            ],
+            "path": [
+              "ordinary",
+              "acquire",
+              "fine"
+            ]
+          }
+        ]
+      },
+      "blockers": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "states": 8
+    },
+    {
+      "id": "unreachable",
+      "expected": {
+        "expected": "INFEASIBLE",
+        "worst": "INFEASIBLE",
+        "paths": [
+          {
+            "world": 0,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": []
+          },
+          {
+            "world": 1,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": []
+          }
+        ]
+      },
+      "worst": {
+        "expected": "INFEASIBLE",
+        "worst": "INFEASIBLE",
+        "paths": [
+          {
+            "world": 0,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": []
+          },
+          {
+            "world": 1,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": []
+          }
+        ]
+      },
+      "greedy": {
+        "expected": "INFEASIBLE",
+        "worst": "INFEASIBLE",
+        "paths": [
+          {
+            "world": 0,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": []
+          },
+          {
+            "world": 1,
+            "cost": "INFEASIBLE",
+            "success": false,
+            "remaining": [
+              0,
+              1
+            ],
+            "path": []
+          }
+        ]
+      },
+      "blockers": [
+        [
+          0,
+          1
+        ]
+      ],
+      "states": 2
+    }
+  ],
+  "summary": {
+    "trials": 100,
+    "optimalMean": 2.89375,
+    "greedyMean": 3.5675,
+    "strictlyBetter": 85,
+    "equal": 15,
+    "meanWorstOptimal": 3.05,
+    "meanWorstGreedy": 5.2,
+    "verifiedWorldReplays": 2451
+  },
+  "random": [
+    {
+      "id": 0,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4.25,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 1,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.125,
+      "greedyWorst": 6,
+      "states": 52
+    },
+    {
+      "id": 2,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.5,
+      "greedyWorst": 4,
+      "states": 40
+    },
+    {
+      "id": 3,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.75,
+      "greedyWorst": 4,
+      "states": 32
+    },
+    {
+      "id": 4,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2.75,
+      "greedyWorst": 4,
+      "states": 40
+    },
+    {
+      "id": 5,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2.75,
+      "greedyWorst": 4,
+      "states": 24
+    },
+    {
+      "id": 6,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 4,
+      "greedy": 3.25,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 7,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.5,
+      "worst": 4,
+      "greedy": 3.75,
+      "greedyWorst": 6,
+      "states": 36
+    },
+    {
+      "id": 8,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.5,
+      "worst": 4,
+      "greedy": 3.5,
+      "greedyWorst": 6,
+      "states": 32
+    },
+    {
+      "id": 9,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.5,
+      "greedyWorst": 5,
+      "states": 68
+    },
+    {
+      "id": 10,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.75,
+      "greedyWorst": 6,
+      "states": 44
+    },
+    {
+      "id": 11,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.375,
+      "worst": 3,
+      "greedy": 3,
+      "greedyWorst": 5,
+      "states": 40
+    },
+    {
+      "id": 12,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.25,
+      "greedyWorst": 4,
+      "states": 40
+    },
+    {
+      "id": 13,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.375,
+      "worst": 4,
+      "greedy": 3.375,
+      "greedyWorst": 6,
+      "states": 48
+    },
+    {
+      "id": 14,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.5,
+      "greedyWorst": 5,
+      "states": 40
+    },
+    {
+      "id": 15,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.375,
+      "worst": 3,
+      "greedy": 3,
+      "greedyWorst": 5,
+      "states": 32
+    },
+    {
+      "id": 16,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.5,
+      "worst": 4,
+      "greedy": 3.625,
+      "greedyWorst": 6,
+      "states": 16
+    },
+    {
+      "id": 17,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.75,
+      "greedyWorst": 7,
+      "states": 60
+    },
+    {
+      "id": 18,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2,
+      "greedyWorst": 2,
+      "states": 28
+    },
+    {
+      "id": 19,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4.625,
+      "greedyWorst": 6,
+      "states": 48
+    },
+    {
+      "id": 20,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 1,
+      "worst": 1,
+      "greedy": 1,
+      "greedyWorst": 1,
+      "states": 16
+    },
+    {
+      "id": 21,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 4,
+      "greedy": 3.375,
+      "greedyWorst": 7,
+      "states": 44
+    },
+    {
+      "id": 22,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.875,
+      "worst": 3,
+      "greedy": 3,
+      "greedyWorst": 4,
+      "states": 24
+    },
+    {
+      "id": 23,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.75,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 24,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 5,
+      "states": 44
+    },
+    {
+      "id": 25,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.375,
+      "greedyWorst": 5,
+      "states": 44
+    },
+    {
+      "id": 26,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.875,
+      "worst": 4,
+      "greedy": 4,
+      "greedyWorst": 6,
+      "states": 28
+    },
+    {
+      "id": 27,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.75,
+      "greedyWorst": 6,
+      "states": 44
+    },
+    {
+      "id": 28,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 6,
+      "states": 44
+    },
+    {
+      "id": 29,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.375,
+      "worst": 4,
+      "greedy": 3.375,
+      "greedyWorst": 7,
+      "states": 52
+    },
+    {
+      "id": 30,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.5,
+      "greedyWorst": 5,
+      "states": 40
+    },
+    {
+      "id": 31,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.5,
+      "greedyWorst": 4,
+      "states": 32
+    },
+    {
+      "id": 32,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.375,
+      "greedyWorst": 5,
+      "states": 40
+    },
+    {
+      "id": 33,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3,
+      "greedyWorst": 4,
+      "states": 24
+    },
+    {
+      "id": 34,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4.125,
+      "greedyWorst": 6,
+      "states": 60
+    },
+    {
+      "id": 35,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.625,
+      "greedyWorst": 7,
+      "states": 56
+    },
+    {
+      "id": 36,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.875,
+      "worst": 4,
+      "greedy": 4.5,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 37,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.75,
+      "greedyWorst": 5,
+      "states": 36
+    },
+    {
+      "id": 38,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.875,
+      "worst": 4,
+      "greedy": 4.5,
+      "greedyWorst": 6,
+      "states": 32
+    },
+    {
+      "id": 39,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.625,
+      "worst": 4,
+      "greedy": 3.875,
+      "greedyWorst": 7,
+      "states": 64
+    },
+    {
+      "id": 40,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.5,
+      "worst": 4,
+      "greedy": 4,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 41,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.75,
+      "worst": 3,
+      "greedy": 2.75,
+      "greedyWorst": 3,
+      "states": 48
+    },
+    {
+      "id": 42,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.5,
+      "greedyWorst": 6,
+      "states": 28
+    },
+    {
+      "id": 43,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2,
+      "greedyWorst": 2,
+      "states": 20
+    },
+    {
+      "id": 44,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.875,
+      "worst": 3,
+      "greedy": 3.375,
+      "greedyWorst": 5,
+      "states": 32
+    },
+    {
+      "id": 45,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.75,
+      "greedyWorst": 6,
+      "states": 44
+    },
+    {
+      "id": 46,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 5,
+      "states": 44
+    },
+    {
+      "id": 47,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.375,
+      "greedyWorst": 5,
+      "states": 44
+    },
+    {
+      "id": 48,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 6,
+      "states": 56
+    },
+    {
+      "id": 49,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.5,
+      "worst": 4,
+      "greedy": 3.5,
+      "greedyWorst": 6,
+      "states": 28
+    },
+    {
+      "id": 50,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3,
+      "greedyWorst": 5,
+      "states": 48
+    },
+    {
+      "id": 51,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 5,
+      "states": 40
+    },
+    {
+      "id": 52,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.375,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 53,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4,
+      "greedyWorst": 5,
+      "states": 24
+    },
+    {
+      "id": 54,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.75,
+      "worst": 3,
+      "greedy": 3,
+      "greedyWorst": 5,
+      "states": 40
+    },
+    {
+      "id": 55,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.125,
+      "greedyWorst": 5,
+      "states": 32
+    },
+    {
+      "id": 56,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.5,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 57,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.375,
+      "greedyWorst": 5,
+      "states": 56
+    },
+    {
+      "id": 58,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 1,
+      "worst": 1,
+      "greedy": 1,
+      "greedyWorst": 1,
+      "states": 20
+    },
+    {
+      "id": 59,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.5,
+      "greedyWorst": 4,
+      "states": 28
+    },
+    {
+      "id": 60,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4.75,
+      "greedyWorst": 6,
+      "states": 44
+    },
+    {
+      "id": 61,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 5,
+      "states": 40
+    },
+    {
+      "id": 62,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 5,
+      "greedyWorst": 6,
+      "states": 28
+    },
+    {
+      "id": 63,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4.25,
+      "greedyWorst": 6,
+      "states": 60
+    },
+    {
+      "id": 64,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.875,
+      "worst": 4,
+      "greedy": 4.375,
+      "greedyWorst": 7,
+      "states": 44
+    },
+    {
+      "id": 65,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.375,
+      "worst": 4,
+      "greedy": 3.375,
+      "greedyWorst": 7,
+      "states": 48
+    },
+    {
+      "id": 66,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3,
+      "greedyWorst": 4,
+      "states": 52
+    },
+    {
+      "id": 67,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.375,
+      "greedyWorst": 5,
+      "states": 56
+    },
+    {
+      "id": 68,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.375,
+      "worst": 3,
+      "greedy": 3.375,
+      "greedyWorst": 6,
+      "states": 36
+    },
+    {
+      "id": 69,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2.5,
+      "greedyWorst": 3,
+      "states": 52
+    },
+    {
+      "id": 70,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.75,
+      "greedyWorst": 5,
+      "states": 36
+    },
+    {
+      "id": 71,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3,
+      "greedyWorst": 4,
+      "states": 36
+    },
+    {
+      "id": 72,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 5,
+      "states": 32
+    },
+    {
+      "id": 73,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4,
+      "greedyWorst": 5,
+      "states": 48
+    },
+    {
+      "id": 74,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2.5,
+      "greedyWorst": 3,
+      "states": 44
+    },
+    {
+      "id": 75,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.25,
+      "worst": 4,
+      "greedy": 3.75,
+      "greedyWorst": 6,
+      "states": 60
+    },
+    {
+      "id": 76,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.375,
+      "greedyWorst": 5,
+      "states": 56
+    },
+    {
+      "id": 77,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.625,
+      "worst": 4,
+      "greedy": 3.625,
+      "greedyWorst": 7,
+      "states": 52
+    },
+    {
+      "id": 78,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4.125,
+      "greedyWorst": 6,
+      "states": 60
+    },
+    {
+      "id": 79,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.75,
+      "greedyWorst": 5,
+      "states": 40
+    },
+    {
+      "id": 80,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 4,
+      "greedy": 3.25,
+      "greedyWorst": 6,
+      "states": 36
+    },
+    {
+      "id": 81,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2.75,
+      "greedyWorst": 4,
+      "states": 36
+    },
+    {
+      "id": 82,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2.875,
+      "greedyWorst": 4,
+      "states": 32
+    },
+    {
+      "id": 83,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.25,
+      "greedyWorst": 5,
+      "states": 52
+    },
+    {
+      "id": 84,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 4,
+      "greedy": 3.625,
+      "greedyWorst": 6,
+      "states": 48
+    },
+    {
+      "id": 85,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.625,
+      "worst": 4,
+      "greedy": 3.25,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 86,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 5,
+      "states": 32
+    },
+    {
+      "id": 87,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4.125,
+      "greedyWorst": 5,
+      "states": 44
+    },
+    {
+      "id": 88,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 4,
+      "worst": 4,
+      "greedy": 4,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 89,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.875,
+      "worst": 3,
+      "greedy": 3.125,
+      "greedyWorst": 6,
+      "states": 36
+    },
+    {
+      "id": 90,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2.75,
+      "greedyWorst": 4,
+      "states": 28
+    },
+    {
+      "id": 91,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 4.125,
+      "greedyWorst": 6,
+      "states": 40
+    },
+    {
+      "id": 92,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.75,
+      "worst": 4,
+      "greedy": 4,
+      "greedyWorst": 7,
+      "states": 36
+    },
+    {
+      "id": 93,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.5,
+      "worst": 4,
+      "greedy": 3.5,
+      "greedyWorst": 6,
+      "states": 36
+    },
+    {
+      "id": 94,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3,
+      "greedyWorst": 4,
+      "states": 52
+    },
+    {
+      "id": 95,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2.75,
+      "worst": 3,
+      "greedy": 3.125,
+      "greedyWorst": 5,
+      "states": 36
+    },
+    {
+      "id": 96,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 2.875,
+      "greedyWorst": 4,
+      "states": 48
+    },
+    {
+      "id": 97,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 2,
+      "worst": 2,
+      "greedy": 3.5,
+      "greedyWorst": 4,
+      "states": 32
+    },
+    {
+      "id": 98,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 2,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3,
+      "worst": 3,
+      "greedy": 3.875,
+      "greedyWorst": 6,
+      "states": 32
+    },
+    {
+      "id": 99,
+      "actions": [
+        {
+          "id": "ordinary0",
+          "out": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary1",
+          "out": [
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "ordinary2",
+          "out": [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 0,
+          "grant": 0
+        },
+        {
+          "id": "acquire",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "cost": 3,
+          "req": 0,
+          "grant": 1
+        },
+        {
+          "id": "target",
+          "out": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "cost": 1,
+          "req": 1,
+          "grant": 0
+        }
+      ],
+      "expected": 3.875,
+      "worst": 4,
+      "greedy": 4.375,
+      "greedyWorst": 7,
+      "states": 56
+    }
+  ]
+}
