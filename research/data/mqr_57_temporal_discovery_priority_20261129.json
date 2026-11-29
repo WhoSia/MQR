@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-29 KST",
+  "phase": "5.7",
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "candidates": [
+    {
+      "id": "temporal-parent-conditioning",
+      "score": [
+        0.99,
+        0.98,
+        0.94,
+        0.97,
+        0.94
+      ],
+      "reason": "independent frontier; real ENSO data held and simulated controls; no full PCMCI claim",
+      "decision": "execute"
+    },
+    {
+      "id": "support-expansion",
+      "score": [
+        0.99,
+        0.98,
+        0.96,
+        0.9,
+        0.93
+      ],
+      "reason": "analytical witness already established; further adaptive comparison useful but less independent",
+      "decision": "retain"
+    },
+    {
+      "id": "new-public-data-custody",
+      "score": [
+        0.99,
+        0.95,
+        0.6,
+        0.98,
+        0.76
+      ],
+      "reason": "external raw download blocker; preserve alternate sources",
+      "decision": "retain"
+    },
+    {
+      "id": "repeat-calibration-grid",
+      "score": [
+        0.42,
+        0.3,
+        0.99,
+        0.25,
+        0.72
+      ],
+      "reason": "little new question",
+      "decision": "defer"
+    }
+  ],
+  "protocol": {
+    "simulation": "independent AR(1) X,Y under null; true X lag1 effect .2 under alternative; rho=.0,.5,.9, T=240, 2000 replicates per cell; compare naive lag correlation, target lag conditioning, source+target parent residualization; hidden common AR(1) driver as third scenario; no exact finite-sample p claims, nominal |t|>1.97",
+    "real": "existing 420 monthly transcribed ENSO index rows; three fixed periods; lag1-3 partial correlations controlling both series previous lag history; exploratory, no causal declaration"
+  }
+}
