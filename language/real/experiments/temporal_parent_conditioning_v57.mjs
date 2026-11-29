@@ -1,0 +1,13 @@
+// Linear Gaussian simulation and fixed-lag partial-correlation screen; NOT PCMCI implementation.
+import {readFileSync} from 'node:fs';
+function temporal(csv){
+ let seed=20261129;const u=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return(seed+.5)/4294967296;},norm=()=>Math.sqrt(-2*Math.log(u()))*Math.cos(2*Math.PI*u());
+ const dot=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s;};
+ function partial(x,y,cs){const N=x.length;function center(a){let m=a.reduce((s,v)=>s+v,0)/N;return a.map(v=>v-m);}let a=center(x),b=center(y),basis=[];for(let c of cs){let v=center(c);for(let q of basis){let p=dot(v,q);v=v.map((z,i)=>z-p*q[i]);}let s=Math.sqrt(dot(v,v));if(s<1e-10)continue;v=v.map(z=>z/s);basis.push(v);let px=dot(a,v),py=dot(b,v);a=a.map((z,i)=>z-px*v[i]);b=b.map((z,i)=>z-py*v[i]);}let r=dot(a,b)/Math.sqrt(dot(a,a)*dot(b,b)),df=N-basis.length-2;return {r,t:r*Math.sqrt(df/Math.max(1e-16,1-r*r)),df};}
+ const sim=[];for(const rho of [0,.5,.9])for(const kind of ["null","direct","hidden"]){let count=[0,0,0],sum=[0,0,0],N=2000;for(let rep=0;rep<N;rep++){let X=[0],Y=[0],H=0;for(let t=1;t<340;t++){H=.8*H+norm();let x=rho*X[t-1]+norm()+(kind==="hidden"?.6*H:0),y=rho*Y[t-1]+norm()+(kind==="direct"?.2*X[t-1]:kind==="hidden"?.6*H:0);X.push(x);Y.push(y);}let a=X.slice(99,339),b=Y.slice(100,340),c=Y.slice(99,339),d=X.slice(98,338);let v=[partial(a,b,[]),partial(a,b,[c]),partial(a,b,[c,d])];for(let i=0;i<3;i++){count[i]+=+(Math.abs(v[i].t)>1.97);sum[i]+=v[i].r;}}sim.push({rho,kind,N,reject:count.map(x=>x/N),meanR:sum.map(x=>x/N)});}
+ const rows=csv.trim().split("\n").slice(1).map(s=>{let [year,month,x,y]=s.split(",").map(Number);return {year,month,x,y};});if(rows.length!==420||rows.some((r,i)=>r.year!==1990+Math.floor(i/12)||r.month!==1+i%12||!Number.isFinite(r.x)||!Number.isFinite(r.y)))throw Error("invalid CSV");
+ const real=[];for(let block of [rows.slice(0,180),rows.slice(180,300),rows.slice(300)])for(let [source,target] of [["x","y"],["y","x"]]){let lagged=(v,k)=>block.slice(3-k,block.length-k).map(r=>r[v]);for(let lag=1;lag<=3;lag++){let a=lagged(source,lag),b=lagged(target,0),cs=[];for(let k=1;k<=3;k++){cs.push(lagged(target,k));if(k!==lag)cs.push(lagged(source,k));}real.push({years:[block[0].year,block.at(-1).year],source:source==="x"?"Nino34":"SOI",target:target==="x"?"Nino34":"SOI",lag,n:a.length,marginal:partial(a,b,[]),conditional:partial(a,b,cs)});}}
+ return {sim,real};
+}
+const csv=readFileSync(new URL('../../../research/data/mqr_57_enso_psl_transcribed_1990_2024.csv',import.meta.url),'utf8');
+console.log(JSON.stringify(temporal(csv),null,2));
