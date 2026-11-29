@@ -1,0 +1,92 @@
+{
+  "real": {
+    "Pontius": [
+      {
+        "d": 1,
+        "n": 40,
+        "excluded": 0,
+        "hit": 40,
+        "deltaHit": 40,
+        "deltaMissing": 0,
+        "empty": 0,
+        "split": 0,
+        "touch": 4,
+        "meanSetWidth": 12892.773689333553
+      },
+      {
+        "d": 2,
+        "n": 40,
+        "excluded": 0,
+        "hit": 36,
+        "deltaHit": 36,
+        "deltaMissing": 0,
+        "empty": 0,
+        "split": 0,
+        "touch": 4,
+        "meanSetWidth": 1142.1358585985085
+      }
+    ],
+    "Norris": [
+      {
+        "d": 1,
+        "n": 34,
+        "excluded": 2,
+        "hit": 32,
+        "deltaHit": 32,
+        "deltaMissing": 0,
+        "empty": 0,
+        "split": 0,
+        "touch": 5,
+        "meanSetWidth": 3.479699583213639
+      },
+      {
+        "d": 2,
+        "n": 34,
+        "excluded": 2,
+        "hit": 32,
+        "deltaHit": 32,
+        "deltaMissing": 0,
+        "empty": 0,
+        "split": 0,
+        "touch": 6,
+        "meanSetWidth": 3.519191375045807
+      }
+    ]
+  },
+  "sim": [
+    {
+      "slope": 0.1,
+      "N": 10000,
+      "hit": 9492,
+      "meanOnly": 5706,
+      "deltaHit": 9958,
+      "unbounded": 9461
+    },
+    {
+      "slope": 0.5,
+      "N": 10000,
+      "hit": 9498,
+      "meanOnly": 5720,
+      "deltaHit": 9920,
+      "unbounded": 8310
+    },
+    {
+      "slope": 2,
+      "N": 10000,
+      "hit": 9519,
+      "meanOnly": 5705,
+      "deltaHit": 9646,
+      "unbounded": 266
+    }
+  ],
+  "branches": [
+    [
+      -0.7687427673826208,
+      -0.6238850674594558
+    ],
+    [
+      0.6238850674594556,
+      0.7687427673826208
+    ]
+  ]
+}
