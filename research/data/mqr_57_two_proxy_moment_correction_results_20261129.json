@@ -1,0 +1,278 @@
+[
+  {
+    "sigma": 0.5,
+    "corr": 0,
+    "n": 240,
+    "R": 1000,
+    "populationBias": [
+      0,
+      0.1
+    ],
+    "meanBias": [
+      -0.0013541129361017532,
+      0.10043471977830122
+    ],
+    "rmse": [
+      0.08298732722803717,
+      0.11974917949659777
+    ],
+    "correctionMedianAbsError": 0.05548791347440685,
+    "correctionP95AbsError": 0.1648246555194181,
+    "denominatorMedian": 0.9800183547888404,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 0.5,
+    "corr": 0,
+    "n": 2400,
+    "R": 1000,
+    "populationBias": [
+      0,
+      0.1
+    ],
+    "meanBias": [
+      0.0005641618036652186,
+      0.10040063231758235
+    ],
+    "rmse": [
+      0.025957571567795424,
+      0.10247988651417152
+    ],
+    "correctionMedianAbsError": 0.01791431748415115,
+    "correctionP95AbsError": 0.051288808121534635,
+    "denominatorMedian": 0.9983241600549848,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 0.5,
+    "corr": 0.25,
+    "n": 240,
+    "R": 1000,
+    "populationBias": [
+      0.05555555555555555,
+      0.11904761904761904
+    ],
+    "meanBias": [
+      0.05503102301570728,
+      0.11886183392694845
+    ],
+    "rmse": [
+      0.09548333792192877,
+      0.136994758231172
+    ],
+    "correctionMedianAbsError": 0.06583964620030985,
+    "correctionP95AbsError": 0.1879044091038028,
+    "denominatorMedian": 1.100140982903648,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 0.5,
+    "corr": 0.25,
+    "n": 2400,
+    "R": 1000,
+    "populationBias": [
+      0.05555555555555555,
+      0.11904761904761904
+    ],
+    "meanBias": [
+      0.05551836083238874,
+      0.11902421263620648
+    ],
+    "rmse": [
+      0.06010801562540668,
+      0.12067803424252438
+    ],
+    "correctionMedianAbsError": 0.055638984384305756,
+    "correctionP95AbsError": 0.09313177342584422,
+    "denominatorMedian": 1.1213011180624324,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 0.5,
+    "corr": 0.75,
+    "n": 240,
+    "R": 1000,
+    "populationBias": [
+      0.13636363636363635,
+      0.15217391304347827
+    ],
+    "meanBias": [
+      0.13832689646323287,
+      0.15417423264009603
+    ],
+    "rmse": [
+      0.1529752564089392,
+      0.16675345290282445
+    ],
+    "correctionMedianAbsError": 0.13779594532960682,
+    "correctionP95AbsError": 0.2425962424480455,
+    "denominatorMedian": 1.3546187107363619,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 0.5,
+    "corr": 0.75,
+    "n": 2400,
+    "R": 1000,
+    "populationBias": [
+      0.13636363636363635,
+      0.15217391304347827
+    ],
+    "meanBias": [
+      0.1357196882660052,
+      0.15153680735515435
+    ],
+    "rmse": [
+      0.13723807007007446,
+      0.15283008772768564
+    ],
+    "correctionMedianAbsError": 0.13679113525586956,
+    "correctionP95AbsError": 0.1698172196256857,
+    "denominatorMedian": 1.3743085466786298,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 2,
+    "corr": 0,
+    "n": 240,
+    "R": 1000,
+    "populationBias": [
+      0,
+      0.4
+    ],
+    "meanBias": [
+      -0.2510740135371626,
+      0.39908701838909777
+    ],
+    "rmse": [
+      3.071336673949244,
+      0.40328876759922916
+    ],
+    "correctionMedianAbsError": 0.2046867006499996,
+    "correctionP95AbsError": 3.3917215524024975,
+    "denominatorMedian": 0.9634809471729295,
+    "nonpositive": 44,
+    "nearZero": 36
+  },
+  {
+    "sigma": 2,
+    "corr": 0,
+    "n": 2400,
+    "R": 1000,
+    "populationBias": [
+      0,
+      0.4
+    ],
+    "meanBias": [
+      -0.01523964503476022,
+      0.40079746639509994
+    ],
+    "rmse": [
+      0.11352432622592114,
+      0.40127084608790975
+    ],
+    "correctionMedianAbsError": 0.06815443195441356,
+    "correctionP95AbsError": 0.22319008838474513,
+    "denominatorMedian": 0.9918033022886219,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 2,
+    "corr": 0.25,
+    "n": 240,
+    "R": 1000,
+    "populationBias": [
+      0.3333333333333333,
+      0.4166666666666667
+    ],
+    "meanBias": [
+      0.324543827296595,
+      0.4144999335274207
+    ],
+    "rmse": [
+      0.3372846584707192,
+      0.4188049575212211
+    ],
+    "correctionMedianAbsError": 0.3321904679492234,
+    "correctionP95AbsError": 0.461156715542758,
+    "denominatorMedian": 2.9509591955014445,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 2,
+    "corr": 0.25,
+    "n": 2400,
+    "R": 1000,
+    "populationBias": [
+      0.3333333333333333,
+      0.4166666666666667
+    ],
+    "meanBias": [
+      0.33222283303714795,
+      0.4164928772882278
+    ],
+    "rmse": [
+      0.3332692175757541,
+      0.4168887691855083
+    ],
+    "correctionMedianAbsError": 0.3322287220376438,
+    "correctionP95AbsError": 0.37452590346855025,
+    "denominatorMedian": 2.9934274988633716,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 2,
+    "corr": 0.75,
+    "n": 240,
+    "R": 1000,
+    "populationBias": [
+      0.42857142857142855,
+      0.4375
+    ],
+    "meanBias": [
+      0.42823329089072765,
+      0.43738667694508976
+    ],
+    "rmse": [
+      0.4323517084955424,
+      0.44116857523035086
+    ],
+    "correctionMedianAbsError": 0.42803793406278196,
+    "correctionP95AbsError": 0.5269238693167413,
+    "denominatorMedian": 6.837489547454859,
+    "nonpositive": 0,
+    "nearZero": 0
+  },
+  {
+    "sigma": 2,
+    "corr": 0.75,
+    "n": 2400,
+    "R": 1000,
+    "populationBias": [
+      0.42857142857142855,
+      0.4375
+    ],
+    "meanBias": [
+      0.42800673032148395,
+      0.43704452998621135
+    ],
+    "rmse": [
+      0.42842670785202197,
+      0.43743014490158666
+    ],
+    "correctionMedianAbsError": 0.4279319986686719,
+    "correctionP95AbsError": 0.4585302352940723,
+    "denominatorMedian": 6.9762853668257785,
+    "nonpositive": 0,
+    "nearZero": 0
+  }
+]
