@@ -1,0 +1,206 @@
+[
+  {
+    "beta": 0,
+    "N": 1000,
+    "cells": [
+      {
+        "k": 0,
+        "sigma": null,
+        "meanR": 0.3044071989129747,
+        "meanCoefficient": 0.31879708100946036,
+        "rmseCoefficient": 0.32745142719255443,
+        "rejectRate": 0.997
+      },
+      {
+        "k": 1,
+        "sigma": 0,
+        "meanR": 0.003953696456178207,
+        "meanCoefficient": 0.0036549722457117424,
+        "rmseCoefficient": 0.06538902066033625,
+        "rejectRate": 0.053
+      },
+      {
+        "k": 1,
+        "sigma": 0.25,
+        "meanR": 0.0053210325709446196,
+        "meanCoefficient": 0.005101212703550652,
+        "rmseCoefficient": 0.06548734429122317,
+        "rejectRate": 0.051
+      },
+      {
+        "k": 4,
+        "sigma": 0.25,
+        "meanR": 0.004055155896503012,
+        "meanCoefficient": 0.0037877011189382448,
+        "rmseCoefficient": 0.06522807045575607,
+        "rejectRate": 0.05
+      },
+      {
+        "k": 1,
+        "sigma": 0.5,
+        "meanR": 0.015203392385702005,
+        "meanCoefficient": 0.015118486061896516,
+        "rmseCoefficient": 0.0673106277521459,
+        "rejectRate": 0.057
+      },
+      {
+        "k": 4,
+        "sigma": 0.5,
+        "meanR": 0.004973931676842822,
+        "meanCoefficient": 0.0047413630172509665,
+        "rmseCoefficient": 0.06529581635618001,
+        "rejectRate": 0.049
+      },
+      {
+        "k": 1,
+        "sigma": 1,
+        "meanR": 0.06830528996633657,
+        "meanCoefficient": 0.06915825324850777,
+        "rmseCoefficient": 0.09616989365490443,
+        "rejectRate": 0.191
+      },
+      {
+        "k": 4,
+        "sigma": 1,
+        "meanR": 0.014553830301064156,
+        "meanCoefficient": 0.014425365586011098,
+        "rmseCoefficient": 0.06702316697024678,
+        "rejectRate": 0.055
+      },
+      {
+        "k": 1,
+        "sigma": 2,
+        "meanR": 0.17756597412141453,
+        "meanCoefficient": 0.18275349325518045,
+        "rmseCoefficient": 0.1954665125427881,
+        "rejectRate": 0.782
+      },
+      {
+        "k": 4,
+        "sigma": 2,
+        "meanR": 0.06730550698357554,
+        "meanCoefficient": 0.0679702439754354,
+        "rmseCoefficient": 0.09517735278260098,
+        "rejectRate": 0.177
+      },
+      {
+        "k": 1,
+        "sigma": 4,
+        "meanR": 0.260749368258264,
+        "meanCoefficient": 0.271469772886689,
+        "rmseCoefficient": 0.2809385898765837,
+        "rejectRate": 0.973
+      },
+      {
+        "k": 4,
+        "sigma": 4,
+        "meanR": 0.17646659858966107,
+        "meanCoefficient": 0.18122755397890472,
+        "rmseCoefficient": 0.19402345803676224,
+        "rejectRate": 0.776
+      }
+    ]
+  },
+  {
+    "beta": 0.2,
+    "N": 1000,
+    "cells": [
+      {
+        "k": 0,
+        "sigma": null,
+        "meanR": 0.4864128257215031,
+        "meanCoefficient": 0.5355964942683707,
+        "rmseCoefficient": 0.34293868679740847,
+        "rejectRate": 1
+      },
+      {
+        "k": 1,
+        "sigma": 0,
+        "meanR": 0.19517536171138883,
+        "meanCoefficient": 0.20029240427370268,
+        "rmseCoefficient": 0.06654377832361298,
+        "rejectRate": 0.855
+      },
+      {
+        "k": 1,
+        "sigma": 0.25,
+        "meanR": 0.19547655641785622,
+        "meanCoefficient": 0.20056686316489536,
+        "rmseCoefficient": 0.06627679365552386,
+        "rejectRate": 0.866
+      },
+      {
+        "k": 4,
+        "sigma": 0.25,
+        "meanR": 0.19479191660191972,
+        "meanCoefficient": 0.1999619095123833,
+        "rmseCoefficient": 0.0664848608604093,
+        "rejectRate": 0.856
+      },
+      {
+        "k": 1,
+        "sigma": 0.5,
+        "meanR": 0.2032889557670618,
+        "meanCoefficient": 0.2088842107310947,
+        "rmseCoefficient": 0.06628769799758032,
+        "rejectRate": 0.904
+      },
+      {
+        "k": 4,
+        "sigma": 0.5,
+        "meanR": 0.19500031679080884,
+        "meanCoefficient": 0.2002180464486033,
+        "rmseCoefficient": 0.06631775165939188,
+        "rejectRate": 0.855
+      },
+      {
+        "k": 1,
+        "sigma": 1,
+        "meanR": 0.2521584957710341,
+        "meanCoefficient": 0.2620857004431748,
+        "rmseCoefficient": 0.08975653814792742,
+        "rejectRate": 0.975
+      },
+      {
+        "k": 4,
+        "sigma": 1,
+        "meanR": 0.20264911520174672,
+        "meanCoefficient": 0.20841297934230602,
+        "rmseCoefficient": 0.06636344452041192,
+        "rejectRate": 0.891
+      },
+      {
+        "k": 1,
+        "sigma": 2,
+        "meanR": 0.3581722820380572,
+        "meanCoefficient": 0.3820919507189343,
+        "rmseCoefficient": 0.19353853800719878,
+        "rejectRate": 1
+      },
+      {
+        "k": 4,
+        "sigma": 2,
+        "meanR": 0.2515365696185585,
+        "meanCoefficient": 0.26159976493598613,
+        "rmseCoefficient": 0.08982188898282584,
+        "rejectRate": 0.972
+      },
+      {
+        "k": 1,
+        "sigma": 4,
+        "meanR": 0.4411249826457601,
+        "meanCoefficient": 0.48035870395647157,
+        "rmseCoefficient": 0.28852896442283876,
+        "rejectRate": 1
+      },
+      {
+        "k": 4,
+        "sigma": 4,
+        "meanR": 0.3575216790906962,
+        "meanCoefficient": 0.3814678779568116,
+        "rmseCoefficient": 0.1931760442946653,
+        "rejectRate": 1
+      }
+    ]
+  }
+]
