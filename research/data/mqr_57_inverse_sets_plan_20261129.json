@@ -1,0 +1,33 @@
+{
+  "phase": "5.7",
+  "date": "2026-11-29 KST",
+  "source": "NIST Dataplot inverse prediction limits (Eisenhart)",
+  "design": {
+    "real": "Pontius two-block CV and Norris LOOCV; degrees 1/2; fold training domain; report excluded truth separately; compare full inverse prediction set and delta interval",
+    "synthetic": "n=12 equally spaced x in [-1,1], normal sigma=1, slopes .1,.5,2; x*=.6, 10000 independent replications per slope, seed 20261129; compare exact pointwise t test inversion, delta method, mean-only inversion; unbounded iff leading coefficient nonpositive (equality degenerate)",
+    "ambiguity": "quadratic nonmonotone x^2, retain all branches, no arbitrary root selection"
+  },
+  "JEV": {
+    "inverse_sets": [
+      0.99,
+      0.98,
+      0.95,
+      0.97,
+      0.94
+    ],
+    "repeat_point_fit": [
+      0.44,
+      0.32,
+      0.99,
+      0.25,
+      0.74
+    ],
+    "actual_additional_sources": [
+      0.99,
+      0.96,
+      0.75,
+      0.97,
+      0.84
+    ]
+  }
+}
