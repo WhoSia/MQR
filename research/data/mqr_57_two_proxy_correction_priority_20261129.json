@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-29",
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "choices": [
+    {
+      "id": "two-proxy moment correction",
+      "scores": [
+        0.99,
+        0.99,
+        0.97,
+        0.98,
+        0.94
+      ],
+      "decision": "execute",
+      "reason": "Miao et al. proxy identification motivates distinguish averaging from identification; simple static linear special case"
+    },
+    {
+      "id": "repeat noisy proxy simulation",
+      "scores": [
+        0.45,
+        0.34,
+        0.99,
+        0.24,
+        0.76
+      ],
+      "decision": "defer"
+    },
+    {
+      "id": "physical WWV",
+      "scores": [
+        0.99,
+        0.99,
+        0.18,
+        0.98,
+        0.37
+      ],
+      "decision": "blocked"
+    },
+    {
+      "id": "native LPCMCI",
+      "scores": [
+        0.99,
+        0.97,
+        0.35,
+        0.97,
+        0.59
+      ],
+      "decision": "blocked"
+    }
+  ],
+  "protocol": {
+    "H": "standard Gaussian",
+    "X": "H+eX",
+    "Y": ".2 X+H+eY",
+    "Wj": "H+ej",
+    "noise": "unit independent except correlations between e1,e2",
+    "corr": [
+      0,
+      0.25,
+      0.75
+    ],
+    "sigma": [
+      0.5,
+      2
+    ],
+    "n": [
+      240,
+      2400
+    ],
+    "rep": 1000,
+    "metrics": "moment correction versus OLS adjustment using average proxy, signed denominator and unstable count, mean bias and RMSE; no clipping"
+  }
+}
