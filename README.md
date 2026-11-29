@@ -1,8 +1,10 @@
 # MQR — Methods of Quantitative Realism
 
-**Current conversation:** MQR 48 (2026-11-28 KST). **Current research phase: MQR 5.7 — Access-Relative Scientific Structures: Background Assumptions, Interventional Autonomy & Discoverable Bridges.** OPEN as a new research-program phase under user-authorized promotion policy; all six 5.6 frontiers retained, no general theory certified. Conversation numbers are not scientific versions. GitHub Actions[bot] must not author or commit repository changes.
+**Current conversation:** MQR 48 (2026-11-29 KST). **Current research phase: MQR 5.8 — Question-Directed Scientific Inquiry: Identifiability, Capability Acquisition & the Genesis of New Experiments.** OPEN under the user-authorized substantive promotion policy; all six 5.6 frontiers and 5.7 debts retained. No general theory, originality or empirical certification. Conversation numbers are not scientific versions. GitHub Actions[bot] must not author or commit repository changes.
 
-**Active constitution:** [5.7 Access-Relative Structures](research/MQR_5_7_ACCESS_RELATIVE_STRUCTURES_CONSTITUTION.md) · [Notion canonical Lab](https://app.notion.com/p/3c8ef561cf92815693b6fcf6de9955f7) (5.7 heading).
+**Active constitution:** [5.8 Question-Directed Inquiry](research/MQR_5_8_QUESTION_DIRECTED_INQUIRY_CONSTITUTION.md) · [Initial mathematical and computational core](research/mqr_58_question_directed_access_20261129.md) · [Notion canonical Lab](https://app.notion.com/p/3c8ef561cf92815693b6fcf6de9955f7) (5.8 heading).
+
+**Immediate predecessor:** [5.7 Access-Relative Structures](research/MQR_5_7_ACCESS_RELATIVE_STRUCTURES_CONSTITUTION.md), retained as prior research program and evidence.
 
 **Predecessor constitution:** [5.6 Possible Inquiry constitution](research/MQR_5_6_POSSIBLE_INQUIRY_CONSTITUTION.md) · [Notion 5.6 canonical page](https://app.notion.com/p/426ef561cf928188a17df5cf9f65d732). Prior [5.5 constitution](research/MQR_5_5_GENESIS_CONSTITUTION.md) and [Notion 5.5](https://app.notion.com/p/425ef561cf9281489e52ddaf1c70028d), [5.4 constitution](research/MQR_5_4_OPEN_HORIZON_CONSTITUTION.md) and [Notion 5.4](https://app.notion.com/p/414ef561cf9281118f47daa04cc330b1) remain preserved. Historical sections retain their contemporaneous statements. The repository and Notion Lab root use different expansions of MQR; no renaming asserted.
 
