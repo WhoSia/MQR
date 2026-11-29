@@ -1,0 +1,35 @@
+{
+  "fixed": [
+    {
+      "closure": false,
+      "recursive": false,
+      "cells": 1,
+      "k": 0,
+      "obstruction": [
+        7
+      ]
+    },
+    {
+      "closure": false,
+      "recursive": false,
+      "cells": 1,
+      "k": 0,
+      "obstruction": [
+        3
+      ]
+    },
+    {
+      "closure": true,
+      "recursive": true,
+      "cells": 2,
+      "k": 3,
+      "obstruction": []
+    }
+  ],
+  "summary": {
+    "N": 500,
+    "possible": 286,
+    "impossible": 214,
+    "unlockedAll": 215
+  }
+}
