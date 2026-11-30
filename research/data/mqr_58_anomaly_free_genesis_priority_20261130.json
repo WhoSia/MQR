@@ -1,0 +1,63 @@
+{
+  "date": "2026-11-30 KST",
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "choices": [
+    {
+      "id": "anomaly-free jointly enabled question genesis",
+      "score": [
+        0.99,
+        0.99,
+        0.97,
+        0.99,
+        0.94
+      ],
+      "decision": "execute",
+      "reason": "Haueis tool-concept cycles and Elliott problem/question distinction demand a positive mechanism beyond old question answering; exact physical witness and general finite criterion"
+    },
+    {
+      "id": "HEC/EC2 reproduction",
+      "score": [
+        0.97,
+        0.92,
+        0.87,
+        0.9,
+        0.86
+      ],
+      "decision": "retain as computational baseline, not manuscript center"
+    },
+    {
+      "id": "historical case reconstruction",
+      "score": [
+        0.99,
+        0.97,
+        0.81,
+        0.98,
+        0.86
+      ],
+      "decision": "retain; begin critical reading"
+    },
+    {
+      "id": "repeat finite policy tests",
+      "score": [
+        0.45,
+        0.32,
+        0.99,
+        0.25,
+        0.75
+      ],
+      "decision": "defer"
+    }
+  ],
+  "challenge": "Construct two physically coupled rival models agreeing on every old input-output history and every single new capability, yet disagreeing on joint new capabilities; characterize minimal diagnostic packages and bounds on finite distinguishing probes. Separate retrospective expressibility from historical invention.",
+  "protocol": {
+    "physical": "two symmetric coupled oscillators, common/differential actuation and readout; compare k_c=0,1,3, known m=1,k0=2, zero initial states; exact rational Markov parameters and static compliance",
+    "general": "finite-dimensional linear systems block transfer differences, Cayley-Hamilton bound; randomized integer systems verify finite prefix iff long prefix, designed serial delays for lower bound; no universal question-genesis theorem",
+    "paper": "draft with clear rival philosophical accounts, main result, limitations, falsifiable historical and empirical successor tests"
+  }
+}
