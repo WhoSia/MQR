@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-02 KST",
+  "source": {
+    "id": "1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1",
+    "modified": "2026-12-01T17:16:53.182Z",
+    "total": 31,
+    "MQR": 5
+  },
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "additional": {
+    "necessity": "need for current MQR manuscript or research program, not intrinsic work quality",
+    "substitute": "scope-specific adequacy of held or accessible alternatives",
+    "edition": "need for exact edition rather than adequate lawful text"
+  },
+  "rows": [
+    {
+      "no": 5,
+      "title": "Feest (2025) Operationism in Psychology",
+      "V": 0.99,
+      "D": 0.95,
+      "F": 0.3,
+      "I": 0.78,
+      "K": 0.43,
+      "necessity": 0.74,
+      "substitute": 0.84,
+      "edition": 0.2,
+      "verdict": "retain selective chapters, not whole-book blocker",
+      "evidence": "Publisher chapter abstracts plus held introduction; read held 2005 abstract/introduction and 2010 abstract/selected conceptual-tool discussion. Prioritize historical/memory/relational kinds material relevant to manuscript, not unrestricted whole-book acquisition.",
+      "substitutes": [
+        "1mHLsGGz88TDiXy9suW-Kizyd2h1eqbNl",
+        "1JXJyWfHOAVS3Uozgf8IsL8QQ9TDlqi0V",
+        "1LePHrGcp10C4Lr5135YsMKzMc5A64a9A",
+        "1culmas2VHU2YhhNnNIEjcDZg0_jRBr7H"
+      ],
+      "url": "https://academic.oup.com/chicago-scholarship-online/book/61052"
+    },
+    {
+      "no": 6,
+      "title": "Fraenkel (1927) Zehn Vorlesungen",
+      "V": 0.53,
+      "D": 0.31,
+      "F": 0.24,
+      "I": 0.31,
+      "K": 0.23,
+      "necessity": 0.15,
+      "substitute": 0.87,
+      "edition": 0.12,
+      "verdict": "stop active acquisition; retain bibliographic option",
+      "evidence": "Publisher identity and SEP set theory history bibliography; not a dependency for access/question thesis. Held 1923 Einleitung and van Dalen 2000 metadata, not identical text. Reopen only for specific historical claim about 1927 lectures.",
+      "substitutes": [
+        "1u9Woz-vDxjFFkvYnugn6zOVFIiEskXKx",
+        "17y_PQnvTsNyDcfrUTtck55WTM0oBDI6J"
+      ],
+      "url": "https://link.springer.com/book/10.1007/978-3-663-15741-0"
+    },
+    {
+      "no": 7,
+      "title": "Wedgwood (1784) Description and Use, 26-page pamphlet",
+      "V": 0.79,
+      "D": 0.43,
+      "F": 0.21,
+      "I": 0.26,
+      "K": 0.2,
+      "necessity": 0.12,
+      "substitute": 0.94,
+      "edition": 0.1,
+      "verdict": "stop chasing specific pamphlet; retain if dissemination/edition history",
+      "evidence": "Science Museum and Folger independently describe as extracted from May 9 1782 paper. Held two 1782 journal scans and distinct 1784 comparison paper, 1786 continuation; exact offprint not held or collated. Not claim identical wording; original text scan quality/readability holds remain.",
+      "substitutes": [
+        "17bsv_UoQpzvCtG93tDWAezu52g3GLtZA",
+        "1LYpU7LhgMQ-Smw_LwNO_PfrjvLGXWlNE",
+        "1fwIwmTTB80vyjqHnW-o0lNXYRNaTy2oy"
+      ],
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co422422/description-and-use-of-a-thermometer-for-measuring-the-higher-degrees-of-heat"
+    },
+    {
+      "no": 9,
+      "title": "Niiniluoto (1987) Truthlikeness",
+      "V": 0.87,
+      "D": 0.66,
+      "F": 0.23,
+      "I": 0.57,
+      "K": 0.33,
+      "necessity": 0.36,
+      "substitute": 0.85,
+      "edition": 0.15,
+      "verdict": "defer monograph until formal truthlikeness comparison",
+      "evidence": "Held 2014 Scientific Progress as Increasing Verisimilitude abstract/intro read, SEP Truthlikeness and Scientific Progress relevant. Distinguishes actual from evidence-estimated progress. Monograph contains more mathematical development; required if directly criticizing metric, not for scope of initial paper.",
+      "substitutes": [
+        "1fWk9Or8u9fOFuPydyr9H1VcJpmUWFkOY"
+      ],
+      "url": "https://plato.stanford.edu/entries/truthlikeness/"
+    },
+    {
+      "no": 23,
+      "title": "Kevin C. Elliott (2012) Epistemic and Methodological Iteration",
+      "V": 0.98,
+      "D": 0.93,
+      "F": 0.59,
+      "I": 0.83,
+      "K": 0.82,
+      "necessity": 0.86,
+      "substitute": 0.52,
+      "edition": 0.05,
+      "verdict": "retain top priority; any lawful complete version, not publisher PDF",
+      "evidence": "Publisher search excerpt distinguishes changes in knowledge claims vs interplay of research modes. Direct publisher open 403; Pitt author accepted DOC record and dev mirror search result only, no raw download verified. Distinct author from Steve Elliott 2016 manuscript. Need full reading for close comparison to MQR loop, not needed for current algebra.",
+      "substitutes": [
+        "14Gb6NUlrDzDy3ooOJVTFAavfd6xSb3bi"
+      ],
+      "url": "https://philsci-archive.pitt.edu/9041/"
+    }
+  ],
+  "decision": "advisory; no ledger removal or deletion requested; no parallel missing inventory; preserve existing shared ledger unchanged; scores subjective, no claim substitutes are identical or new PDFs held"
+}
