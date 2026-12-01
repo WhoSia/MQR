@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-02 KST",
+  "phase": "5.8",
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "choices": [
+    {
+      "id": "DMN historical boundary case and analytical witness",
+      "score": [
+        0.99,
+        0.99,
+        0.93,
+        0.99,
+        0.92
+      ],
+      "decision": "execute",
+      "reason": "primary study abstracts and held Haueis manuscript challenge universal anomaly-free framing; formalize representation-induced non-identifiability"
+    },
+    {
+      "id": "exact mechanical near-equivalence",
+      "score": [
+        0.99,
+        0.98,
+        0.94,
+        0.96,
+        0.92
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "question generation via independent tasks",
+      "score": [
+        0.99,
+        0.99,
+        0.84,
+        0.98,
+        0.86
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "repeat ideal transfer checks",
+      "score": [
+        0.42,
+        0.3,
+        0.99,
+        0.22,
+        0.74
+      ],
+      "decision": "defer"
+    }
+  ],
+  "protocol": {
+    "population": "m=2..12, P=I-J/m, Sigma_alpha=P+alpha J/m, alpha=.25,1,4; verify equal projected Gaussian laws, different raw correlation signs, known covariance of orthogonal common channel recovers alpha; unknown sensor noise observationally aliases alpha",
+    "sampling": "common-mode sensor z~N(0,alpha+tau²), known tau² in [0,1,4], balanced fixed three models, likelihood classification with n=32,128,512, 500 independent samples per true model and cell, fixed seed 20261202; projected-only baseline theoretical 1/3 Bayes accuracy, not estimated; simulated not fMRI data",
+    "historical": "compare Biswal1995, Raichle2001, Greicius2003, Murphy/Fox2009, Haueis2023 and Haueis-Margulies2026; record whether evidence shows anomaly, novel operational access, and cognitive mechanism; not assert original paper mechanism fits strictly"
+  }
+}
