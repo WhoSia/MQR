@@ -1,0 +1,81 @@
+{
+  "R": 10000,
+  "checks": 75,
+  "costPerStrategy": 96,
+  "rows": [
+    {
+      "theta": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sum": 0,
+      "centerDetect": 0.0501,
+      "faceDetect": 0.0496,
+      "faceTrueDetect": 0,
+      "faceFalseAny": 0.0496,
+      "allNonzeroDetected": null
+    },
+    {
+      "theta": [
+        0.5,
+        0,
+        0,
+        0
+      ],
+      "sum": 0.5,
+      "centerDetect": 0.6266,
+      "faceDetect": 0.1568,
+      "faceTrueDetect": 0.1249,
+      "faceFalseAny": 0.0378,
+      "allNonzeroDetected": 0.1249
+    },
+    {
+      "theta": [
+        0.5,
+        -0.5,
+        0,
+        0
+      ],
+      "sum": 0,
+      "centerDetect": 0.051,
+      "faceDetect": 0.2495,
+      "faceTrueDetect": 0.2306,
+      "faceFalseAny": 0.0252,
+      "allNonzeroDetected": 0.0102
+    },
+    {
+      "theta": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "sum": 1,
+      "centerDetect": 0.9958,
+      "faceDetect": 0.1276,
+      "faceTrueDetect": 0.1276,
+      "faceFalseAny": 0,
+      "allNonzeroDetected": 0
+    },
+    {
+      "theta": [
+        0.5,
+        0.5,
+        -0.5,
+        -0.5
+      ],
+      "sum": 0,
+      "centerDetect": 0.0476,
+      "faceDetect": 0.4158,
+      "faceTrueDetect": 0.4158,
+      "faceFalseAny": 0,
+      "allNonzeroDetected": 0.0001
+    }
+  ],
+  "centerRank": 1,
+  "faceRank": 4,
+  "centerSE": 0.21650635094610965,
+  "faceSE": 0.375
+}
