@@ -1,0 +1,40 @@
+{
+  "partitions": 4140,
+  "targets": 127,
+  "fixedTaskZeroRisk": 16,
+  "coarsestTaskPartition": [
+    17,
+    34,
+    68,
+    136
+  ],
+  "mergeChecks": 3598799,
+  "binary": {
+    "count": 127,
+    "pairCount": 8001,
+    "reversal": 8001,
+    "equalEntropy": 2541,
+    "strictEntropy": 5460,
+    "entropyOpposes": 5460,
+    "strictEntropyTargetComparisons": 693420,
+    "strictEntropyTargetReversals": 165172
+  },
+  "witness": {
+    "nuisance": {
+      "entropy": 2,
+      "errorC": 0.5,
+      "errorA": 0
+    },
+    "target": {
+      "entropy": 1,
+      "errorC": 0,
+      "errorA": 0.5
+    },
+    "parity": {
+      "baseline": 0.5,
+      "afterA": 0.5,
+      "afterB": 0.5,
+      "afterBoth": 0
+    }
+  }
+}
