@@ -1,0 +1,246 @@
+{
+  "masks": [
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "results": [
+    {
+      "id": "null",
+      "R": 10000,
+      "baselineRMSE": 0,
+      "methods": [
+        {
+          "name": "naive",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.3996,
+          "reject": 0.3996,
+          "transferRMSE": 0.038450383122960924
+        },
+        {
+          "name": "split",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.0515,
+          "reject": 0.0515,
+          "transferRMSE": 0.01918108507333148
+        },
+        {
+          "name": "bonferroni",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.0513,
+          "reject": 0.0513,
+          "transferRMSE": 0.018164304560195296
+        }
+      ],
+      "fourthDetect": 0.0516,
+      "curvatureDetect": 0.0517
+    },
+    {
+      "id": "onePair",
+      "R": 10000,
+      "baselineRMSE": 0.08333333333333333,
+      "methods": [
+        {
+          "name": "naive",
+          "selectedTrue": 0.806,
+          "confirmedTrue": 0.7528,
+          "confirmedFalse": 0.1234,
+          "reject": 0.8762,
+          "transferRMSE": 0.05182333909670648
+        },
+        {
+          "name": "split",
+          "selectedTrue": 0.5631,
+          "confirmedTrue": 0.2898,
+          "confirmedFalse": 0.02,
+          "reject": 0.3098,
+          "transferRMSE": 0.07474285749703201
+        },
+        {
+          "name": "bonferroni",
+          "selectedTrue": 0.806,
+          "confirmedTrue": 0.505,
+          "confirmedFalse": 0.0258,
+          "reject": 0.5308,
+          "transferRMSE": 0.0635879131111689
+        }
+      ],
+      "fourthDetect": 0.05,
+      "curvatureDetect": 0.0501
+    },
+    {
+      "id": "pairTriple",
+      "R": 10000,
+      "baselineRMSE": 0.09622504486493763,
+      "methods": [
+        {
+          "name": "naive",
+          "selectedTrue": 0.9489,
+          "confirmedTrue": 0.9318,
+          "confirmedFalse": 0.0433,
+          "reject": 0.9751,
+          "transferRMSE": 0.07581690801629454
+        },
+        {
+          "name": "split",
+          "selectedTrue": 0.7874,
+          "confirmedTrue": 0.4067,
+          "confirmedFalse": 0.0105,
+          "reject": 0.4172,
+          "transferRMSE": 0.08907260225770042
+        },
+        {
+          "name": "bonferroni",
+          "selectedTrue": 0.9489,
+          "confirmedTrue": 0.7501,
+          "confirmedFalse": 0.0156,
+          "reject": 0.7657,
+          "transferRMSE": 0.08036975995623764
+        }
+      ],
+      "fourthDetect": 0.0529,
+      "curvatureDetect": 0.0485
+    },
+    {
+      "id": "omittedFourth",
+      "R": 10000,
+      "baselineRMSE": 0.05555555555555555,
+      "methods": [
+        {
+          "name": "naive",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.405,
+          "reject": 0.405,
+          "transferRMSE": 0.06751779451690555
+        },
+        {
+          "name": "split",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.0507,
+          "reject": 0.0507,
+          "transferRMSE": 0.05866170238787567
+        },
+        {
+          "name": "bonferroni",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.0471,
+          "reject": 0.0471,
+          "transferRMSE": 0.05808628383710657
+        }
+      ],
+      "fourthDetect": 0.9815,
+      "curvatureDetect": 0.0524
+    },
+    {
+      "id": "curvature",
+      "R": 10000,
+      "baselineRMSE": 0.3651483716701107,
+      "methods": [
+        {
+          "name": "naive",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.3996,
+          "reject": 0.3996,
+          "transferRMSE": 0.36713251271541436
+        },
+        {
+          "name": "split",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.0525,
+          "reject": 0.0525,
+          "transferRMSE": 0.36566983598573694
+        },
+        {
+          "name": "bonferroni",
+          "selectedTrue": 0,
+          "confirmedTrue": 0,
+          "confirmedFalse": 0.0506,
+          "reject": 0.0506,
+          "transferRMSE": 0.36557987268722614
+        }
+      ],
+      "fourthDetect": 0.0455,
+      "curvatureDetect": 0.4302
+    },
+    {
+      "id": "mixed",
+      "R": 10000,
+      "baselineRMSE": 0.3745367509040705,
+      "methods": [
+        {
+          "name": "naive",
+          "selectedTrue": 0.8116,
+          "confirmedTrue": 0.756,
+          "confirmedFalse": 0.1248,
+          "reject": 0.8808,
+          "transferRMSE": 0.3687926263992042
+        },
+        {
+          "name": "split",
+          "selectedTrue": 0.5652,
+          "confirmedTrue": 0.2938,
+          "confirmedFalse": 0.0219,
+          "reject": 0.3157,
+          "transferRMSE": 0.3726623546337653
+        },
+        {
+          "name": "bonferroni",
+          "selectedTrue": 0.8116,
+          "confirmedTrue": 0.5009,
+          "confirmedFalse": 0.0254,
+          "reject": 0.5263,
+          "transferRMSE": 0.370682283562031
+        }
+      ],
+      "fourthDetect": 0.0523,
+      "curvatureDetect": 0.4284
+    }
+  ],
+  "oldDesignWitness": {
+    "oldPoints": 5,
+    "allCorners": 16,
+    "oldValues": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "allValues": [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      4
+    ]
+  },
+  "orthogonalityChecks": 256,
+  "totalReplicates": 60000,
+  "nominalNaiveNull": 0.4012630607616213
+}
