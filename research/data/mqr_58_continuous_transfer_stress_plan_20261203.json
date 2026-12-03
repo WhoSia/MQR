@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-03",
+  "status": "exploratory follow-up after discrete result",
+  "VDFIK": {
+    "continuousStress": [
+      0.99,
+      0.99,
+      0.97,
+      0.97,
+      0.94
+    ],
+    "repeatDiscrete": [
+      0.44,
+      0.31,
+      0.99,
+      0.25,
+      0.75
+    ],
+    "nearSymmetry": [
+      0.99,
+      0.98,
+      0.94,
+      0.96,
+      0.92
+    ]
+  },
+  "model": "same g(q), K and lambda now unrestricted linear regression parameters for estimator; true K=4 lambda=4; physical interpretation for true positive stiffness only; no clipping",
+  "protocol": {
+    "a": 0.25,
+    "b": [
+      0.26,
+      0.3,
+      0.5,
+      0.75
+    ],
+    "n": 32,
+    "sigma": 0.1,
+    "allocation": "balanced 16/16 versus exact integer optimum for each prospective task, n_a=1..31; report multi-task minimax relative variance design",
+    "tasks": [
+      "force at .5",
+      "force at 1",
+      "energy at .8"
+    ],
+    "rep": 5000,
+    "seed": 20261204,
+    "metric": "analytic prediction SD and MC RMSE under balanced design; no inverse prediction in this follow-up"
+  },
+  "outOfModel": "add mu*q^3*(q^2-a^2)*(q^2-b^2), b=.75, mu=16; same calibration and tangent, different held-out force, prove strict monotonicity via derivative lower bound"
+}
