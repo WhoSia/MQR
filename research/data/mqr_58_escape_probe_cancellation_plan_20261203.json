@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-03",
+  "status": "exploratory follow-up after 60000 trial benchmark",
+  "axes": [
+    "V",
+    "D",
+    "F",
+    "I",
+    "K"
+  ],
+  "priority": [
+    {
+      "id": "escape-probe rank and cancellation",
+      "score": [
+        0.99,
+        0.99,
+        0.97,
+        0.98,
+        0.94
+      ],
+      "decision": "execute"
+    },
+    {
+      "id": "repeat selection simulation",
+      "score": [
+        0.42,
+        0.3,
+        0.99,
+        0.22,
+        0.75
+      ],
+      "decision": "defer"
+    }
+  ],
+  "protocol": {
+    "model": "multilinear baseline plus h(x)=sum theta_j(1-x_j²), four factors, Gaussian known unit variance",
+    "cost": "64 fresh full-factorial corner observations shared as comparator; 32 additional observations either all at center or 8 each on four faces x_j=0 with remaining signs balanced exhaustively; 96 observations per strategy",
+    "patterns": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5,
+        0,
+        0,
+        0
+      ],
+      [
+        0.5,
+        -0.5,
+        0,
+        0
+      ],
+      [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      [
+        0.5,
+        0.5,
+        -0.5,
+        -0.5
+      ]
+    ],
+    "methods": "center contrast against corner mean at 1.959964; four face contrast tests at two-sided Bonferroni 2.497705474; any rejection; count false rejections per pattern and detection of at least one real nonzero theta; known noise, iid; no combined significance claim across prior experiments",
+    "R": 10000,
+    "seed": 20261204,
+    "verification": "exact design average of every nonconstant multilinear monomial zero; independent simulation of normal means; compare analytic cancellation; distinguish curvature detection from individual coefficient accuracy"
+  }
+}
