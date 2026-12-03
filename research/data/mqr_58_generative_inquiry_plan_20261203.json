@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "phase": "5.8",
+  "priority": [
+    {
+      "id": "model revision protocol",
+      "score": [
+        0.99,
+        0.99,
+        0.93,
+        0.99,
+        0.92
+      ],
+      "decision": "execute"
+    },
+    {
+      "id": "external physical dataset",
+      "score": [
+        0.99,
+        0.99,
+        0.78,
+        0.99,
+        0.86
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "near symmetry",
+      "score": [
+        0.99,
+        0.98,
+        0.94,
+        0.96,
+        0.92
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "historical primary reading",
+      "score": [
+        0.99,
+        0.98,
+        0.77,
+        0.98,
+        0.85
+      ],
+      "decision": "retain"
+    }
+  ],
+  "protocol": {
+    "domain": "four coded continuous variables x in [-1,1]; additive starting model; grammar six pairs and four triples; fourth-order interaction excluded; Gaussian noise known sigma=1",
+    "design": "two independent full 16-corner factorial batches, 4 reps per point per batch; total 128 observations; exact orthogonal Gaussian contrast coefficients simulated via sufficient statistics",
+    "scenarios": "null, one pair .25, two pair/triple .25, omitted fourth-order .5, hidden curvature .5*(1-x1^2), mixed pair .25 plus curvature .5",
+    "methods": "select maximum abs contrast on combined batches and naive 1.96; select on first batch and confirm on second at 1.96; full data Bonferroni across 10 contrasts at 2.807033768; separately independent center-vs-corner mean contrast with 16 center observations and 64 fresh corner observations; separately nominal .05 grammar lack-of-fit fourth-order test on independent confirmation; no combined FWER claim",
+    "metrics": "confirmed true/false term rates, detect grammar-excluded fourth and curvature, held-out uniform continuous task mean-response RMSE of starting model and selected extension, using known main effects for transfer only",
+    "replicates": 10000,
+    "seed": 20261203,
+    "limits": "closed grammar and fixed probe family; not autonomous invention; different diagnostic budgets explicitly recorded; no actual physical data"
+  }
+}
