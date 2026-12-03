@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-03",
+  "priority": [
+    {
+      "id": "external physical data grammar transfer",
+      "scores": [
+        0.99,
+        0.99,
+        0.82,
+        0.99,
+        0.88
+      ],
+      "decision": "execute"
+    },
+    {
+      "id": "grammar expansion termination",
+      "scores": [
+        0.99,
+        0.99,
+        0.91,
+        0.98,
+        0.91
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "history",
+      "scores": [
+        0.99,
+        0.98,
+        0.77,
+        0.98,
+        0.85
+      ],
+      "decision": "retain"
+    }
+  ],
+  "source": "R datasets pressure (19 historical tabulated values from Weast 1973); public CSV Rdatasets, computation only",
+  "protocol": "before loading numeric CSV: fit log pressure using linear/quadratic/cubic temperature Celsius, linear reciprocal absolute temperature (constant enthalpy Clausius–Clapeyron approximation), quadratic reciprocal temperature; OLS with centered/scaled input. train 0–200 C inclusive; validate 220–280 C; holdout 300–360 C. Reverse split train 160–360, validation 80–140, test 0–60 to assess transfer direction. Fixed grammar, no model selection on test; report log RMSE, relative and absolute errors by split, fit implied effective enthalpy for reciprocal linear model, acknowledge rounded historical data, not real experiment or autonomous discovery. Select grammar based on validation only; no external ground-truth enthalpy comparison needed. Compare raw first-principles model with polynomial grammar.",
+  "sourceLimit": "external empirical tabulation not SRBench official run; no hazardous material handling or laboratory activity"
+}
