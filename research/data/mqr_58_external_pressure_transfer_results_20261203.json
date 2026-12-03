@@ -1,0 +1,536 @@
+{
+  "source": "https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/pressure.csv",
+  "blobSha": "95e47efe15a960907987e8bcb0afebb57f5af4b8",
+  "splits": [
+    {
+      "id": "high",
+      "selected": "log_quadratic_inverse_K",
+      "models": [
+        {
+          "id": "log_linear_C",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.563891650222859,
+            "meanAbsRelative": 0.5643984132183087,
+            "absRMSE": 6.807195435790499
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 2.2720703355313785,
+            "meanAbsRelative": 9.840897265698684,
+            "absRMSE": 1702.7024363285007
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 4.864974773140663,
+            "meanAbsRelative": 163.52756837244726,
+            "absRMSE": 153661.57262539945
+          },
+          "parameters": 2,
+          "coeff": [
+            -1.8904012031271313,
+            3.5203978965108447
+          ],
+          "center": 100,
+          "scale": 63.245553203367585,
+          "effectiveEnthalpyKJmol": null,
+          "testPredictions": [
+            {
+              "t": 300,
+              "observed": 247,
+              "predicted": 10322.429416561765
+            },
+            {
+              "t": 320,
+              "observed": 376,
+              "predicted": 31423.835686303104
+            },
+            {
+              "t": 340,
+              "observed": 558,
+              "predicted": 95661.34185964538
+            },
+            {
+              "t": 360,
+              "observed": 806,
+              "predicted": 291215.0005410288
+            }
+          ]
+        },
+        {
+          "id": "log_quadratic_C",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.09972272382959074,
+            "meanAbsRelative": 0.07729662769778119,
+            "absRMSE": 0.5908737587939291
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 0.9035960121011174,
+            "meanAbsRelative": 0.5191813953166263,
+            "absRMSE": 67.16818896469735
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 3.072564287773327,
+            "meanAbsRelative": 0.9303610776987824,
+            "absRMSE": 519.9170909671527
+          },
+          "parameters": 3,
+          "coeff": [
+            -1.2619831939278545,
+            3.5203978965108447,
+            -0.6284180091992768
+          ],
+          "center": 100,
+          "scale": 63.245553203367585,
+          "effectiveEnthalpyKJmol": null,
+          "testPredictions": [
+            {
+              "t": 300,
+              "observed": 247,
+              "predicted": 36.10070293812124
+            },
+            {
+              "t": 320,
+              "observed": 376,
+              "predicted": 29.36730791923437
+            },
+            {
+              "t": 340,
+              "observed": 558,
+              "predicted": 21.068272192510843
+            },
+            {
+              "t": 360,
+              "observed": 806,
+              "predicted": 13.329381853788401
+            }
+          ]
+        },
+        {
+          "id": "log_cubic_C",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.047664180066328395,
+            "meanAbsRelative": 0.03348296307091614,
+            "absRMSE": 0.0955291979120107
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 0.43099932968789134,
+            "meanAbsRelative": 0.4758527442094991,
+            "absRMSE": 85.81520683386313
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 2.199276013777097,
+            "meanAbsRelative": 9.517805901731464,
+            "absRMSE": 9515.850677861476
+          },
+          "parameters": 4,
+          "coeff": [
+            -1.2619831939278545,
+            3.312341099474441,
+            -0.6284180091992768,
+            0.11688584103168743
+          ],
+          "center": 100,
+          "scale": 63.245553203367585,
+          "effectiveEnthalpyKJmol": null,
+          "testPredictions": [
+            {
+              "t": 300,
+              "observed": 247,
+              "predicted": 753.4282676402278
+            },
+            {
+              "t": 320,
+              "observed": 376,
+              "predicted": 1950.5576268426298
+            },
+            {
+              "t": 340,
+              "observed": 558,
+              "predicted": 5683.807088202322
+            },
+            {
+              "t": 360,
+              "observed": 806,
+              "predicted": 19059.658725785586
+            }
+          ]
+        },
+        {
+          "id": "log_linear_inverse_K",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.051700086886618916,
+            "meanAbsRelative": 0.027994629148217508,
+            "absRMSE": 0.12251329925354303
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 0.05156478374374139,
+            "meanAbsRelative": 0.05143704330982668,
+            "absRMSE": 6.1811206638276674
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 0.09412865167462793,
+            "meanAbsRelative": 0.09789090879742118,
+            "absRMSE": 58.482006587771075
+          },
+          "parameters": 2,
+          "coeff": [
+            -1.8904012031271322,
+            -3.564898630250929
+          ],
+          "center": 0.0027610631386281964,
+          "scale": 0.00048462688805313373,
+          "effectiveEnthalpyKJmol": 61.16089950611871,
+          "testPredictions": [
+            {
+              "t": 300,
+              "observed": 247,
+              "predicted": 266.5621806000273
+            },
+            {
+              "t": 320,
+              "observed": 376,
+              "predicted": 410.9030534232678
+            },
+            {
+              "t": 340,
+              "observed": 558,
+              "predicted": 615.7714209414822
+            },
+            {
+              "t": 360,
+              "observed": 806,
+              "predicted": 899.4994184604102
+            }
+          ]
+        },
+        {
+          "id": "log_quadratic_inverse_K",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.04859753416841219,
+            "meanAbsRelative": 0.030492230102351137,
+            "absRMSE": 0.021898347429260168
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 0.005158165984441837,
+            "meanAbsRelative": 0.004634498298676293,
+            "absRMSE": 0.5732504385688769
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 0.006800381230605825,
+            "meanAbsRelative": 0.006756728020715558,
+            "absRMSE": 3.6616316391911585
+          },
+          "parameters": 3,
+          "coeff": [
+            -1.8708061495503499,
+            -3.556855292073702,
+            -0.01959505357678224
+          ],
+          "center": 0.0027610631386281964,
+          "scale": 0.00048462688805313373,
+          "effectiveEnthalpyKJmol": null,
+          "testPredictions": [
+            {
+              "t": 300,
+              "observed": 247,
+              "predicted": 245.2204767650358
+            },
+            {
+              "t": 320,
+              "observed": 376,
+              "predicted": 373.77932694699354
+            },
+            {
+              "t": 340,
+              "observed": 558,
+              "predicted": 553.9937361551923
+            },
+            {
+              "t": 360,
+              "observed": 806,
+              "predicted": 800.5702722629801
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "selected": "log_quadratic_inverse_K",
+      "models": [
+        {
+          "id": "log_linear_C",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.17886600707045885,
+            "meanAbsRelative": 0.15869967447934882,
+            "absRMSE": 81.45281600840372
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 1.424506880582919,
+            "meanAbsRelative": 3.32994635415829,
+            "absRMSE": 1.1971057988970641
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 4.537139200906733,
+            "meanAbsRelative": 159.5028794417036,
+            "absRMSE": 0.2544262334311547
+          },
+          "parameters": 2,
+          "coeff": [
+            4.368042202542699,
+            1.6447964029360962
+          ],
+          "center": 260,
+          "scale": 63.245553203367585,
+          "effectiveEnthalpyKJmol": null,
+          "testPredictions": [
+            {
+              "t": 0,
+              "observed": 0.0002,
+              "predicted": 0.09129569961881344
+            },
+            {
+              "t": 20,
+              "observed": 0.0012,
+              "predicted": 0.1535819002549901
+            },
+            {
+              "t": 40,
+              "observed": 0.006,
+              "predicted": 0.2583626631311013
+            },
+            {
+              "t": 60,
+              "observed": 0.03,
+              "predicted": 0.43462976815216303
+            }
+          ]
+        },
+        {
+          "id": "log_quadratic_C",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.018380397726463334,
+            "meanAbsRelative": 0.016478324270550414,
+            "absRMSE": 6.739844783240276
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 0.4151457387791633,
+            "meanAbsRelative": 0.4625829720133635,
+            "absRMSE": 0.1659423450928097
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 2.0144438371165103,
+            "meanAbsRelative": 7.5301358280640365,
+            "absRMSE": 0.023644751778026114
+          },
+          "parameters": 3,
+          "coeff": [
+            4.5694959239724104,
+            1.6447964029360962,
+            -0.20145372142971166
+          ],
+          "center": 260,
+          "scale": 63.245553203367585,
+          "effectiveEnthalpyKJmol": null,
+          "testPredictions": [
+            {
+              "t": 0,
+              "observed": 0.0002,
+              "predicted": 0.0037098428383942265
+            },
+            {
+              "t": 20,
+              "observed": 0.0012,
+              "predicted": 0.010326920327928668
+            },
+            {
+              "t": 40,
+              "observed": 0.006,
+              "predicted": 0.027611378743358325
+            },
+            {
+              "t": 60,
+              "observed": 0.03,
+              "predicted": 0.07090997169354205
+            }
+          ]
+        },
+        {
+          "id": "log_cubic_C",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.0023537188728323206,
+            "meanAbsRelative": 0.002008540056619051,
+            "absRMSE": 0.6787853775008804
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 0.13840874029241856,
+            "meanAbsRelative": 0.12437966055108512,
+            "absRMSE": 0.04057618748323818
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 0.9270393187723778,
+            "meanAbsRelative": 1.4879833087603511,
+            "absRMSE": 0.004848412868758093
+          },
+          "parameters": 4,
+          "coeff": [
+            4.5694959239724104,
+            1.6014980886739794,
+            -0.20145372142971166,
+            0.024324895652874663
+          ],
+          "center": 260,
+          "scale": 63.245553203367585,
+          "effectiveEnthalpyKJmol": null,
+          "testPredictions": [
+            {
+              "t": 0,
+              "observed": 0.0002,
+              "predicted": 0.0008179199771715138
+            },
+            {
+              "t": 20,
+              "observed": 0.0012,
+              "predicted": 0.003221497196739238
+            },
+            {
+              "t": 40,
+              "observed": 0.006,
+              "predicted": 0.011530648482793152
+            },
+            {
+              "t": 60,
+              "observed": 0.03,
+              "predicted": 0.03767932814306837
+            }
+          ]
+        },
+        {
+          "id": "log_linear_inverse_K",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.004060844454839073,
+            "meanAbsRelative": 0.0034503779654498305,
+            "absRMSE": 1.6769902669769483
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 0.05894271902641502,
+            "meanAbsRelative": 0.055097479037076624,
+            "absRMSE": 0.026685298766718293
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 0.17892910297604614,
+            "meanAbsRelative": 0.18138525693741733,
+            "absRMSE": 0.0009181669541795783
+          },
+          "parameters": 2,
+          "coeff": [
+            4.368042202542699,
+            -1.6544883695992445
+          ],
+          "center": 0.00190272042567605,
+          "scale": 0.00022953198896369573,
+          "effectiveEnthalpyKJmol": 59.931435975682035,
+          "testPredictions": [
+            {
+              "t": 0,
+              "observed": 0.0002,
+              "predicted": 0.00024709265382903066
+            },
+            {
+              "t": 20,
+              "observed": 0.0012,
+              "predicted": 0.001495361900546283
+            },
+            {
+              "t": 40,
+              "observed": 0.006,
+              "predicted": 0.007190499444117257
+            },
+            {
+              "t": 60,
+              "observed": 0.03,
+              "predicted": 0.028634211976107878
+            }
+          ]
+        },
+        {
+          "id": "log_quadratic_inverse_K",
+          "train": {
+            "n": 11,
+            "logRMSE": 0.0013499721892034707,
+            "meanAbsRelative": 0.0009855108279969666,
+            "absRMSE": 0.20652939652138996
+          },
+          "validation": {
+            "n": 4,
+            "logRMSE": 0.020692687786701927,
+            "meanAbsRelative": 0.017869503145402643,
+            "absRMSE": 0.008617222491908582
+          },
+          "test": {
+            "n": 4,
+            "logRMSE": 0.07794816396204439,
+            "meanAbsRelative": 0.06467969889416963,
+            "absRMSE": 0.0019021431364317563
+          },
+          "parameters": 3,
+          "coeff": [
+            4.372338725238439,
+            -1.653275820552497,
+            -0.004296522695739723
+          ],
+          "center": 0.00190272042567605,
+          "scale": 0.00022953198896369573,
+          "effectiveEnthalpyKJmol": null,
+          "testPredictions": [
+            {
+              "t": 0,
+              "observed": 0.0002,
+              "predicted": 0.00019465544225438127
+            },
+            {
+              "t": 20,
+              "observed": 0.0012,
+              "predicted": 0.001257414145228992
+            },
+            {
+              "t": 40,
+              "observed": 0.006,
+              "predicted": 0.00634731327199402
+            },
+            {
+              "t": 60,
+              "observed": 0.03,
+              "predicted": 0.02621203978523735
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
