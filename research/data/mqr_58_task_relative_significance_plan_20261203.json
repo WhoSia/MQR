@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-03",
+  "phase": "5.8",
+  "priority": [
+    {
+      "id": "question relevance via independent tasks",
+      "V": 0.99,
+      "D": 0.99,
+      "F": 0.95,
+      "I": 0.98,
+      "K": 0.94,
+      "decision": "execute"
+    },
+    {
+      "id": "historical Faraday cross-check",
+      "V": 0.99,
+      "D": 0.96,
+      "F": 0.78,
+      "I": 0.98,
+      "K": 0.85,
+      "decision": "execute limited source depth"
+    },
+    {
+      "id": "near symmetry",
+      "V": 0.99,
+      "D": 0.98,
+      "F": 0.94,
+      "I": 0.96,
+      "K": 0.92,
+      "decision": "retain"
+    },
+    {
+      "id": "repeat prior grids",
+      "V": 0.42,
+      "D": 0.3,
+      "F": 0.99,
+      "I": 0.22,
+      "K": 0.74,
+      "decision": "defer"
+    }
+  ],
+  "protocol": {
+    "worlds": "8 equiprobable binary triples (a,b,c)",
+    "questions": "all set partitions via restricted growth strings, and all nonconstant binary targets modulo complement",
+    "risk": "Bayes 0-1 error after observing partition; exact integer counts; compare finer partition vs task risk order; count entropy-vs-risk reversals in all 2-block balanced questions and all targets; check all partitions against fixed task family a,b, a XOR b",
+    "witness": "two nuisance bits vs task bit; parity synergy, tasks a,b vs c; distinguish joint task vector from individual task marginals",
+    "scope": "known finite worlds and deterministic observations, prescribed external tasks; not a universal measure of science, no claims of novelty",
+    "historical": "Faraday 1845/1846 compare official archive, selected original passages, early biography, instrument museum. Distinguish historical formulation and answerability; no full original read claim"
+  },
+  "ledger": "31 items, same modified time as prior audit; no mutation without authorization"
+}
