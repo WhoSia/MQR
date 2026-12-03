@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-03 KST",
+  "phase": "5.8",
+  "priorities": [
+    {
+      "id": "held-out physical-task transfer and failure",
+      "scores": [
+        0.99,
+        0.99,
+        0.9,
+        0.99,
+        0.92
+      ],
+      "decision": "execute"
+    },
+    {
+      "id": "near symmetry quantitative access",
+      "scores": [
+        0.99,
+        0.98,
+        0.94,
+        0.96,
+        0.92
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "question-generation beyond fixed tasks",
+      "scores": [
+        0.99,
+        0.99,
+        0.84,
+        0.98,
+        0.86
+      ],
+      "decision": "retain"
+    },
+    {
+      "id": "historical primary text",
+      "scores": [
+        0.99,
+        0.98,
+        0.77,
+        0.98,
+        0.85
+      ],
+      "decision": "retain"
+    }
+  ],
+  "model": "normalized symmetric coupled spring system; differential restoring force g(q)=K q+lambda q^3(q^2-a^2), K=2+2kc, kc=0,1,3; a=.25; lambda=0,4,16; common response unchanged; strictly monotone; same local tangent and same calibration force at a for all lambda at fixed K",
+  "protocol": {
+    "prior": "uniform nine candidate worlds; exact discrete posterior, known independent Gaussian force noise SD .02,.1",
+    "designs": [
+      "old common force (uninformative)",
+      "single differential displacement a=.25 repeated n times",
+      "split n/2 each at .25,.75"
+    ],
+    "n": [
+      8,
+      32
+    ],
+    "replicates": 500,
+    "seed": 20261203,
+    "targets": [
+      "force at .5",
+      "force at 1",
+      "static displacement under force 3",
+      "potential energy integral at .8"
+    ],
+    "metrics": "posterior-mean squared prediction error by task across balanced worlds, posterior classification of K and lambda; no held-out task used to fit; also pointwise exact lower bound on worst absolute error at indistinguishable pair"
+  },
+  "scope": "normalized synthetic model family; known correct candidate list and noise; held-out tasks are prospectively defined by us, not independently motivated external dataset; no physical experiment",
+  "sources": [
+    "Brynjarsdottir and O'Hagan 2014 model discrepancy",
+    "Kerschen et al. 2006 nonlinear identification review"
+  ]
+}
