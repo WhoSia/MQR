@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-04 KST",
+  "purpose": "reconnect alien science, cross-level autonomy and question-directed access",
+  "priority": [
+    {
+      "id": "cross-practice interleaving and operational independence",
+      "score": [
+        0.99,
+        0.99,
+        0.95,
+        0.99,
+        0.94
+      ],
+      "decision": "execute"
+    },
+    {
+      "id": "manuscript restructure",
+      "score": [
+        0.99,
+        0.99,
+        0.94,
+        0.99,
+        0.94
+      ],
+      "decision": "execute scoped synopsis; preserve original manuscript"
+    },
+    {
+      "id": "more representation grids",
+      "score": [
+        0.65,
+        0.45,
+        0.98,
+        0.4,
+        0.75
+      ],
+      "decision": "defer"
+    },
+    {
+      "id": "historical evidence on actual concept generation",
+      "score": [
+        0.99,
+        0.98,
+        0.77,
+        0.98,
+        0.85
+      ],
+      "decision": "retain"
+    }
+  ],
+  "model": "finite deterministic resettable transition system, disjoint sets A/B of operation labels, two local output maps; exhaustive access assumed in reference verifier",
+  "protocol": "compute local trace-equivalence partitions by refinement; compare cross-action preservation on joint reachable states against independent BFS of true joint machine and two standalone copies; generate 500 seeded systems n=2..8, 2 A and 2 B actions, binary readouts; record disagreement witness lengths; fixed commuting/noncommuting hidden-state examples and delayed family. No identification of physical coreference from behavior alone.",
+  "scope": "standard automata equivalence/noninterference application, no originality claim; not historical or physical data"
+}
