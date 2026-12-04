@@ -1,0 +1,6568 @@
+{
+  "fixed": [
+    {
+      "id": "independent",
+      "n": 8,
+      "reachable": 4,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 4
+    },
+    {
+      "id": "hidden delayed cross effect",
+      "n": 8,
+      "reachable": 4,
+      "classes": [
+        4,
+        2
+      ],
+      "violations": 4,
+      "witness": [
+        1,
+        0
+      ],
+      "visited": 6
+    }
+  ],
+  "random": {
+    "N": 500,
+    "independent": 28,
+    "interference": 472,
+    "lengthCounts": {
+      "1": 406,
+      "2": 63,
+      "3": 3,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0,
+      "10": 0,
+      "11": 0,
+      "12": 0,
+      "13": 0,
+      "14": 0
+    }
+  },
+  "products": 100,
+  "results": [
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 17,
+      "witness": [
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        1,
+        6
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        4
+      ],
+      "violations": 22,
+      "witness": [
+        0,
+        3
+      ],
+      "visited": 19
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        3
+      ],
+      "violations": 13,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 104
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        2,
+        4
+      ],
+      "violations": 9,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 26,
+      "witness": [
+        1
+      ],
+      "visited": 9
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 25,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        2,
+        7
+      ],
+      "violations": 16,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 8,
+      "reachable": 6,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 20,
+      "witness": [
+        2
+      ],
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 5,
+      "classes": [
+        6,
+        4
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 2
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 18,
+      "witness": [
+        2,
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        1
+      ],
+      "violations": 5,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 6,
+      "reachable": 5,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 17,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 25,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        4
+      ],
+      "violations": 18,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        6
+      ],
+      "violations": 24,
+      "witness": [
+        3
+      ],
+      "visited": 14
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 18,
+      "witness": [
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 4,
+      "reachable": 3,
+      "classes": [
+        3,
+        4
+      ],
+      "violations": 7,
+      "witness": [
+        3
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 23,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 2,
+      "witness": [
+        2
+      ],
+      "visited": 5
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 6
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        2,
+        4
+      ],
+      "violations": 10,
+      "witness": [
+        1,
+        0
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 11,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        3
+      ],
+      "visited": 2
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        5
+      ],
+      "violations": 27,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 22,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 6
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 6,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 3,
+      "classes": [
+        3,
+        4
+      ],
+      "violations": 8,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        4,
+        6
+      ],
+      "violations": 15,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 8
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 6,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 16
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        1,
+        5
+      ],
+      "violations": 8,
+      "witness": [
+        1,
+        1,
+        0
+      ],
+      "visited": 26
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 12
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 31,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        3
+      ],
+      "violations": 10,
+      "witness": [
+        2
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 26,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 18,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        3,
+        4
+      ],
+      "violations": 12,
+      "witness": [
+        3
+      ],
+      "visited": 2
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 10,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 4,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 22,
+      "witness": [
+        2,
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        3
+      ],
+      "visited": 2
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 15,
+      "witness": [
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 1,
+      "witness": [
+        3
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 4,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 2,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 1,
+      "witness": [
+        1
+      ],
+      "visited": 2
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 5,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 27,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 14,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 29,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        3,
+        6
+      ],
+      "violations": 17,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        2
+      ],
+      "violations": 9,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 27,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 14
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 2,
+      "witness": [
+        2
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 13,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 2,
+      "witness": [
+        3
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 13,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 2,
+      "classes": [
+        3,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        2
+      ],
+      "visited": 5
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 6
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        3
+      ],
+      "violations": 14,
+      "witness": [
+        1
+      ],
+      "visited": 9
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        1,
+        0
+      ],
+      "visited": 9
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 8,
+      "witness": [
+        1,
+        0
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 21,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 5,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 23,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 20
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 5,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        2,
+        5
+      ],
+      "violations": 11,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 13,
+      "witness": [
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 8,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 26,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 25,
+      "witness": [
+        2
+      ],
+      "visited": 12
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        2
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 24,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        2,
+        4
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 19,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 4,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 13,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 16,
+      "witness": [
+        2
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        2,
+        4
+      ],
+      "violations": 8,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 4,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 10,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        4
+      ],
+      "violations": 19,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 18
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 5,
+      "witness": [
+        2
+      ],
+      "visited": 2
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 6,
+      "witness": [
+        2
+      ],
+      "visited": 9
+    },
+    {
+      "n": 2,
+      "reachable": 1,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 1
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        5
+      ],
+      "violations": 23,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 15
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        1,
+        4
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        2
+      ],
+      "violations": 8,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        5,
+        8
+      ],
+      "violations": 24,
+      "witness": [
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        1
+      ],
+      "violations": 4,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 3,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        1,
+        4
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 13
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        4,
+        8
+      ],
+      "violations": 25,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 8
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 8
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 19,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        2
+      ],
+      "violations": 15,
+      "witness": [
+        3
+      ],
+      "visited": 15
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 29,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 3,
+      "witness": [
+        2,
+        0,
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        2,
+        7
+      ],
+      "violations": 16,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 23,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 4,
+      "witness": [
+        3
+      ],
+      "visited": 6
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 10,
+      "witness": [
+        3
+      ],
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 17,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 25,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        3
+      ],
+      "violations": 18,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 23,
+      "witness": [
+        3
+      ],
+      "visited": 10
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 4,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 13,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 21,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 6,
+      "witness": [
+        0,
+        3
+      ],
+      "visited": 17
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 13,
+      "witness": [
+        3
+      ],
+      "visited": 8
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        8,
+        2
+      ],
+      "violations": 14,
+      "witness": [
+        3
+      ],
+      "visited": 6
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 26
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        3
+      ],
+      "visited": 13
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 5,
+      "witness": [
+        3
+      ],
+      "visited": 12
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 4,
+      "witness": [
+        2
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 14,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        5,
+        8
+      ],
+      "violations": 29,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        5
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 5,
+      "witness": [
+        0,
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 21,
+      "witness": [
+        1
+      ],
+      "visited": 9
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        3,
+        4
+      ],
+      "violations": 7,
+      "witness": [
+        3
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        2
+      ],
+      "visited": 2
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        3
+      ],
+      "violations": 17,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 5,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 27,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 20,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        4
+      ],
+      "violations": 26,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 10,
+      "witness": [
+        1,
+        0
+      ],
+      "visited": 6
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        4,
+        7
+      ],
+      "violations": 19,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        0,
+        1
+      ],
+      "visited": 17
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        3
+      ],
+      "visited": 2
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 27,
+      "witness": [
+        1
+      ],
+      "visited": 9
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 3,
+      "classes": [
+        4,
+        3
+      ],
+      "violations": 11,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 1,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 4,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 4,
+      "reachable": 3,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 10,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 6
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 24,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 1,
+      "witness": [
+        3,
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 13,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        6,
+        8
+      ],
+      "violations": 27,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 6,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        3
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 4,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 24,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        2
+      ],
+      "visited": 2
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 1,
+      "witness": [
+        2
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 4,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        3,
+        5
+      ],
+      "violations": 14,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 5,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 26,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 21,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 15
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 6,
+      "witness": [
+        3
+      ],
+      "visited": 11
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        3,
+        4
+      ],
+      "violations": 12,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 1,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 1
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        3
+      ],
+      "visited": 10
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 21,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 4,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 25,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 27,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 21,
+      "witness": [
+        3
+      ],
+      "visited": 15
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 19,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 25,
+      "witness": [
+        3
+      ],
+      "visited": 10
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        3
+      ],
+      "visited": 14
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 3,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 6,
+      "reachable": 5,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 15,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 22,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 6,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 8
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 4,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 8
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        2
+      ],
+      "violations": 8,
+      "witness": [
+        2,
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        8,
+        6
+      ],
+      "violations": 25,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 31,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        3,
+        6
+      ],
+      "violations": 17,
+      "witness": [
+        3,
+        1
+      ],
+      "visited": 34
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 10,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        1
+      ],
+      "visited": 2
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 15,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 9
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        3
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 4,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 6
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        3,
+        3
+      ],
+      "visited": 22
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        1,
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 21,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 2,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        3
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 23,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        2
+      ],
+      "violations": 10,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 21,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        4,
+        6
+      ],
+      "violations": 18,
+      "witness": [
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 13,
+      "witness": [
+        0,
+        0,
+        0
+      ],
+      "visited": 9
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        3
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        5,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 4,
+      "classes": [
+        5,
+        3
+      ],
+      "violations": 11,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 4,
+      "reachable": 3,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        5
+      ],
+      "violations": 22,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 4,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        4
+      ],
+      "violations": 17,
+      "witness": [
+        1,
+        3
+      ],
+      "visited": 17
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 24,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 22,
+      "witness": [
+        3
+      ],
+      "visited": 11
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        3
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 7,
+      "witness": [
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        4,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        1,
+        4
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        1,
+        5
+      ],
+      "violations": 8,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        2,
+        4
+      ],
+      "violations": 6,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 1,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 1
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 25,
+      "witness": [
+        3
+      ],
+      "visited": 10
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 25,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 3,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 27
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 20,
+      "witness": [
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 6,
+      "reachable": 4,
+      "classes": [
+        1,
+        5
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        3
+      ],
+      "violations": 18,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        1
+      ],
+      "violations": 5,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 24
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        4
+      ],
+      "violations": 19,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        3
+      ],
+      "visited": 10
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        2,
+        5
+      ],
+      "violations": 11,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 18
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 8,
+      "witness": [
+        3
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        2,
+        6
+      ],
+      "violations": 13,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 22
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 19,
+      "witness": [
+        3
+      ],
+      "visited": 9
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 12,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        2,
+        4
+      ],
+      "violations": 7,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        1,
+        8
+      ],
+      "violations": 14,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        2
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 5,
+      "witness": [
+        2
+      ],
+      "visited": 2
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 5,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        1,
+        5
+      ],
+      "violations": 8,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 6,
+      "witness": [
+        2
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 17,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 2,
+      "witness": [
+        3
+      ],
+      "visited": 2
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 2
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        2
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        5
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 5,
+      "classes": [
+        6,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        5,
+        7
+      ],
+      "violations": 27,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 19,
+      "witness": [
+        2
+      ],
+      "visited": 2
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 19,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 29,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 5,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 8
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 1,
+      "witness": [
+        3
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        3
+      ],
+      "visited": 2
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 29,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 3,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 9
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 26,
+      "witness": [
+        3
+      ],
+      "visited": 9
+    },
+    {
+      "n": 7,
+      "reachable": 5,
+      "classes": [
+        6,
+        4
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        5,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 6,
+      "witness": [
+        0,
+        3
+      ],
+      "visited": 10
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        5
+      ],
+      "violations": 23,
+      "witness": [
+        0,
+        3
+      ],
+      "visited": 13
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 8,
+      "witness": [
+        3
+      ],
+      "visited": 6
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        0
+      ],
+      "visited": 2
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        5
+      ],
+      "violations": 24,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 2
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 1,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 7
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 11,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        2,
+        6
+      ],
+      "violations": 18,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        2,
+        5
+      ],
+      "violations": 12,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        2,
+        5
+      ],
+      "violations": 14,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 30,
+      "witness": [
+        2
+      ],
+      "visited": 12
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 27,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        2
+      ],
+      "violations": 19,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        5,
+        7
+      ],
+      "violations": 22,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 5,
+      "classes": [
+        1,
+        5
+      ],
+      "violations": 8,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 30,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 14,
+      "witness": [
+        3
+      ],
+      "visited": 8
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 29,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 5,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 8,
+      "witness": [
+        3
+      ],
+      "visited": 9
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 26,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 14
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 2
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        3
+      ],
+      "visited": 12
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 11,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 3,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        3,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 14,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 22,
+      "witness": [
+        1
+      ],
+      "visited": 9
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 6,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 23,
+      "witness": [
+        3
+      ],
+      "visited": 9
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        3
+      ],
+      "violations": 10,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        2
+      ],
+      "visited": 9
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 22,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        3
+      ],
+      "visited": 14
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 26,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        2,
+        4
+      ],
+      "violations": 13,
+      "witness": [
+        2
+      ],
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 26,
+      "witness": [
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 28,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 2,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        2
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 11,
+      "witness": [
+        0,
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 27,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        0,
+        3
+      ],
+      "visited": 11
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        2
+      ],
+      "visited": 9
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 25,
+      "witness": [
+        0,
+        1
+      ],
+      "visited": 16
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 11,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 4,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        2,
+        8
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 22,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        2,
+        5
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 17
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        7,
+        6
+      ],
+      "violations": 17,
+      "witness": [
+        3
+      ],
+      "visited": 7
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 18,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        3,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 6,
+      "reachable": 5,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 16,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 22,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 5,
+      "reachable": 4,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 11,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 1,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 1
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 31,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 16,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 19,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 6,
+      "witness": [
+        2
+      ],
+      "visited": 2
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 25,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        5
+      ],
+      "violations": 22,
+      "witness": [
+        1,
+        0
+      ],
+      "visited": 13
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        5,
+        8
+      ],
+      "violations": 22,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 5,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 6,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 18,
+      "witness": [
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        3,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        2,
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 2,
+      "witness": [
+        3
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 5,
+      "witness": [
+        3
+      ],
+      "visited": 5
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        2
+      ],
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        3,
+        6
+      ],
+      "violations": 15,
+      "witness": [
+        1,
+        0
+      ],
+      "visited": 12
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 4,
+      "witness": [
+        2,
+        0
+      ],
+      "visited": 9
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 1,
+      "witness": [
+        3
+      ],
+      "visited": 4
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        2,
+        5
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 4,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 12,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 8,
+      "witness": [
+        3,
+        0
+      ],
+      "visited": 10
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 19,
+      "witness": [
+        0,
+        1
+      ],
+      "visited": 9
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 4,
+      "witness": [
+        1
+      ],
+      "visited": 2
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        5
+      ],
+      "violations": 21,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 12,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 4,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 11,
+      "witness": [
+        3,
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 19,
+      "witness": [
+        1
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 5,
+      "witness": [
+        0,
+        2
+      ],
+      "visited": 10
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        1,
+        5
+      ],
+      "violations": 8,
+      "witness": [
+        0,
+        1
+      ],
+      "visited": 12
+    },
+    {
+      "n": 8,
+      "reachable": 7,
+      "classes": [
+        2,
+        8
+      ],
+      "violations": 13,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 5,
+      "reachable": 4,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 12,
+      "witness": [
+        3
+      ],
+      "visited": 8
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        6
+      ],
+      "violations": 30,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 18
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 11,
+      "witness": [
+        0,
+        1
+      ],
+      "visited": 7
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        1,
+        2
+      ],
+      "visited": 8
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 7,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        6
+      ],
+      "violations": 25,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 17
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 17,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 12,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        3
+      ],
+      "violations": 8,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 19,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 4,
+      "witness": [
+        0
+      ],
+      "visited": 2
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        3,
+        2
+      ],
+      "violations": 8,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        3
+      ],
+      "violations": 12,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        3
+      ],
+      "violations": 19,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 5,
+      "classes": [
+        5,
+        7
+      ],
+      "violations": 13,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        2
+      ],
+      "violations": 10,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        5,
+        7
+      ],
+      "violations": 21,
+      "witness": [
+        3
+      ],
+      "visited": 6
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        6,
+        8
+      ],
+      "violations": 28,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        1,
+        4
+      ],
+      "violations": 5,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        1
+      ],
+      "violations": 3,
+      "witness": [
+        2
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 24,
+      "witness": [
+        2
+      ],
+      "visited": 6
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        1,
+        5
+      ],
+      "violations": 6,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        1,
+        3
+      ],
+      "violations": 5,
+      "witness": [
+        0
+      ],
+      "visited": 2
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        3,
+        4
+      ],
+      "violations": 10,
+      "witness": [
+        1
+      ],
+      "visited": 6
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        6,
+        7
+      ],
+      "violations": 23,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 26,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        1,
+        1
+      ],
+      "violations": 0,
+      "witness": null,
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 27,
+      "witness": [
+        1
+      ],
+      "visited": 3
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        6
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 2,
+      "witness": [
+        2
+      ],
+      "visited": 2
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 29,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        4,
+        5
+      ],
+      "violations": 12,
+      "witness": [
+        3
+      ],
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        5,
+        7
+      ],
+      "violations": 21,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 31,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        7
+      ],
+      "violations": 31,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 19,
+      "witness": [
+        2
+      ],
+      "visited": 11
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        5,
+        6
+      ],
+      "violations": 19,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 7,
+      "reachable": 6,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 21,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 26,
+      "witness": [
+        1
+      ],
+      "visited": 8
+    },
+    {
+      "n": 6,
+      "reachable": 6,
+      "classes": [
+        6,
+        5
+      ],
+      "violations": 20,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 3,
+      "witness": [
+        2
+      ],
+      "visited": 2
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        4
+      ],
+      "violations": 15,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 27,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 5,
+      "reachable": 5,
+      "classes": [
+        5,
+        5
+      ],
+      "violations": 14,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 2,
+      "reachable": 2,
+      "classes": [
+        2,
+        2
+      ],
+      "violations": 4,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 3,
+      "reachable": 3,
+      "classes": [
+        2,
+        3
+      ],
+      "violations": 9,
+      "witness": [
+        0
+      ],
+      "visited": 4
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        4
+      ],
+      "violations": 12,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        2,
+        4
+      ],
+      "violations": 11,
+      "witness": [
+        2
+      ],
+      "visited": 7
+    },
+    {
+      "n": 4,
+      "reachable": 4,
+      "classes": [
+        4,
+        3
+      ],
+      "violations": 12,
+      "witness": [
+        0
+      ],
+      "visited": 3
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        8,
+        8
+      ],
+      "violations": 29,
+      "witness": [
+        0
+      ],
+      "visited": 5
+    },
+    {
+      "n": 8,
+      "reachable": 8,
+      "classes": [
+        7,
+        8
+      ],
+      "violations": 24,
+      "witness": [
+        0,
+        0
+      ],
+      "visited": 11
+    },
+    {
+      "n": 7,
+      "reachable": 7,
+      "classes": [
+        7,
+        7
+      ],
+      "violations": 20,
+      "witness": [
+        3
+      ],
+      "visited": 4
+    }
+  ]
+}
