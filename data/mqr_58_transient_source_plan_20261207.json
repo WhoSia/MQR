@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-07",
+  "phase": "5.8",
+  "status": "prospective",
+  "lineage": [
+    "4.100 projection and target-relative quotient",
+    "4.122 P6 finite source kernels; physical HOLD",
+    "5.4 homometry calibrated reference",
+    "5.4 native composition residual automorphism",
+    "5.6 macro access lifts",
+    "5.8 diffusion gauge"
+  ],
+  "VDFIK": [
+    [
+      "one calibrated source full time vs steady sensors",
+      0.99,
+      0.99,
+      0.94,
+      0.99,
+      0.94
+    ],
+    [
+      "actual instrument data",
+      0.99,
+      0.99,
+      0.8,
+      0.99,
+      0.87
+    ],
+    [
+      "historical source and question genesis",
+      0.99,
+      0.98,
+      0.86,
+      0.99,
+      0.92
+    ]
+  ],
+  "predictions": [
+    "full right boundary transient transfer of one fixed positive calibrated source identifies warp in normalized diffusion gauge family via odd moments and monotone transport",
+    "unknown source density co-transforms and restores nonidentifiability",
+    "cosine density in resistance coordinate with integer modes multiple of 4 preserves steady uniform-source boundary flux and internal quarter-point sensors including under heating; transient transfer distinguishes",
+    "bounded Laplace parameter response has high-mode suppression and does not guarantee physical recovery"
+  ],
+  "test": "analytic closed form versus midpoint quadrature and separate finite volume on uniform physical grid; preserve tolerance failures; exact source, known normalization, no empirical data"
+}
