@@ -1,0 +1,45 @@
+{
+  "phase": "5.8",
+  "status": "prospective",
+  "selection": "cross-domain conservation/storage/transport structure; spatial gauge of 1D heat and RC diffusion; source and internal measurement as new questions",
+  "VDFIK": [
+    [
+      "cross-domain diffusion structure",
+      0.99,
+      0.99,
+      0.94,
+      0.99,
+      0.93
+    ],
+    [
+      "real periodic clock data",
+      0.99,
+      0.99,
+      0.82,
+      0.99,
+      0.89
+    ],
+    [
+      "near-resonance bounds",
+      0.98,
+      0.99,
+      0.93,
+      0.98,
+      0.95
+    ],
+    [
+      "repeat ideal ellipse",
+      0.28,
+      0.24,
+      0.99,
+      0.18,
+      0.82
+    ]
+  ],
+  "predictions": [
+    "positive endpoint-fixing spatial reparametrization preserves full boundary temperature/flux map under zero or corresponding initial data if conductivity and volumetric capacity transform together",
+    "uniform spatially calibrated source distinguishes some gauge partners, but finite source probes and finitely many fixed sensors cannot identify arbitrary warp",
+    "independently discretize on uniform physical grids and compare Laplace-domain boundary flux convergence; source tests both positive and negative examples"
+  ],
+  "scope": "dimensionless 1D linear diffusion; no physical experiment; prior art: Lange existing note, transformation thermodynamics literature public bibliographic screening; no claim of novel gauge mathematics"
+}
