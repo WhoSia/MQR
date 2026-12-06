@@ -1,0 +1,43 @@
+{
+  "phase": "5.8",
+  "status": "prospective",
+  "date": "2026-12-07",
+  "inheritance": [
+    "February 5 structural-generation essay recovered in MQR 42",
+    "5.4 four-spin marginal nonclosure 2026-11-27",
+    "4.100 quotient",
+    "5.8 LTI joint capability"
+  ],
+  "VDFIK": [
+    [
+      "moment-matched maximum entropy rival and cross response",
+      0.99,
+      0.99,
+      0.96,
+      0.99,
+      0.95
+    ],
+    [
+      "historical rival explanations",
+      0.99,
+      0.99,
+      0.86,
+      0.99,
+      0.93
+    ],
+    [
+      "physical independent data",
+      0.99,
+      0.99,
+      0.81,
+      0.99,
+      0.89
+    ]
+  ],
+  "predictions": [
+    "unique best pairwise maximum entropy fit exactly preserves all moments through order 3 by symmetry yet misses fourth moment",
+    "with calibrated equilibrium tilts, one field and pair readouts or two fields and single readouts cannot distinguish; two fields and disjoint pair readout distinguish",
+    "KL to best fit strictly positive for nonzero finite K, compare truncation to optimal fit"
+  ],
+  "scope": "equilibrium finite spin distributions, normalized exponential tilt assumed equally for both, no kinetics, empirical samples or arbitrary interventions"
+}
