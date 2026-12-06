@@ -1,0 +1,46 @@
+{
+  "phase": "5.8",
+  "date": "2026-12-07",
+  "status": "prospective",
+  "VDFIK": [
+    [
+      "disciplinary genesis: Mullins vs Abir-Am and Darden",
+      0.99,
+      0.99,
+      0.95,
+      0.99,
+      0.94
+    ],
+    [
+      "real diffusion observations",
+      0.99,
+      0.99,
+      0.81,
+      0.99,
+      0.89
+    ],
+    [
+      "further inverse model",
+      0.8,
+      0.75,
+      0.96,
+      0.7,
+      0.85
+    ],
+    [
+      "retrospective unrelated corpus",
+      0.95,
+      0.9,
+      0.84,
+      0.9,
+      0.85
+    ]
+  ],
+  "selection": "reopen known 5.5 historical branch and newly held Abir-Am critique, compare epistemic bridging, social network, legitimation and discipline birth; no numerical history or new phase by default",
+  "questions": [
+    "Does bridging create autonomous disciplines necessarily?",
+    "What can conflicting histories show about selecting the explanandum?",
+    "Can a recorded historical timeline distinguish methodological necessity from institutional formation?"
+  ],
+  "sourceGate": "held original articles Darden/Maull and Abir-Am, Mullins prior reading; image scan text must be checked against rendered pages; separate actual historical evidence from historians' interpretations"
+}
