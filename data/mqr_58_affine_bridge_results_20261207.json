@@ -1,0 +1,19 @@
+{
+  "seed": 20261207,
+  "sameNonzero": 400,
+  "centered": 400,
+  "differentRho": 400,
+  "nonAreal": 400,
+  "maxCenterError": 5.3751307568950885e-15,
+  "maxRhoError": 2.220446049250313e-15,
+  "maxBridgeError": 3.840858232960269e-14,
+  "maxTimingResidual": 9.62252223214069e-16,
+  "metricCases": 800,
+  "metricAdmissible": 600,
+  "metricRejected": 200,
+  "metricWitnesses": 200,
+  "maxInverseSquareResidual": 1.6653345369377348e-15,
+  "minAlternativeInverseSquareSpread": 0.005449779469456795,
+  "offDiagonalReflectionGap": 0.08495540212129238,
+  "execution": "Executed deterministic JavaScript function in current session; native Node CI not run; geometry and time observations constructed, not empirical."
+}
