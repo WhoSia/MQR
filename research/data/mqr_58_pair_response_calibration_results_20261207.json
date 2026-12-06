@@ -1,0 +1,204 @@
+{
+  "seed": 491208,
+  "c": 0.5800256583859739,
+  "dP": 0.33642976438608246,
+  "dQ": 0.43486102245981717,
+  "betaP": 0,
+  "betaQ": 0.14833585473083905,
+  "randomWeights": 1000,
+  "maxErr": 5.551115123125783e-16,
+  "leakage": [
+    {
+      "a": -0.6,
+      "unleakedB": 0.4049855437449693,
+      "targetB": 0.5800256583859739,
+      "lambda": -1.3865382229526217,
+      "eta": 0.23634123379989658,
+      "actualA": -0.5999999999999999,
+      "actualB": 0.5800256583859736
+    },
+    {
+      "a": -0.1,
+      "unleakedB": 0.47915347111038886,
+      "targetB": 0.5800256583859739,
+      "lambda": -0.7827026945976144,
+      "eta": 0.14438842346560837,
+      "actualA": -0.1,
+      "actualB": 0.5800256583859739
+    },
+    {
+      "a": 0.1,
+      "unleakedB": 0.5088206420565566,
+      "targetB": 0.5800256583859739,
+      "lambda": -0.5768257765486964,
+      "eta": 0.10426891164488214,
+      "actualA": 0.10000000000000028,
+      "actualB": 0.580025658385974
+    },
+    {
+      "a": 0.6,
+      "unleakedB": 0.5829885694219762,
+      "targetB": 0.5800256583859739,
+      "lambda": 0.03132590175275418,
+      "eta": -0.004574502040673421,
+      "actualA": 0.5999999999999999,
+      "actualB": 0.580025658385974
+    },
+    {
+      "a": 0.9,
+      "unleakedB": 0.627489325841228,
+      "targetB": 0.5800256583859739,
+      "lambda": 0.821296427282034,
+      "eta": -0.07529554620175155,
+      "actualA": 0.9000000000000001,
+      "actualB": 0.5800256583859739
+    }
+  ],
+  "rows": [
+    {
+      "n": 256,
+      "span": 0.2,
+      "model": "P",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0,
+      "meanWidth": 2,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.1991225638432628
+    },
+    {
+      "n": 256,
+      "span": 0.2,
+      "model": "Q",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0,
+      "meanWidth": 2,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.1991225638432628
+    },
+    {
+      "n": 256,
+      "span": 1.2,
+      "model": "P",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0,
+      "meanWidth": 1.328656061616595,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.1991225638432628
+    },
+    {
+      "n": 256,
+      "span": 1.2,
+      "model": "Q",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0,
+      "meanWidth": 1.3302572520612463,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.1991225638432628
+    },
+    {
+      "n": 4096,
+      "span": 0.2,
+      "model": "P",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0,
+      "meanWidth": 1.8906151590043445,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.0497806409608157
+    },
+    {
+      "n": 4096,
+      "span": 0.2,
+      "model": "Q",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0,
+      "meanWidth": 1.8313758140265597,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.0497806409608157
+    },
+    {
+      "n": 4096,
+      "span": 1.2,
+      "model": "P",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0.119,
+      "meanWidth": 0.3319896007222654,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.0497806409608157
+    },
+    {
+      "n": 4096,
+      "span": 1.2,
+      "model": "Q",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0.12266666666666666,
+      "meanWidth": 0.3320273248095213,
+      "empty": 0,
+      "excludeZero": 0.12266666666666666,
+      "eps": 0.0497806409608157
+    },
+    {
+      "n": 65536,
+      "span": 0.2,
+      "model": "P",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0,
+      "meanWidth": 0.49767538858462806,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.012445160240203925
+    },
+    {
+      "n": 65536,
+      "span": 0.2,
+      "model": "Q",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 0,
+      "meanWidth": 0.4981618467536514,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.012445160240203925
+    },
+    {
+      "n": 65536,
+      "span": 1.2,
+      "model": "P",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 1,
+      "meanWidth": 0.08297057216009543,
+      "empty": 0,
+      "excludeZero": 0,
+      "eps": 0.012445160240203925
+    },
+    {
+      "n": 65536,
+      "span": 1.2,
+      "model": "Q",
+      "reps": 3000,
+      "coverage": 1,
+      "rejectOther": 1,
+      "meanWidth": 0.08296887804406353,
+      "empty": 0,
+      "excludeZero": 1,
+      "eps": 0.012445160240203925
+    }
+  ],
+  "scope": "exact local reweighting and independent binomial sampling; Hoeffding confidence set; not physical"
+}
