@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-07 KST",
+  "phase": "5.8",
+  "conversation": "MQR 49",
+  "status": "prospective, before numerical experiment",
+  "candidates": [
+    {
+      "name": "derive affine bridge of timed ellipses and distinguish metric warrant",
+      "V": 0.99,
+      "D": 0.99,
+      "F": 0.94,
+      "I": 0.98,
+      "K": 0.94
+    },
+    {
+      "name": "historical source and structural explanation",
+      "V": 0.99,
+      "D": 0.97,
+      "F": 0.86,
+      "I": 0.98,
+      "K": 0.88
+    },
+    {
+      "name": "actual astronomical observations",
+      "V": 0.99,
+      "D": 0.99,
+      "F": 0.76,
+      "I": 0.99,
+      "K": 0.85
+    },
+    {
+      "name": "repeat old ellipse checks",
+      "V": 0.4,
+      "D": 0.3,
+      "F": 0.99,
+      "I": 0.22,
+      "K": 0.76
+    }
+  ],
+  "selection": "First candidate extends MQR 48 without planted unit/coordinate or force center; retains physical and historical alternatives. Known local ellipse geometry, ordered ideal timestamps, affine clocks and constant areal rate are explicit assumptions. No claim of common world from equivalence.",
+  "predictions": [
+    "Recovered timing harmonic amplitude rho invariant under invertible affine spatial maps and positive affine clocks; nonzero center and travel orientation can select unique affine bridge, center-zero remains rotation ambiguous.",
+    "For nonzero rho, in a whitened frame aligned to center, continuous radial acceleration on one orbit permits SPD metrics diag(A,B) with |A-B|<=A*rho; inverse-square additionally B/A=1-rho^2. Same complete timed observations can support inequivalent metric/force interpretations. Boundary and rho=0 treated separately."
+  ],
+  "checks": "Seeded synthetic independent native frames, time units/origins, no planted cross-pair labels used by solver; positive/negative rho, metric thresholds, same rho different metrics, timing model violation. Save exact script and result; no physical experiment or CI inferred.",
+  "prior": "Read MQR 48/47/46/1 archives via Drive all line windows and selected key passages; CURRENT doctrine, 5.8/5.7 constitutions, Method Shelf, Paper Study Library, Wigner note and Telegram RT-20261207-003 APPLIED. Ledger read: 10 entries including Wigner incomplete version; no new load-bearing source required for deduction from existing mechanics. No new external source ownership claim.",
+  "engineering": "Use connected GitHub and small deterministic numerical script, no performance-critical bottleneck measured, no unnecessary Rust port."
+}
