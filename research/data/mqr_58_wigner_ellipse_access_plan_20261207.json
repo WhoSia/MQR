@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-07",
+  "phase": "5.8",
+  "priority": [
+    {
+      "id": "Wigner focused study and Elliott telegram",
+      "V": 0.99,
+      "D": 0.98,
+      "F": 0.98,
+      "I": 0.99,
+      "K": 0.96,
+      "decision": "execute"
+    },
+    {
+      "id": "elliptic trajectory, center and timing identifiability",
+      "V": 0.99,
+      "D": 0.99,
+      "F": 0.96,
+      "I": 0.99,
+      "K": 0.94,
+      "decision": "execute"
+    },
+    {
+      "id": "partial native bridge",
+      "V": 0.99,
+      "D": 0.99,
+      "F": 0.88,
+      "I": 0.99,
+      "K": 0.91,
+      "decision": "retain"
+    },
+    {
+      "id": "additional fit grids",
+      "V": 0.55,
+      "D": 0.4,
+      "F": 0.99,
+      "I": 0.35,
+      "K": 0.77,
+      "decision": "defer"
+    }
+  ],
+  "study": {
+    "notion": "https://app.notion.com/p/42eef561cf9281e7b4affb190796d2c5",
+    "drive": "14frWbCkeDTcSKaYWcluGfmFI2uXA8b6G",
+    "sha256": "ea41c389238a9da40bb310482c6b2d0a3463fbc958565f5bca6b81173117f117"
+  },
+  "protocol": "Ellipse r(E)=(a cos E,b sin E), a>b>0; any internal proposed force center c=(a u,b v). For positive constant angular momentum h=ab n (same period T=2pi/n), derive D=1-u cos E-v sin E, t(E) and acceleration. Classify when acceleration magnitude can be a single-valued function of R=|r-c| on full closed ellipse; separate continuity from smoothness, do not claim global uniqueness. Verify quarter timing recovery and radial-law classification on a=2,b=1.6 and a=2,b=1 with exact special center/focus, other admissible axis centers, inadmissible axis and off-axis examples. Check residual and collisions of equal-R with unequal D by construction, independent numerical verification. No physical experiment or new mathematical priority claim. Elliott apply to distinguish possible new test from established knowledge."
+}
