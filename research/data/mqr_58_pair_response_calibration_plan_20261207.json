@@ -1,0 +1,42 @@
+{
+  "phase": "5.8",
+  "status": "prospective",
+  "inheritance": [
+    "4.122 P0 calibration",
+    "4.100 quotient refinement",
+    "1.55 independence renewal",
+    "5.8 maxent joint response"
+  ],
+  "VDFIK": [
+    [
+      "unknown local reweighting and response calibration",
+      0.99,
+      0.99,
+      0.95,
+      0.99,
+      0.94
+    ],
+    [
+      "physical data",
+      0.99,
+      0.99,
+      0.81,
+      0.99,
+      0.89
+    ],
+    [
+      "historical explanation",
+      0.99,
+      0.98,
+      0.88,
+      0.99,
+      0.93
+    ]
+  ],
+  "predictions": [
+    "arbitrary positive local weight on pair A preserves conditional law of B given A; baseline and post pair means identify fourth moment if A mean changes",
+    "untrusted nonlocal weight on B can mimic expected response and invalidate inference",
+    "ratio estimator unstable for weak shift; use bounded residual confidence set rather than treating denominator as exact"
+  ],
+  "test": "seeded exact enumeration, independent calibration simulation with binomial samples, Hoeffding simultaneous bounds; no physical experiment"
+}
