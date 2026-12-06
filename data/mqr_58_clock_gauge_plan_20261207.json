@@ -1,0 +1,45 @@
+{
+  "phase": "5.8",
+  "status": "prospective",
+  "candidates": [
+    [
+      "clock gauge and noisy bridge",
+      0.99,
+      0.99,
+      0.94,
+      0.99,
+      0.94
+    ],
+    [
+      "structural explanation original reading",
+      0.99,
+      0.98,
+      0.88,
+      0.99,
+      0.9
+    ],
+    [
+      "physical metric data",
+      0.99,
+      0.99,
+      0.78,
+      0.99,
+      0.86
+    ],
+    [
+      "repeat noiseless tests",
+      0.34,
+      0.25,
+      0.99,
+      0.2,
+      0.8
+    ]
+  ],
+  "selection": "derive exact confounding of clock and dynamics, dual recurrence clock constraints, and simulate known-geometry phase-balanced timestamp noise with calibrated confidence disks",
+  "predictions": [
+    "arbitrary increasing clock can convert any positive areal timing into any other on a single ellipse",
+    "two exact global incommensurate recurrences force an affine continuous clock; rational periods permit nonaffine periodic clock error",
+    "known Gaussian time noise yields exact coefficient confidence disk; near-zero center loses orientation resolution"
+  ],
+  "scope": "known geometry, exact period, phase-balanced design, independent Gaussian timestamp noise; no actual astronomy or calibrated instrument"
+}
