@@ -1,0 +1,17 @@
+{
+  "phase": "5.8",
+  "status": "prospective",
+  "inheritance": [
+    "4.100 fixed quotient",
+    "4.122 measurement kernel",
+    "5.8 target identity and maxent"
+  ],
+  "source": "Peters et al held v3 section 4.3 Theorem 2(iii) and remark(ii), appendix F.3; published text p963–964; section 5 proposition 3",
+  "hypotheses": [
+    "X=A Z, A uniform [0,sqrt(3)], Z and epsilon independent N(0,1), Y=X+epsilon; empty predictor set preserves first two moments but not fourth moment",
+    "full distribution vs first two moments distinguish even though true conditional law remains invariant",
+    "independent additive vector shifts Z_e with PSD covariance C_e produce residual variance contrast (b-gamma)^T C_e(b-gamma); exact equivalence class b+intersection kernels, conditional on no target mechanism drift"
+  ],
+  "design": "closed-form moments; seeded Monte Carlo independent per trial; report variance and fourth moment tests with independent training-free known zero mean, asymptotic calibration only; no causal performance claims for author package",
+  "priority": "source audit and precise counterexample over repetitive exact model; maintain open phase"
+}
