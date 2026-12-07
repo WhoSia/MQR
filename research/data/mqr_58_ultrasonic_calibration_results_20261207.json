@@ -1,0 +1,74 @@
+{
+  "n": 54,
+  "levels": 22,
+  "sha256_transcription": "60224e568bd859123ce76cdb38fbc6100f91b0ae781fa7fd51100af41cb27704",
+  "pure_error_sse": 279.37650327380965,
+  "pure_error_df": 32,
+  "common_inverse_n": 43,
+  "models": {
+    "nist": {
+      "params": [
+        0.16657666236769722,
+        0.005165329082347588,
+        0.012150007210825573
+      ],
+      "sse": 513.0480294068657,
+      "interior": {
+        "n": 45,
+        "forward_rmse": 3.1365028337293825,
+        "inverse_n": 44,
+        "inverse_rmse": 0.3561556730750283
+      },
+      "edge": {
+        "n": 9,
+        "forward_rmse": 5.077591543878202,
+        "inverse_n": 2,
+        "inverse_rmse": 0.47668402379472496
+      },
+      "common_inverse_rmse": 0.36023573684197346
+    },
+    "exp_offset": {
+      "params": [
+        119.48889502033879,
+        0.9954956555232676,
+        7.139149762811047
+      ],
+      "sse": 583.0770571595281,
+      "interior": {
+        "n": 45,
+        "forward_rmse": 3.417078605886646,
+        "inverse_n": 43,
+        "inverse_rmse": 0.3755432055464508
+      },
+      "edge": {
+        "n": 9,
+        "forward_rmse": 7.697764559049003,
+        "inverse_n": 0,
+        "inverse_rmse": null
+      },
+      "common_inverse_rmse": 0.3755432055464508
+    },
+    "power": {
+      "params": [
+        177.8113110223695,
+        1.0421365074134938,
+        1.7997528852408857
+      ],
+      "sse": 508.2242864147695,
+      "interior": {
+        "n": 45,
+        "forward_rmse": 3.187399127775274,
+        "inverse_n": 44,
+        "inverse_rmse": 0.3482416947263279
+      },
+      "edge": {
+        "n": 9,
+        "forward_rmse": 5.73560704499768,
+        "inverse_n": 0,
+        "inverse_rmse": null
+      },
+      "common_inverse_rmse": 0.35106921468075153
+    }
+  },
+  "scope": "Executed local Python SciPy; summary of generated output; full row-level results regenerate with committed code; CSV is transcription, not official file bytes."
+}
