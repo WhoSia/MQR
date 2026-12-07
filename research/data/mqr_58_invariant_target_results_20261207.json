@@ -1,0 +1,195 @@
+{
+  "rows": [
+    {
+      "scenario": "physical",
+      "environments": 1,
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "intersection": 0
+    },
+    {
+      "scenario": "physical",
+      "environments": 2,
+      "accepted": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "intersection": 1
+    },
+    {
+      "scenario": "physical",
+      "environments": 3,
+      "accepted": [
+        3,
+        7
+      ],
+      "intersection": 3
+    },
+    {
+      "scenario": "physical",
+      "environments": 4,
+      "accepted": [
+        3,
+        7
+      ],
+      "intersection": 3
+    },
+    {
+      "scenario": "different_measurement",
+      "environments": 1,
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "intersection": 0
+    },
+    {
+      "scenario": "different_measurement",
+      "environments": 2,
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "intersection": 0
+    },
+    {
+      "scenario": "different_measurement",
+      "environments": 3,
+      "accepted": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "intersection": 2
+    },
+    {
+      "scenario": "different_measurement",
+      "environments": 4,
+      "accepted": [
+        6,
+        7
+      ],
+      "intersection": 6
+    },
+    {
+      "scenario": "target_shift",
+      "environments": 1,
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "intersection": 0
+    },
+    {
+      "scenario": "target_shift",
+      "environments": 2,
+      "accepted": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "intersection": 1
+    },
+    {
+      "scenario": "target_shift",
+      "environments": 3,
+      "accepted": [
+        3,
+        7
+      ],
+      "intersection": 3
+    },
+    {
+      "scenario": "target_shift",
+      "environments": 4,
+      "accepted": [
+        3,
+        7
+      ],
+      "intersection": 3
+    },
+    {
+      "scenario": "target_shift",
+      "environments": 5,
+      "accepted": [],
+      "intersection": null
+    }
+  ],
+  "transformed": [
+    {
+      "environments": 1,
+      "accepted": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "intersection": 0
+    },
+    {
+      "environments": 2,
+      "accepted": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "intersection": 1
+    },
+    {
+      "environments": 3,
+      "accepted": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "intersection": 1
+    },
+    {
+      "environments": 4,
+      "accepted": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "intersection": 1
+    }
+  ],
+  "scope": "exact population Gaussian conditional means; independent coordinates and common covariance, no fitted data"
+}
