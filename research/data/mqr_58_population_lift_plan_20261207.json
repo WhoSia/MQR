@@ -1,0 +1,20 @@
+{
+  "phase": "5.8",
+  "status": "prospective",
+  "sources": [
+    "Anderson 1972 full text and existing study note",
+    "Ross 2020 pp1–17 and references"
+  ],
+  "inheritance": [
+    "5.4 emergence and universality",
+    "5.6 macro access lifts",
+    "4.100 target-relative quotient"
+  ],
+  "question": "When does population-level invariance to implementation of a macro intervention warrant type-level invariance?",
+  "predictions": [
+    "population weights form matrix W; response contrasts D are hidden iff WD=0",
+    "uniform population can cancel heterogeneous effects; diverse full-rank weights rule out such cancellation within known finite type model",
+    "small singular value amplifies uncertainty"
+  ],
+  "test": "exact integer enumeration of three-type binary-outcome contrasts, multiple weight designs, finite tolerance examples; no empirical study or arbitrary causal identification"
+}
