@@ -1,0 +1,52 @@
+{
+  "phase": "5.8",
+  "date": "2026-12-07",
+  "status": "prospective before fitting",
+  "source": "https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/Chwirut2.dat",
+  "baseline": "fit certified NIST nonlinear regression and compare predictions; prior 5.7 Pontius/Norris",
+  "URA": {
+    "telegram": "RT-20261207-010",
+    "mode": "EXPLORATION",
+    "questions": [
+      "A04",
+      "A07",
+      "A09",
+      "A12"
+    ],
+    "change": "separate interpolation at held-out distance groups from edge extrapolation; compare two distinct three-parameter monotone rival curve families; separate fit certification from physical calibration and causal identification",
+    "scope": "pilot not new authority; no promotion"
+  },
+  "VDFIK": [
+    [
+      "actual grouped ultrasonic calibration data",
+      0.99,
+      0.99,
+      0.93,
+      0.99,
+      0.94
+    ],
+    [
+      "repeat synthetic slope",
+      0.35,
+      0.3,
+      0.99,
+      0.25,
+      0.8
+    ],
+    [
+      "historical alternative explanations",
+      0.99,
+      0.98,
+      0.86,
+      0.99,
+      0.93
+    ]
+  ],
+  "models": [
+    "NIST exp(-b1*x)/(b2+b3*x)",
+    "positive offset exponential A exp(-k*x)+C",
+    "positive shifted power A/(x+B)^p"
+  ],
+  "design": "unweighted least squares with positive parameter constraints, multi-start, group holdout all rows of each x; interior and endpoint separate; inverse prediction only if y within fit curve on training support, report exclusion counts; do not rank inverse RMSE across different included sets without common subset; report residual variation by x and lack-of-fit pure-error decomposition as descriptive",
+  "limitations": "published numerical table, not instrument traces, no chronology or independent reference uncertainty, model discrimination limited to curve shape"
+}
