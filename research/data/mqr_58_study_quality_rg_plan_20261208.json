@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "phase": "5.8",
+  "scope": "existing note audit, not whole library",
+  "reference": [
+    "Anderson",
+    "Lange"
+  ],
+  "sample": [
+    "Wilson",
+    "Rubenstein",
+    "Ross",
+    "Feest",
+    "Peters"
+  ],
+  "repair": [
+    "Wilson pp3195–3203 visually checked, derive Gaussian and quartic recurrence and compare numerical integration",
+    "Rubenstein appendix D.1, norm restriction and fixed-point counterexample",
+    "separate teach-back questions and solutions"
+  ],
+  "predictions": [
+    "Gaussian recurrence r'=4r",
+    "quartic perturbation error O(g^3) for fixed r and finite z",
+    "spectral radius below 1 alone fails under coordinate clamping"
+  ],
+  "no_promotion": "partial reading stays partial; no independent reviewer"
+}
