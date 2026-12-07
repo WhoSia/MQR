@@ -1,0 +1,43 @@
+{
+  "phase": "5.8",
+  "status": "prospective",
+  "papers": [
+    "Feest 2011 §§1–6",
+    "Peters et al. held arXiv v3 §§1–3 selected"
+  ],
+  "inheritance": [
+    "4.100 fixed observation quotient",
+    "4.122 independent calibration",
+    "5.7 invariant prediction partial reading",
+    "5.8 pair response"
+  ],
+  "model": "independent unit Gaussian X1,X2,X3, epsilon; Y=X1+X2+eps. compare Yobs=Y-X1+X3 (fixed alternative measurement target) and environment-dependent offset",
+  "design": "enumerate all 8 subsets, exact Gaussian population conditional mean, slopes, residual variance, check baseline/shift X1/shift X2/shift X3 cumulatively; finite sample not necessary for exact counterexample; independent local Python check if possible",
+  "prediction": "true target identifies X1,X2 after shifts; fixed changed target identifies X2,X3; if target itself shifts in an environment with identical X distribution no invariant set; report empty family separately from empty intersection",
+  "VDFIK": [
+    [
+      "target stability + ICP",
+      0.99,
+      0.99,
+      0.96,
+      0.99,
+      0.94
+    ],
+    [
+      "weighted ultrasonic",
+      0.97,
+      0.98,
+      0.93,
+      0.97,
+      0.94
+    ],
+    [
+      "physical reference provenance",
+      0.99,
+      0.99,
+      0.81,
+      0.99,
+      0.91
+    ]
+  ]
+}
