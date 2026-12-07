@@ -1,0 +1,20 @@
+{
+  "phase": "5.8",
+  "date": "2026-12-08",
+  "status": "prospective",
+  "sources": [
+    "Wilson 1971 II selected §§I II III VI",
+    "Rubenstein et al 2017 §§1–6 Appendix C,D selected"
+  ],
+  "inheritance": [
+    "5.4 hidden spin effective interactions",
+    "5.6 restricted macro lifts",
+    "5.8 calibrated equilibrium response"
+  ],
+  "hypotheses": [
+    "Theorem 11 average normalization in held p8 requires factor n",
+    "linear block abstraction iff DA factors through C under full input clamps",
+    "exact zero-field three-spin decimation preserves endpoint marginal; hidden-spin clamp yields nondegenerate changed endpoint distribution not representable by endpoint perfect interventions"
+  ],
+  "checks": "deterministic finite enumeration of integer matrices and Boltzmann probabilities; no empirical claims"
+}
