@@ -1,0 +1,97 @@
+{
+  "seed": 491207,
+  "rows": [
+    {
+      "n": 256,
+      "scenario": "null",
+      "reps": 1000,
+      "secondReject": 0.043,
+      "fourthReject": 0.048,
+      "trueResidualSecondReject": 0.045,
+      "trueResidualFourthReject": 0.038,
+      "meanSecondDifference": -0.005518843403482082,
+      "meanFourthDifference": -0.06284446135981164
+    },
+    {
+      "n": 256,
+      "scenario": "equal_variance_scale_mixture",
+      "reps": 1000,
+      "secondReject": 0.052,
+      "fourthReject": 0.053,
+      "trueResidualSecondReject": 0.053,
+      "trueResidualFourthReject": 0.043,
+      "meanSecondDifference": -0.000849329255551278,
+      "meanFourthDifference": 2.447312354298891
+    },
+    {
+      "n": 1024,
+      "scenario": "null",
+      "reps": 1000,
+      "secondReject": 0.049,
+      "fourthReject": 0.045,
+      "trueResidualSecondReject": 0.05,
+      "trueResidualFourthReject": 0.053,
+      "meanSecondDifference": -0.00047957733670518876,
+      "meanFourthDifference": -0.006066842410687875
+    },
+    {
+      "n": 1024,
+      "scenario": "equal_variance_scale_mixture",
+      "reps": 1000,
+      "secondReject": 0.038,
+      "fourthReject": 0.16,
+      "trueResidualSecondReject": 0.042,
+      "trueResidualFourthReject": 0.033,
+      "meanSecondDifference": 0.006007673929332672,
+      "meanFourthDifference": 2.504338543665871
+    },
+    {
+      "n": 4096,
+      "scenario": "null",
+      "reps": 1000,
+      "secondReject": 0.058,
+      "fourthReject": 0.049,
+      "trueResidualSecondReject": 0.062,
+      "trueResidualFourthReject": 0.037,
+      "meanSecondDifference": 0.0006548775256793604,
+      "meanFourthDifference": 0.0011611250171796072
+    },
+    {
+      "n": 4096,
+      "scenario": "equal_variance_scale_mixture",
+      "reps": 1000,
+      "secondReject": 0.069,
+      "fourthReject": 0.563,
+      "trueResidualSecondReject": 0.061,
+      "trueResidualFourthReject": 0.061,
+      "meanSecondDifference": -0.00240155953552195,
+      "meanFourthDifference": 2.358886360602989
+    }
+  ],
+  "rank": [
+    {
+      "directions": 1,
+      "gridCandidates": 25,
+      "expected": 25
+    },
+    {
+      "directions": 2,
+      "gridCandidates": 5,
+      "expected": 5
+    },
+    {
+      "directions": 3,
+      "gridCandidates": 1,
+      "expected": 1
+    }
+  ],
+  "exact": {
+    "EA2": 1,
+    "EA4": 1.8,
+    "baselineY2": 2,
+    "postY2": 2,
+    "baselineY4": 12,
+    "postY4": 14.4
+  },
+  "scope": "known-zero means and known true residual, asymptotic two-sample moment z tests; no ICP package or empirical samples"
+}
