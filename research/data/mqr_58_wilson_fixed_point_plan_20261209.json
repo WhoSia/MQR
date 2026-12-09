@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-09",
+  "scope": "Wilson 1971 approximate functional recurrence, not exact Ising RG",
+  "source": "pp3200–3202, Eq3.41/43 and 4.38",
+  "baseline": {
+    "d": 3,
+    "g0": 0.5,
+    "grid": 41,
+    "xmax": 4,
+    "ymax": 3.2,
+    "quadrature": "30 panels two point Gauss",
+    "tailPower": 6
+  },
+  "design": "root Q_l(1.5)=0 at l=2..12, compare historical r_c=-1.66678 and thermal eigenvalue; vary grid and quadrature separately; estimate convergence ratios and fixed point residual from tuned trajectories; preserve any discrepancies",
+  "limits": "finite iterations, no proof of continuum convergence or physical accuracy"
+}
