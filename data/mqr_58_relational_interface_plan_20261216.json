@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-16",
+  "phase": "MQR 5.8",
+  "baseline": "782d4e7ecb32965d1c7f589769a4fe3749037e0e",
+  "objective": "Recover a joint relational invariant without a planted correspondence between native coordinate systems, distinguish it from causal/ontological identification and scalar sensor artifacts.",
+  "priority_VDFIK": {
+    "relational_structure": [
+      0.99,
+      0.99,
+      0.94,
+      0.99,
+      0.95
+    ],
+    "historical_case": [
+      0.98,
+      0.98,
+      0.83,
+      0.98,
+      0.91
+    ],
+    "repeat_fixed_label_alignment": [
+      0.3,
+      0.25,
+      0.98,
+      0.2,
+      0.8
+    ]
+  },
+  "design": {
+    "world": "E(a,b)=p(a)+q(b)+a^T C b; independent invertible private coordinate maps; scalar affine readout; positive definite quadratic self energies for mechanical interpretation. Complete unilateral responses and pooled native records contain no C.",
+    "test": "Estimate interaction matrix using four-corner mixed differences from native coordinates; infer rank and predict held-out joint queries, using only recovered interaction and native records. Compare additive baseline, zero coupling, and exact indistinguishability. Seed 491216; dimensions 4x5, each rank 0..4, 100 trials per rank, 10 held-out pairs each. Max absolute error <=1e-8, exact rank using pivot tolerance 1e-8. Test nonlinear detector counterexample and analytic chain rule under smooth independent transformations; no claims about autonomous invention or actual physical data.",
+    "negative_controls": "Squared readout of additive positive energy induces spurious rank one; nonzero mixed-Hessian rank cannot by itself prove a physical coupling under unknown monotone nonlinear readout. Rank lower bound for mediated smooth interaction and counterexample to global one-dimensional A-side compression even at local rank one."
+  },
+  "acceptance": "All exact/analytic tests pass or record failure; no novelty or universal bridge claim. If accepted, add narrow manuscript section and retain independent macro frontiers.",
+  "limitations": "Known common reset, scalar response and joint actuation already available. Synthetic mathematics only; no independent physical validation. No arbitrary new research version."
+}
