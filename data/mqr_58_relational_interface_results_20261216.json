@@ -1,0 +1,56 @@
+{
+  "seed": 491216,
+  "rankChecks": 500,
+  "queries": 5000,
+  "artifactChecks": 500,
+  "rankBoundChecks": 500,
+  "maxError": 0,
+  "maxAxisDifference": 0,
+  "maxDerivativeRelativeError": 7.124999656043693e-7,
+  "baselineRMSE": 127.31918865591314,
+  "jointRMSE": 0,
+  "byRank": [
+    {
+      "rank": 0,
+      "worlds": 100,
+      "queries": 1000,
+      "baselineRMSE": 0,
+      "jointRMSE": 0
+    },
+    {
+      "rank": 1,
+      "worlds": 100,
+      "queries": 1000,
+      "baselineRMSE": 98.04213889955686,
+      "jointRMSE": 0
+    },
+    {
+      "rank": 2,
+      "worlds": 100,
+      "queries": 1000,
+      "baselineRMSE": 156.26323303963733,
+      "jointRMSE": 0
+    },
+    {
+      "rank": 3,
+      "worlds": 100,
+      "queries": 1000,
+      "baselineRMSE": 111.1172488860303,
+      "jointRMSE": 0
+    },
+    {
+      "rank": 4,
+      "worlds": 100,
+      "queries": 1000,
+      "baselineRMSE": 186.20788651397126,
+      "jointRMSE": 0
+    }
+  ],
+  "localRanks": [
+    1,
+    1,
+    1
+  ],
+  "spanRank": 2,
+  "notes": "All exact synthetic controls passed; finite difference relative error is a numerical sanity check, not proof. Native basis and common scalar reset/readout are stipulated."
+}
