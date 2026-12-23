@@ -1,5 +1,7 @@
 # MQR — Current Missing Literature Audit for MQR-4.64
 
+> **Canonical ledger (synced 2026-12-23):** the single Research OS missing-literature ledger is Google Drive [`00_MISSING_LITERATURE.txt`](https://drive.google.com/file/d/1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1/view). This MQR-4.64 file is a 2026-10-02 audit snapshot; use the Drive ledger for current status.
+
 Status: **CURRENT DRIVE RE-SEARCH / LOAD-BEARING PAPER DEBT / 2026-10-02**
 
 This ledger merges:
@@ -114,3 +116,12 @@ Dardashti 2021; Lehtinen 2026; Massimi 2018; Barrett & Halvorson 2016; Khalidi 2
 ## Boundary
 
 This is a best-effort **load-bearing MQR literature debt** audit, not every incidental citation ever mentioned in hundreds of historical MQR notes. An item remains here until exact target bytes are verified in the canonical Literature Commons; a semantically adjacent paper does not discharge the debt.
+
+## 2026-12-23 Drive-ledger sync status
+
+All 59 rows of this audit were re-checked against live Drive holdings (10_PAPERS / 11_BOOKS / 11_SOURCES / 30_OCR_WORKSHOP / 00_INTAKE) and the Drive ledger on 2026-12-23.
+
+- **ACQUIRED (57 rows):** exact or lawful full-text copies are now held in Drive. This includes the two entries the user added to `00_INTAKE` today: Rowbottom (2015) `1SwChm5PXLzon7ymO1Xv04QiZViFMXaZY` and Le Cam (1964) `1UAxDwsydXq2aCV7We777N80enS7QVqu0`; Tatton-Brown (2019) `10_PAPERS` `1J9PPK-dbwFUtyisogtzb8Er5Lwr7pndb`; Avigad (2008) `11_SOURCES` `1WtSkARK_Qd-ZGUkuEMv1sc7Ear4OwG8E`; Niiniluoto (2014) `10_PAPERS` `1fWk9Or8u9fOFuPydyr9H1VcJpmUWFkOY`. Grabiner's chapter *From Proof-Technique to Definition* is held through the `11_BOOKS` anthology `Grabiner (2010) — A Historian Looks Back` (`1JvPSJNUUjOgAhiLraBoffm78k6-zFcOa`); chapter-level verification is still pending.
+- **MOVED_TO_DRIVE_LEDGER / deleted after acquisition:** Rowbottom (2015) and Le Cam (1964) were listed in the Drive ledger as [010]/[011] and removed on 2026-12-23 after the user obtained their PDFs.
+- **NEW_MISSING → Drive ledger [026]:** Gross et al. (2025), *Apollo Next Generation Sample Analysis (ANGSA) Samples...* (`10.1029/2024JE008585`) — not found in Drive.
+- The live MQR "17 heterogeneous target groups" in `research/MQR_LIVE_MISSING_SOURCES_REGISTRY.md` include 4 experimental/data tasks and 13 edition/manuscript parity tasks; they are not paper acquisitions and are not added to the literature ledger.
