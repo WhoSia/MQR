@@ -121,7 +121,9 @@ REALACQUIRE 0.29 remains current.
 
 ## Literature custody sidecar
 
-`experiments/mqr-4.64/MISSING-LITERATURE.md` is the current best-effort load-bearing paper debt after exact-title/author Drive re-search.
+The 2026-10-02 sidecar `MISSING-LITERATURE.md` was retired on 2026-12-23 (it remains in Git history). On that date its entries were re-checked against Drive: all were held except Gross et al. (2025), which is in the Drive ledger.
+
+Missing literature is recorded only in the Drive ledger `00_INTAKE/00_MISSING_LITERATURE.txt`, edited directly (owner decision, 2026-12-23). Do not create a `MISSING_LITERATURE.md` or any other repository list. The Drive connector cannot edit that file; write it through the Drive folder on the linked computer, which keeps the file ID. If the session has no write route, list the entries in the session report under "Ledger pending" for the next session with write access to merge.
 
 Items newly verified in Drive were removed from the missing list rather than preserved as stale debt.
 
