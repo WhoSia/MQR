@@ -4,6 +4,25 @@
 
 GPT and Claude may directly write, test, commit and push coherent research increments through the authenticated WhoSia account. The previous whole-reachable-history author/committer and workflow-actor audit is retired as a prerequisite for ordinary writes. Verify the connected account and read back the new commit SHA and actual recorded authorship; do not impersonate a human, manufacture authorship or falsify execution provenance. This does not authorize GitHub Actions bots to author repository changes. Keep scientific validation and source custody separate from commit authorization.
 
+## What MQR is (owner direction, 2026-10-22)
+MQR is a long-horizon history-and-philosophy-of-science programme on measurement, calibration, concept formation and the conditions of scientific reasoning. It is not a paper factory: "0.x–4.x are the nourishment for 5.x" (owner, 2026-10-22). Keep all founding questions live; do not let a locally convenient sub-question replace the founding question.
+
+## Doctrine hygiene (why this file exists)
+`doctrine/CURRENT.md` is 183 KB of stacked superseding clauses. Do not add another stacked block. Before adding a rule, update the small pointer table at the top of `doctrine/CURRENT.md` (active phase · contribution policy · literature queue · study-note depth, each with its date) and put the old wording in `doctrine/HISTORY.md`. One rule, one live location.
+
+## Working rules
+- `main` only. No branch sprawl (owner, 2026-09-25). Commit small coherent units as `WhoSia <71053804+WhoSia@users.noreply.github.com>`; no AI attribution trailer; GitHub Actions and bots never author commits (owner, 2026-10-04).
+- Evidence labels: FACT / INFERENCE / UNVERIFIED. Never invent a metadata field (date, model name, time, citation number) that was not verified (export-fidelity rule, 2026-10-10).
+- Literature is a learning resource, not a novelty veto (see Literature-first policy in doctrine). Papers are attacked and borrowed from; never treat a paper's authority as our argument.
+- The single missing-literature queue is the Google Doc `00_MISSING_LITERATURE`; no parallel ledger. Study notes: adapt depth to the paper, label PARTIAL when partial.
+- Writing: no AI-flat patterns; do not dress a routine step in a new "Court" name; descriptive headings, no artificial sequential loop numbers.
+- Cleanup: "깨끗한 사람은 남기고 간 자리도 깨끗하다" — staged retirement files, scratch downloads and temporary analysis outputs leave the tree once the receipt is saved.
+
+## Code defaults (owner direction, 2026-12-25)
+- Lazy-senior reuse first: prefer existing repo code, the standard library and an already-installed dependency before writing a new helper, wrapper or abstraction. Delete unused helpers instead of keeping them "for later". No speculative frameworks or config layers.
+- Keep it safe: boundary validation, error handling, security boundaries and small tests stay mandatory; "lazy" never means skipping checks.
+- Native speed only where measured: rewrite a path in Rust (or another native language) only when profiling shows it is the hot path, and record the measured before/after numbers in the receipt. No full rewrite by language taste.
+
 ## Knowledge inbox
 
 Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
