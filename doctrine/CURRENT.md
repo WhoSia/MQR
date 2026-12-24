@@ -1,5 +1,16 @@
 # MQR Current Doctrine
 
+| Live item | Current value | Date |
+|---|---|---|
+| Active phase | 5.8 — Question-Directed Scientific Inquiry (2026-11-29 block) | 2026-11-29 |
+| Contribution policy | Direct GPT/Claude commits as WhoSia (2026-12-24 block) | 2026-12-24 |
+| Paper study depth | Depth-adapted study note rule (2026-12-24 block) | 2026-12-24 |
+| Literature queue | Google Doc `00_MISSING_LITERATURE` (2026-12-03 block) | 2026-12-03 |
+| Literature learning | Literature-first: prior art is a learning resource, not a novelty veto (2026-11-28 block) | 2026-11-28 |
+| Priority scoring | LIRA-style V/D/F/I/K, no default weighted sum (2026-11-29 block) | 2026-11-29 |
+
+> This table is the only live summary. A new rule edits this table and moves the superseded wording to `doctrine/HISTORY.md`. Older blocks below are historical.
+
 > **ACTIVE CONTRIBUTION POLICY (2026-12-24, explicit user direction; supersedes inherited human-only/all-history audit clauses):** GPT and Claude may directly create, test, commit and push coherent MQR research changes using the authenticated WhoSia account. Confirm the new commit SHA and recorded actor; do not fabricate human authorship or execution provenance. Retain scientific/source custody gates and no GitHub Actions bot-authored changes. No entire reachable-history authorship audit is required for routine commits.
 
 > **ACTIVE PAPER STUDY DEPTH (2026-12-24, explicit user direction):** A substantive study note must distinguish source scope and custody, reconstruct the actual argument/experimental chain, explain governing equations and assumptions, interpret material figures/tables where present, work through at least one quantitative or logical consequence, identify a counterexample/alternative or failure class, state what is and is not independently reproduced, and formulate teach-back and successor questions. Adapt depth to the paper rather than imposing an artificial length quota; partial reads must be labeled PARTIAL. Add every newly identified substantively used unheld work to the single Google Docs acquisition queue following the revision-guarded rule below. A study note is not a substitute for source acquisition.
