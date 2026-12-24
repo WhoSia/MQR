@@ -1,0 +1,78 @@
+# MQR 5.8 — Rank Gain Is Not Reliable Discrimination: Frequency-Access Witness
+
+2026-12-24 · Research continuation, OPEN. AI-assisted research through the authorized WhoSia account; no historical authorship claim.
+
+## Question and source boundary
+
+The earlier pulsar case distinguished the stability of the phenomenon from its first explanation. Hewish et al. (1968), Nature 217, 709–713, DOI 10.1038/217709a0, reported distinct measurement paths for the frequency drift. Gold (1968), Nature 218, 731–732, DOI 10.1038/218731a0, proposed a rotating compact star and a possible future decrease of the repetition frequency. Gold's two-page discussion was read through a UBC teaching scan. It remains unheld in the canonical Drive bibliography; the single Google Docs acquisition ledger has been updated. See the [Hewish study note](https://app.notion.com/p/440ef561cf9281fba8a0f25556df5d2d) and [Gold study note](https://app.notion.com/p/440ef561cf92813c8b65c2a21621bf5a).
+
+What distinguishes a newly *formulable* question from a newly *answerable* one? Use a constructed frequency-access task, not a reconstruction of the historical observation. The original work does not fit a fourth-power term or report measurements at the hypothetical channels below.
+
+## Explicit rivals
+
+Put x=(81 MHz / nu)^2. Let y(x) be arrival delay in seconds. M0: y=a+bx. M1: y=a'+b'x+B x^2, with nonzero B. These are nested mathematical observation models; the quadratic term is a generic misspecification direction, not a claimed physical alternative to interstellar dispersion.
+
+At the two existing access points nu1=80.5 MHz, nu2=81.5 MHz, arbitrary B can be absorbed by the nuisance a', b'. To agree exactly with any M0 at x1,x2, a'=a+B x1 x2, b'=b−B(x1+x2). Their discrepancy at another frequency is
+
+    Delta(x) = B(x−x1)(x−x2).
+
+With distinct x1,x2,x3 the 3x3 Vandermonde design has full rank. Thus a third channel admits a new structurally identifiable direction. This is conventional interpolation/experimental design, not a novelty claim.
+
+## Noise and calibration change the answer
+
+Let each measurement error satisfy |e_i| <= eps (seconds), including unknown channel-specific offsets within that bound. Define the linear contrast
+
+    w1=(x3−x2)/(x1−x2), w2=1−w1
+    R=y3−w1 y1−w2 y2
+    E=eps(1+|w1|+|w2|).
+
+Under M0 the attainable contrast is [-E,E]. Under the fixed-B M1 it is [B k−E,B k+E], k=(x3−x1)(x3−x2). These intervals are disjoint iff |B k|>2E. This is both necessary and sufficient for separation by this contrast in the stated worst-case nuisance model. With an unrestricted nonzero B, there is no uniform positive-noise separator: choose B arbitrarily close to zero. The question must specify a scientifically meaningful minimum B or an equivalence tolerance.
+
+With independent equal-variance zero-mean noise of standard deviation sigma, SD(R)=sigma sqrt(1+w1^2+w2^2), so the standard error of the B estimate is sigma sqrt(1+w1^2+w2^2)/|k|. This is not a p-value or a confidence bound without distribution and inference assumptions. A common additive timing offset cancels because 1−w1−w2=0. The contrast cannot cut an unbounded common quadratic calibration bias: if instrumental delay contains C x^2, measured data constrain only B+C. More channels alone do not resolve this alias.
+
+## Executed calculation
+
+NumPy numerical cross-check and direct interpolation arithmetic, frequency in MHz. The third channel is hypothetical. Rank=3 in all five cases. The unitless threshold column multiplies eps to give the minimum |B| for worst-case disjointness; equality is not enough.
+
+| Third nu | k | bounded threshold | SD(B)/sigma |
+|---:|---:|---:|---:|
+| 81 | -0.000152426 | 26242.25 | 8035.13 |
+| 60 | 0.676166 | 199.98 | 69.6797 |
+| 120 | 0.296316 | 304.41 | 105.319 |
+| 40 | 9.61301 | 52.45 | 18.4723 |
+| 160 | 0.553124 | 221.45 | 77.0487 |
+
+Under the equal independent channel-error assumption, a third 60 MHz channel reduces the SD(B) factor by about 115.3 relative to 81 MHz. Both have identical exact rank. A 40 MHz choice is stronger under this toy model but its physical receiver bandwidth, interference, sky temperature and calibration cost are not evaluated. It is not a prescription for the actual pulsar observation. The condition number is coordinate-scale dependent; use the contrast standard error or worst-case interval separation for the target B in the fixed normalization instead of optimizing condition number alone.
+
+Independent numerical reproduction of SD(B)/sigma (tested with Python/NumPy):
+
+```python
+import numpy as np
+for f in [81., 60., 120., 40., 160.]:
+    x = (81 / np.array([80.5, 81.5, f])) ** 2
+    A = np.vander(x, 3, increasing=True)
+    assert np.linalg.matrix_rank(A) == 3
+    k = (x[2] - x[0]) * (x[2] - x[1])
+    w1 = (x[2] - x[1]) / (x[0] - x[1])
+    w2 = 1 - w1
+    factor = np.sqrt(1 + w1*w1 + w2*w2) / abs(k)
+    assert np.isclose(factor, np.linalg.norm(np.linalg.inv(A)[-1,:]))
+    print(f, k, 2*(1+abs(w1)+abs(w2))/abs(k), factor)
+```
+
+## Transfer to question-directed science
+
+The generative successor of the discovery is not a mere additional variable in a theory. A question can be newly representable (e.g. nonzero B), structurally reachable (rank gain), practically distinguishable at a declared scale and noise budget, or identifiable only after acquisition of an independently calibrated capability. These four statuses differ even with the same observation model. In historical context, Gold's suggestion of secular frequency drift similarly created a target for longer-baseline timing and a separate energy-balance question; this historical analogy is not a formal equivalence proof.
+
+The negative result matters to MQR: a controller choosing actions exclusively by count of structurally newly identifiable questions ranks these five candidate channels alike and misses quantitatively different scientific reach. A controller choosing by nominal precision alone may choose an inaccessible or uncalibrated channel. A controller choosing many same-chain observations cannot resolve the B versus C alias. A successor acquisition contract needs a target effect scale, calibration-dependence map, physically attainable access, and a separate observation precision budget. None of these is supplied merely by rank.
+
+## Next direction (prospective subjective V/D/F/I/K, not probabilities)
+
+| Candidate | V | D | F | I | K | reason |
+|---|---:|---:|---:|---:|---:|---:|---|
+| derive arbitrary correlated-error contrast and calibration-bias cut | .90 | .90 | .85 | .90 | .85 | decides which additional channels really separate the rivals |
+| read actual early period-derivative observational follow-up to Gold | .92 | .80 | .65 | .84 | .65 | historical evidence distinct from toy delay model; source custody needed |
+| reproduce original frequency trace numerically | .76 | .70 | .35 | .55 | .40 | no underlying original time series; digitization only approximates |
+| promote to new generation or terminology | .25 | .25 | .80 | .20 | .25 | no new scientific authority; hold |
+
+The first two candidates are nondominated and address separate debts. No forced rank scalar or new phase. Actual instrument cost, robust physical calibration and later observational evidence are unresolved. No general proof of scientific generativity, novelty or historical priority is claimed. No CI or synthetic historical data were created. 
