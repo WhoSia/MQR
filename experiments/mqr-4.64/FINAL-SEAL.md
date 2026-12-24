@@ -123,7 +123,7 @@ REALACQUIRE 0.29 remains current.
 
 The 2026-10-02 sidecar `MISSING-LITERATURE.md` was retired on 2026-12-23 (it remains in Git history). On that date its entries were re-checked against Drive: all were held except Gross et al. (2025), which is in the Drive ledger.
 
-Missing literature is recorded only in the Drive ledger `00_INTAKE/00_MISSING_LITERATURE.txt`, edited directly (owner decision, 2026-12-23). Do not create a `MISSING_LITERATURE.md` or any other repository list. The Drive connector cannot edit that file; write it through the Drive folder on the linked computer, which keeps the file ID. If the session has no write route, list the entries in the session report under "Ledger pending" for the next session with write access to merge.
+Missing literature is recorded only in the Google Doc `00_MISSING_LITERATURE` (document ID `163NnGfwurMuP8ihqBphrns2v3fWYw956yCLgPoDYGwY`), edited directly (owner decision, 2026-12-23; pointer updated 2026-12-24). Do not create a `MISSING_LITERATURE.md` or any other repository list. Edit it directly with the Google Docs connector: re-read first, append at the end with continuous numbering, pass `writeControl.requiredRevisionId`, and read back. If the session has no Docs connector, list the entries in the session report under "Ledger pending".
 
 Items newly verified in Drive were removed from the missing list rather than preserved as stale debt.
 
