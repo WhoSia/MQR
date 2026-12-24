@@ -1,5 +1,9 @@
 # MQR agent rules
 
+## Contribution policy — user authorization, 2026-12-24
+
+GPT and Claude may directly write, test, commit and push coherent research increments through the authenticated WhoSia account. The previous whole-reachable-history author/committer and workflow-actor audit is retired as a prerequisite for ordinary writes. Verify the connected account and read back the new commit SHA and actual recorded authorship; do not impersonate a human, manufacture authorship or falsify execution provenance. This does not authorize GitHub Actions bots to author repository changes. Keep scientific validation and source custody separate from commit authorization.
+
 ## Knowledge inbox
 
 Shared by every AI working here (GPT and Claude). Chat memory does not carry over between sessions or providers; these pages do.
