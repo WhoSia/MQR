@@ -84,3 +84,28 @@ Base: main 6a370cfbd7ba6c0e16eaadfefa5139d5ac70e1c6; previous frequency-access c
 Question: when a question becomes structurally identifiable, can the choice of extra access reverse under plausible nuisance directions? In the synthetic three-channel set, retain the previous contrast weights and test covariance Sigma/sigma^2 = I + lambda v v^T, first v=ones, then v=(0,0,1) (new-channel independent excess), then v=(1,-1,0) (opposing old-channel errors), lambda in {0,1,10,100,1000,10000}. Check actual SD(B) from d^T Sigma d against direct component expression; common offset must cancel. Compare winners among 81,60,120,40,160 MHz for each case. A reversal requires strictly different maximizing precision choice, not merely a change in scale. If these fixed scenarios yield no reversal, report the negative result. Also analytically derive the condition for reversal between arbitrary channels with unequal noise. No physical receiver cost claim.
 
 For alias y=a+bx+(B+C)x^2, test repeated same-chain measurements versus an independent calibration observable z=C+eta, with independent N identical observations of B+C and M calibration observations. Check Var(Bhat)=sigma_y^2/N+sigma_z^2/M, and exact rank under missing calibration, even at arbitrarily large N. Include countercase z=C+D with unbounded unknown D: rank alone on the enlarged nuisances cannot identify B. Falsifier: an observationally distinguishable pair contradicts the asserted null direction, or the variance computed from the design does not agree with the formula. Use reproducible arithmetic, no synthetic historical observations. No universal theorem or novelty claimed.
+
+## Result — 18 covariance scenarios, calibration and failure boundaries (2026-12-25)
+
+For d=(-w1,-w2,1)/k, Bhat=d^T y. Any known positive-semidefinite covariance Sigma gives Var(Bhat)=d^T Sigma d; the unique contrast is fixed by the three-channel design. For Sigma=sigma^2(I+lambda vv^T), the normalized variance is ||d||^2+lambda(d^T v)^2. Common offset v=(1,1,1) cancels identically. Correlation need not always harm a contrast: an anticorrelated or common-mode direction is assessed by its projection, not by pairwise correlation alone.
+
+Executed all 18 frozen covariance cases, five frequencies each (90 matrix quadratic forms); direct matrix and rank-one forms agreed. **Negative result:** 40 MHz remained the minimum-variance candidate throughout. Below SD(B)/sigma at the winner; no reversal in the declared symmetric families.
+
+| lambda | common | new-channel excess | opposing old-channel errors |
+|---:|---:|---:|---:|
+| 0 | 18.4723 | 18.4723 | 18.4723 |
+| 1 | 18.4723 | 18.4726 | 31.9945 |
+| 10 | 18.4723 | 18.4752 | 84.6488 |
+| 100 | 18.4723 | 18.5016 | 261.8838 |
+| 1000 | 18.4723 | 18.7629 | 826.2931 |
+| 10000 | 18.4723 | 21.2000 | 2612.3805 |
+
+A reversal is possible if two candidate receivers have different covariance matrices: 40 loses to 60 iff d40^T Sigma40 d40 > d60^T Sigma60 d60. With independent equal baseline errors and added variance lambda*sigma^2 solely at 40 MHz, the crossover against unchanged 60 MHz is lambda=(69.6796668^2−18.4722973^2)*9.613014^2=417141.7066. This is a post-run analytic sensitivity calculation, not a frozen experimental success or empirical receiver estimate. The 40 MHz advantage is robust to the tested noise families; inference that it is optimal in nature is unwarranted.
+
+Same-chain replication versus calibration: take y_i=B+C+e_i and z_j=C+eta_j. Independent zero-mean noises, known variances sigma_y^2 and sigma_z^2; B,C fixed. Bhat=ybar−zbar. Var(Bhat)=sigma_y^2/N+sigma_z^2/M; checked by inverting the two-parameter information matrix for 12 N/M pairs, every result agreed. With sigma_y=1, sigma_z=3, N=10000 and M=1, variance=9.0001, versus 0.0901 at M=100. Without z, null vector (1,-1) is unchanged by arbitrarily many y rows. If z=C+D with unconstrained D, null vector (1,-1,1) remains: additional data can still be a failed independent calibration. Repeating z at fixed D does not remove a systematic error.
+
+The philosophical pressure is that measurement capability should be characterized by the distinctions it exposes under the *whole* model of signal, environment, instrument and reference, not by the mere number of measurements or by a scalar information score. Current scope: finite linear observation model and known covariance; physical data and unknown covariance remain open.
+
+## Prospectively declared physical-method transfer (2026-12-25)
+
+Historical donor: Drake (1971), Radio Observations of the Crab Nebula Pulsar, pp. 73–83, doi:10.1017/S0074180900007233; selected pp. 73–79 and Fig. 3 read, p.76 equation visually checked, not full-study or original Rankin dataset. Richards & Comella (1969) primary timing paper remains unheld; abstract only. Drake reviews frequency-dependent pulse broadening from multipath propagation. Explore whether changing the observable from merely arrival-time centroid to pulse *shape* makes a previously aliased question answerable. Under his reported kernel intensity proportional to x exp(-x), x=sqrt(2t/W), W proportional to f^-4, normalize in t and derive first two moments. Test via independent quadrature for W=0.1,1,10 in arbitrary time units. Falsifier: moment formula disagreement beyond relative 1e-4 or counterexample to proposed identifiability under explicitly stated assumptions. Test counterexample with unknown intrinsic frequency-dependent mean and variance; no general inference from apparent shape alone. The physical account motivates, but does not certify, the constructed model.
