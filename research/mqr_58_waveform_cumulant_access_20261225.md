@@ -61,3 +61,7 @@ Scope limits: the Drake kernel and δ=4 scaling are historical motivation, not v
     python3 language/real/experiments/waveform_cumulant_access_v58.py > data/mqr_58_waveform_cumulant_results_20261225.json
 
 Python 3.12; standard library only except an optional numpy pass for the convolution witness (skipped with a note if numpy is absent).
+
+## Continuation
+
+The open general finite-order question is taken up in [`mqr_58_intrinsic_profile_nonidentifiability_20261225.md`](mqr_58_intrinsic_profile_nonidentifiability_20261225.md): a re-factorization symmetry for a free intrinsic profile, the bounded-cumulant partial-identification interval, and recovery of A from any single frequency-invariant cumulant order.
