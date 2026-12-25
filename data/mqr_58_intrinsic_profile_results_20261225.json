@@ -1,0 +1,520 @@
+{
+  "date": "2026-12-25",
+  "phase": "MQR 5.8",
+  "plan": "data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json",
+  "model": "x=(81/f)^2; W=A x^2; Drake kernel cumulants kappa_n = a_n W^n; kappa_n^obs(f)=kappa_n^I(f)+a_n A^n x^{2n}",
+  "drake_coefficients_exact": {
+    "1": "6",
+    "2": "54",
+    "3": "1332",
+    "4": "59724",
+    "5": "4107024",
+    "6": "395027280"
+  },
+  "drake_coefficients_float": {
+    "1": 6.0,
+    "2": 54.0,
+    "3": 1332.0,
+    "4": 59724.0,
+    "5": 4107024.0,
+    "6": 395027280.0
+  },
+  "drake_raw_moments_W1_exact": {
+    "1": "6",
+    "2": "90",
+    "3": "2520",
+    "4": "113400",
+    "5": "7484400",
+    "6": "681080400"
+  },
+  "coefficient_quadrature_check_W1": {
+    "cumulants": [
+      0.0,
+      5.999999999999537,
+      53.99999999999739,
+      1331.9999999999177,
+      59724.00000000172
+    ],
+    "relative_error": {
+      "1": 7.71234927772942e-14,
+      "2": 4.829058963406607e-14,
+      "3": 6.179374662946697e-14,
+      "4": 2.875102131383177e-14
+    },
+    "within_tolerance": true
+  },
+  "swap_counterexample_T1": {
+    "A": 0.1,
+    "A_prime": 0.05,
+    "rows": [
+      {
+        "f_MHz": 80.5,
+        "x": 1.0124609390069828,
+        "W_A": 0.10250771530149012,
+        "W_Aprime": 0.05125385765074506,
+        "cumulants_observed": {
+          "1": 0.9225694377132669,
+          "2": 0.7092786395024164,
+          "3": 1.6140850292152205,
+          "4": 7.006547033568752
+        },
+        "cumulants_Q_delta0": {
+          "1": 0.9225694377134112,
+          "2": 0.7092786395023664,
+          "3": 1.6140850292153173,
+          "4": 7.006547033569088
+        },
+        "max_relative_error": 1.5632207723708272e-13,
+        "cumulants_with_two_point_core": {
+          "1": 0.9225694377132669,
+          "2": 0.9592786395023913,
+          "3": 1.6140850292152895,
+          "4": 6.881547033568762
+        },
+        "two_point_core_expected": {
+          "1": 0.9225694377134112,
+          "2": 0.9592786395023664,
+          "3": 1.6140850292153173,
+          "4": 6.881547033569088
+        }
+      },
+      {
+        "f_MHz": 81.5,
+        "x": 0.9877676991983139,
+        "W_A": 0.09756850275795308,
+        "W_Aprime": 0.04878425137897654,
+        "cumulants_observed": {
+          "1": 0.8781165248214514,
+          "2": 0.6425738593039592,
+          "3": 1.3918283198736883,
+          "4": 5.750642739223191
+        },
+        "cumulants_Q_delta0": {
+          "1": 0.8781165248215775,
+          "2": 0.6425738593039368,
+          "3": 1.3918283198738004,
+          "4": 5.750642739223353
+        },
+        "max_relative_error": 1.4362710646294247e-13,
+        "cumulants_with_two_point_core": {
+          "1": 0.8781165248214514,
+          "2": 0.8925738593039341,
+          "3": 1.3918283198737547,
+          "4": 5.6256427392232
+        },
+        "two_point_core_expected": {
+          "1": 0.8781165248215775,
+          "2": 0.8925738593039368,
+          "3": 1.3918283198738004,
+          "4": 5.625642739223353
+        }
+      },
+      {
+        "f_MHz": 60.0,
+        "x": 1.8225,
+        "W_A": 0.33215062500000003,
+        "W_Aprime": 0.16607531250000002,
+        "cumulants_observed": {
+          "1": 2.9893556249996793,
+          "2": 7.446872543932305,
+          "3": 54.91133080872702,
+          "4": 772.3570612667661
+        },
+        "cumulants_Q_delta0": {
+          "1": 2.989355625,
+          "2": 7.446872543932617,
+          "3": 54.911330808728806,
+          "4": 772.357061266835
+        },
+        "max_relative_error": 1.0725803475180214e-13,
+        "cumulants_with_two_point_core": {
+          "1": 2.9893556249996793,
+          "2": 7.6968725439322805,
+          "3": 54.91133080872726,
+          "4": 772.2320612667658
+        },
+        "two_point_core_expected": {
+          "1": 2.989355625,
+          "2": 7.696872543932617,
+          "3": 54.911330808728806,
+          "4": 772.232061266835
+        }
+      },
+      {
+        "f_MHz": 40.0,
+        "x": 4.100625,
+        "W_A": 1.6815125390625,
+        "W_Aprime": 0.84075626953125,
+        "cumulants_observed": {
+          "1": 15.133612851560473,
+          "2": 190.85519828415607,
+          "3": 7124.544081132778,
+          "4": 507315.65748186904
+        },
+        "cumulants_Q_delta0": {
+          "1": 15.1336128515625,
+          "2": 190.85519828414806,
+          "3": 7124.544081133214,
+          "4": 507315.6574818932
+        },
+        "max_relative_error": 1.3392857169241134e-13,
+        "cumulants_with_two_point_core": {
+          "1": 15.133612851560473,
+          "2": 191.10519828415607,
+          "3": 7124.544081132776,
+          "4": 507315.53248186904
+        },
+        "two_point_core_expected": {
+          "1": 15.1336128515625,
+          "2": 191.10519828414806,
+          "3": 7124.544081133214,
+          "4": 507315.5324818932
+        }
+      }
+    ],
+    "max_quadrature_mass_error": 5.029310301551959e-14,
+    "max_relative_error": 1.5632207723708272e-13,
+    "within_tolerance": true,
+    "intrinsic_profiles": "true P_f = D(A' x^2), rival P'_f = D(A x^2); both proper densities on [0, inf) with unit mass and positive variance; they differ at every frequency because A != A'."
+  },
+  "bounded_cumulant_table_T2": [
+    {
+      "pair_MHz": [
+        80.5,
+        81.5
+      ],
+      "order_n": 2,
+      "a_n": 54.0,
+      "Delta_n": 0.09882189659026593,
+      "sensitivity_a_n_Delta_n": 5.33638241587436,
+      "interval_length_of_A_power_per_unit_W_n": 0.37478573388041236,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 0.02001143405952885,
+      "A_interval_length_at_A0.1_per_unit_W_n": 1.8739286694020618
+    },
+    {
+      "pair_MHz": [
+        80.5,
+        81.5
+      ],
+      "order_n": 3,
+      "a_n": 1332.0,
+      "Delta_n": 0.14831945902003132,
+      "sensitivity_a_n_Delta_n": 197.56151941468173,
+      "interval_length_of_A_power_per_unit_W_n": 0.01012342892444555,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 0.08643316474392326,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.3374476308148516
+    },
+    {
+      "pair_MHz": [
+        80.5,
+        81.5
+      ],
+      "order_n": 4,
+      "a_n": 59724.0,
+      "Delta_n": 0.1979150042108579,
+      "sensitivity_a_n_Delta_n": 11820.275711489277,
+      "interval_length_of_A_power_per_unit_W_n": 0.0001692007909812125,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 0.5540754239760599,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.04230019774530311
+    },
+    {
+      "pair_MHz": [
+        60.0,
+        81.5
+      ],
+      "order_n": 2,
+      "a_n": 54.0,
+      "Delta_n": 10.080442495746194,
+      "sensitivity_a_n_Delta_n": 544.3438947702945,
+      "interval_length_of_A_power_per_unit_W_n": 0.003674147940694682,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 2.041289605388604,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.01837073970347341
+    },
+    {
+      "pair_MHz": [
+        60.0,
+        81.5
+      ],
+      "order_n": 3,
+      "a_n": 1332.0,
+      "Delta_n": 35.71538370961295,
+      "sensitivity_a_n_Delta_n": 47572.89110120445,
+      "interval_length_of_A_power_per_unit_W_n": 4.204074954673848e-05,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 20.813139856776946,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.0014013583182246158
+    },
+    {
+      "pair_MHz": [
+        60.0,
+        81.5
+      ],
+      "order_n": 4,
+      "a_n": 59724.0,
+      "Delta_n": 120.80770265221771,
+      "sensitivity_a_n_Delta_n": 7215119.23320105,
+      "interval_length_of_A_power_per_unit_W_n": 2.771956963367718e-07,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 338.20871405629924,
+      "A_interval_length_at_A0.1_per_unit_W_n": 6.929892408419293e-05
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        81.5
+      ],
+      "order_n": 2,
+      "a_n": 54.0,
+      "Delta_n": 281.7964806293987,
+      "sensitivity_a_n_Delta_n": 15217.00995398753,
+      "interval_length_of_A_power_per_unit_W_n": 0.0001314318651329995,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 57.063787327453234,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.0006571593256649974
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        81.5
+      ],
+      "order_n": 3,
+      "a_n": 1332.0,
+      "Delta_n": 4753.521690232459,
+      "sensitivity_a_n_Delta_n": 6331690.891389635,
+      "interval_length_of_A_power_per_unit_W_n": 3.158713895398412e-07,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 2770.1147649829654,
+      "A_interval_length_at_A0.1_per_unit_W_n": 1.0529046317994704e-05
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        81.5
+      ],
+      "order_n": 4,
+      "a_n": 59724.0,
+      "Delta_n": 79945.775167993,
+      "sensitivity_a_n_Delta_n": 4774681476.133214,
+      "interval_length_of_A_power_per_unit_W_n": 4.188761093273397e-10,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 223813.19419374442,
+      "A_interval_length_at_A0.1_per_unit_W_n": 1.047190273318349e-07
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        160.0
+      ],
+      "order_n": 2,
+      "a_n": 54.0,
+      "Delta_n": 282.7441275036088,
+      "sensitivity_a_n_Delta_n": 15268.182885194876,
+      "interval_length_of_A_power_per_unit_W_n": 0.00013099135732382033,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 57.25568581948078,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.0006549567866191016
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        160.0
+      ],
+      "order_n": 3,
+      "a_n": 1332.0,
+      "Delta_n": 4754.45022120607,
+      "sensitivity_a_n_Delta_n": 6332927.694646484,
+      "interval_length_of_A_power_per_unit_W_n": 3.1580970073141564e-07,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 2770.655866407837,
+      "A_interval_length_at_A0.1_per_unit_W_n": 1.0526990024380519e-05
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        160.0
+      ],
+      "order_n": 4,
+      "a_n": 59724.0,
+      "Delta_n": 79946.68137964433,
+      "sensitivity_a_n_Delta_n": 4774735598.717878,
+      "interval_length_of_A_power_per_unit_W_n": 4.188713612827156e-10,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 223815.73118990054,
+      "A_interval_length_at_A0.1_per_unit_W_n": 1.0471784032067888e-07
+    },
+    {
+      "pair_MHz": [
+        60.0,
+        160.0
+      ],
+      "order_n": 2,
+      "a_n": 54.0,
+      "Delta_n": 11.028089369956323,
+      "sensitivity_a_n_Delta_n": 595.5168259776415,
+      "interval_length_of_A_power_per_unit_W_n": 0.0033584273571391743,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 2.2331880974161553,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.016792136785695872
+    },
+    {
+      "pair_MHz": [
+        60.0,
+        160.0
+      ],
+      "order_n": 3,
+      "a_n": 1332.0,
+      "Delta_n": 36.643914683222995,
+      "sensitivity_a_n_Delta_n": 48809.694358053035,
+      "interval_length_of_A_power_per_unit_W_n": 4.0975466581056824e-05,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 21.354241281648203,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.0013658488860352272
+    },
+    {
+      "pair_MHz": [
+        60.0,
+        160.0
+      ],
+      "order_n": 4,
+      "a_n": 59724.0,
+      "Delta_n": 121.71391430355382,
+      "sensitivity_a_n_Delta_n": 7269241.817865448,
+      "interval_length_of_A_power_per_unit_W_n": 2.7513185695441387e-07,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 340.7457102124429,
+      "A_interval_length_at_A0.1_per_unit_W_n": 6.878296423860345e-05
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        120.0
+      ],
+      "order_n": 2,
+      "a_n": 54.0,
+      "Delta_n": 282.7053465752197,
+      "sensitivity_a_n_Delta_n": 15266.088715061866,
+      "interval_length_of_A_power_per_unit_W_n": 0.00013100932644435345,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 57.247832681481995,
+      "A_interval_length_at_A0.1_per_unit_W_n": 0.0006550466322217672
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        120.0
+      ],
+      "order_n": 3,
+      "a_n": 1332.0,
+      "Delta_n": 4754.441558255983,
+      "sensitivity_a_n_Delta_n": 6332916.15559697,
+      "interval_length_of_A_power_per_unit_W_n": 3.158102761604414e-07,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 2770.650818073674,
+      "A_interval_length_at_A0.1_per_unit_W_n": 1.0527009205348045e-05
+    },
+    {
+      "pair_MHz": [
+        40.0,
+        120.0
+      ],
+      "order_n": 4,
+      "a_n": 59724.0,
+      "Delta_n": 79946.67954105114,
+      "sensitivity_a_n_Delta_n": 4774735488.909739,
+      "interval_length_of_A_power_per_unit_W_n": 4.188713709158116e-10,
+      "threshold_W_n_to_separate_A0.1_from_A0.05": 223815.726042644,
+      "A_interval_length_at_A0.1_per_unit_W_n": 1.0471784272895287e-07
+    }
+  ],
+  "adversarial_variance_pair_T2": {
+    "pair_MHz": [
+      80.5,
+      81.5
+    ],
+    "A": 0.1,
+    "A_prime": 0.11,
+    "W_2_diameter_M": 0.005603201536668078,
+    "true_intrinsic_variances": [
+      0.005603201536668078,
+      0.0
+    ],
+    "rival_intrinsic_variances": [
+      0.0,
+      0.005603201536668078
+    ],
+    "observed_variance_contrast_true": 0.05896702569541168,
+    "observed_variance_contrast_rival": 0.05896702569541168,
+    "absolute_difference": 0.0,
+    "feasible_A_squared_interval": [
+      0.01,
+      0.0121
+    ],
+    "feasible_A_interval": [
+      0.1,
+      0.11
+    ],
+    "interval_length_A_squared": 0.0021,
+    "formula_2M_over_a2Delta": 0.0021,
+    "rival_A_squared_equals_upper_endpoint": true,
+    "within_tolerance": true,
+    "note": "Intrinsic variance 0 is realized by a point-mass profile; M by any profile of variance M (e.g. zero-mean Gaussian). The centroid is absorbed by the free intrinsic arrival time at each frequency. Only the variance (K=2) is observed."
+  },
+  "invariant_order_recovery_T3": {
+    "two_frequency_rows": [
+      {
+        "invariant_order_n": 2,
+        "constant_intrinsic_cumulant": 1.0,
+        "other_intrinsic_cumulant_orders": "free functions of frequency (unused)",
+        "observed_kappa_n_per_frequency": [
+          1.567422911601893,
+          1.5140590874431494,
+          6.957498035146093,
+          153.68415862731845
+        ],
+        "recovered_A_from_two_frequencies": 0.1,
+        "relative_error": 0.0
+      },
+      {
+        "invariant_order_n": 3,
+        "constant_intrinsic_cumulant": 0.4,
+        "other_intrinsic_cumulant_orders": "free functions of frequency (unused)",
+        "observed_kappa_n_per_frequency": [
+          1.834742248191393,
+          1.6371807287767115,
+          49.21007182998116,
+          6333.328072118413
+        ],
+        "recovered_A_from_two_frequencies": 0.10000000000000002,
+        "relative_error": 1.3877787807814457e-16
+      },
+      {
+        "invariant_order_n": 4,
+        "constant_intrinsic_cumulant": 0.2,
+        "other_intrinsic_cumulant_orders": "free functions of frequency (unused)",
+        "observed_kappa_n_per_frequency": [
+          6.794397208065025,
+          5.612369636916097,
+          727.1242929570211,
+          477473.75998295826
+        ],
+        "recovered_A_from_two_frequencies": 0.1,
+        "relative_error": 0.0
+      }
+    ],
+    "single_frequency_symmetric_intrinsic": [
+      {
+        "f_MHz": 80.5,
+        "recovered_A": 0.10000000000000002,
+        "relative_error": 1.3877787807814457e-16
+      },
+      {
+        "f_MHz": 81.5,
+        "recovered_A": 0.10000000000000002,
+        "relative_error": 1.3877787807814457e-16
+      },
+      {
+        "f_MHz": 60.0,
+        "recovered_A": 0.10000000000000002,
+        "relative_error": 1.3877787807814457e-16
+      },
+      {
+        "f_MHz": 40.0,
+        "recovered_A": 0.10000000000000002,
+        "relative_error": 1.3877787807814457e-16
+      }
+    ],
+    "max_relative_error": 1.3877787807814457e-16,
+    "within_tolerance": true
+  },
+  "tolerances": {
+    "moment": 1e-09,
+    "recovery": 1e-10
+  }
+}
