@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-25",
+  "phase": "MQR 5.8",
+  "baseline": "13548160a6139fece0c9b71a5b7964dd3a7681da",
+  "objective": "Independently reproduce the 2026-12-25 frequency-access/noise and Drake-kernel moment claims, then test whether a third cumulant of the pulse profile can separate the published two-moment counterexample, and what intrinsic-profile assumption a waveform observable actually needs to discriminate.",
+  "priority_VDFIK": {
+    "independent_frequency_and_waveform_reproduction": [0.82, 0.78, 0.95, 0.8, 0.92],
+    "third_cumulant_access_test": [0.86, 0.88, 0.92, 0.85, 0.9]
+  },
+  "design": {
+    "world": "Same constructed observation model as research/mqr_58_frequency_access_noise_witness_20261224.md: x=(81 MHz/nu)^2, y=a+bx+Bx^2 with |e|<=eps or independent zero-mean noise, plus the Drake (1971) p.76 delay kernel h(t)=u exp(-u)/(2W), u=sqrt(2t/W), convolved with an independent intrinsic pulse profile. Synthetic mathematics only; no original pulsar time series.",
+    "test": "(1) Recompute the five-frequency contrast table with exact rational arithmetic (80.5 and 81.5 MHz fixed, third channel in 81,60,120,40,160 MHz), the 18 covariance cases Sigma=I+lambda v v^T for v=(1,1,1),(0,0,1),(1,-1,0), lambda in {0,1,10,100,1000,10000}, the 40-vs-60 MHz crossover lambda, and the 12 same-chain-versus-calibration variance pairs. (2) Derive by exact integration E[t^k] for k=1..4 and check with composite Simpson quadrature in u. (3) Derive the third central moment of the propagation delay, add it to the intrinsic third central moment, and test whether the published counterexample (A=.1,B=.2,q=1 vs A'=.05,B'=.5,q'=1+54(.1^2-.05^2)x^4) is separated. (4) If the intrinsic third cumulant c(f) is free, construct a counterexample that matches centroid, variance and third central moment at every frequency; verify with an explicit zero-mean two-point intrinsic distribution and a quadrature convolution witness.",
+    "negative_controls": "If the third cumulant cannot separate the two-moment counterexample under zero intrinsic third cumulant, the separating claim fails. If the constructed free-c(f) counterexample does not match all three observed moments, the non-identifiability claim fails. If any recomputed published number disagrees with its printed rounding, record the discrepancy instead of an acceptance."
+  },
+  "acceptance": "All exact/rational checks agree with the published rounded values; quadrature relative error below 1e-4 for kernel moments; third-cumulant separation and matched counterexample both numerically verified to at least 1e-9 absolute. Report any failure. No general theorem, novelty, physical validation or phase promotion.",
+  "limitations": "Finite linear observation model, known covariance in the published cases; the Drake kernel and delta=4 scaling are historical motivation, not verified physics; intrinsic pulse profile is constructed; no original observational data. The computation was drafted during this session before the plan commit and is not a blind preregistration; the other agent's active file was not modified."
+}
