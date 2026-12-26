@@ -6,7 +6,10 @@
    same-chain-vs-calibration variance in
    research/mqr_58_frequency_access_noise_witness_20261224.md.
 2. Re-derives the Drake (1971) p.76 delay kernel moments by independent
-   quadrature and adds the third and fourth cumulants.
+   quadrature and adds the third and fourth cumulants. The printed Eq. (1)
+   is x = sqrt(2) Delta t / W (square root over 2 only), not sqrt(2t/W);
+   the 2026-12-25 sqrt(2t/W) reading is superseded (see
+   research/mqr_58_eq1_kernel_correction_20261226.md).
 3. Tests whether the third central moment of the pulse profile separates the
    published two-moment counterexample, and constructs a three-moment
    counterexample when the intrinsic third cumulant is a free function of
@@ -152,40 +155,80 @@ def calibration_checks():
             "N10000_M100": float(Q(1, 10000) + Q(9, 100))}
 
 
+# Exact arithmetic in Q(sqrt(2)) as pairs (a, b) = a + b*sqrt(2).
+def q2(a=0, b=0):
+    return (Q(a), Q(b))
+
+
+def q2_add(x, y):
+    return (x[0] + y[0], x[1] + y[1])
+
+
+def q2_sub(x, y):
+    return (x[0] - y[0], x[1] - y[1])
+
+
+def q2_mul(x, y):
+    return (x[0] * y[0] + 2 * x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+
+
+def q2_scale(x, f):
+    return (x[0] * f, x[1] * f)
+
+
+def q2_float(x):
+    return float(x[0]) + float(x[1]) * math.sqrt(2.0)
+
+
+def q2_str(x):
+    a, b = x
+    if b == 0:
+        return str(a)
+    if a == 0:
+        if b == 1:
+            return "sqrt(2)"
+        if b == -1:
+            return "-sqrt(2)"
+        return f"{b}*sqrt(2)"
+    return f"{a}{'+' if b > 0 else '-'}{abs(b)}*sqrt(2)"
+
+
 def kernel_cumulants():
-    # u density u^2 exp(-u)/2; t = W u^2 / 2.
-    raw = {}
-    for k in range(1, 5):
-        # E[t^k] = (W/2)^k * (2k+2)! / 2
-        raw[k] = Q(math.factorial(2 * k + 2), 2 * 2 ** k)
-    # raw[k] is E[t^k] at W = 1.
-    mu = {k: raw[k] for k in raw}
-    mu[1] = raw[1]
-    m1 = mu[1]
-    m2 = mu[2]
-    m3 = mu[3]
-    m4 = mu[4]
-    central2 = m2 - m1 ** 2
-    central3 = m3 - 3 * m1 * m2 + 2 * m1 ** 3
-    central4 = m4 - 4 * m1 * m3 + 6 * m1 ** 2 * m2 - 3 * m1 ** 4
-    kappa4 = central4 - 3 * central2 ** 2
+    # x = sqrt(2) t / W has density x exp(-x), Gamma(shape 2, scale 1);
+    # t = W x / sqrt(2), so E[t^k] = (W/sqrt(2))^k (k+1)!.
+    def raw_at_W1(k):
+        f = Q(math.factorial(k + 1))
+        if k % 2 == 0:
+            return q2(f / 2 ** (k // 2), 0)
+        return q2(0, f / 2 ** ((k + 1) // 2))
+
+    raw = {k: raw_at_W1(k) for k in range(1, 5)}
+    m1, m2, m3, m4 = raw[1], raw[2], raw[3], raw[4]
+    m1sq = q2_mul(m1, m1)
+    central2 = q2_sub(m2, m1sq)
+    central3 = q2_add(q2_sub(m3, q2_scale(q2_mul(m1, m2), Q(3))),
+                      q2_scale(q2_mul(m1, m1sq), Q(2)))
+    central4 = q2_sub(q2_add(q2_sub(m4, q2_scale(q2_mul(m1, m3), Q(4))),
+                             q2_scale(q2_mul(m1sq, m2), Q(6))),
+                      q2_scale(q2_mul(m1sq, m1sq), Q(3)))
+    kappa4 = q2_sub(central4, q2_scale(q2_mul(central2, central2), Q(3)))
     analytic = {"E1": m1, "E2": m2, "E3": m3, "E4": m4,
                 "mean": m1, "variance": central2, "central3": central3,
                 "central4": central4, "kappa4": kappa4}
 
-    # Independent composite Simpson quadrature in u over [0, 80].
+    # Independent composite Simpson quadrature in x = sqrt(2) t / W over [0, 80].
     n = 400000
     hi = 80.0
     h = hi / n
     quad = [0.0] * 5  # moments k = 0..4
     for i in range(n + 1):
-        u = i * h
+        x = i * h
         w = 1 if i in (0, n) else (4 if i % 2 else 2)
-        base = 0.5 * u * u * math.exp(-u)
+        base = x * math.exp(-x)
         p = 1.0
         for k in range(5):
             quad[k] += w * base * p
-            p *= 0.5 * u * u
+            p *= x / math.sqrt(2.0)
     quad = [v * h / 3 for v in quad]
     q28 = {
         "area": quad[0],
@@ -200,14 +243,14 @@ def kernel_cumulants():
     q_k4 = q_central4 - 3 * q_var ** 2
     rel = {
         "area": abs(q28["area"] - 1),
-        "mean": abs(q28["mean"] - float(m1)) / float(m1),
-        "variance": abs(q_var - float(central2)) / float(central2),
-        "central3": abs(q_central3 - float(central3)) / float(central3),
-        "central4": abs(q_central4 - float(central4)) / float(central4),
-        "kappa4": abs(q_k4 - float(kappa4)) / float(kappa4),
+        "mean": abs(q28["mean"] - q2_float(m1)) / q2_float(m1),
+        "variance": abs(q_var - q2_float(central2)) / q2_float(central2),
+        "central3": abs(q_central3 - q2_float(central3)) / q2_float(central3),
+        "central4": abs(q_central4 - q2_float(central4)) / q2_float(central4),
+        "kappa4": abs(q_k4 - q2_float(kappa4)) / q2_float(kappa4),
     }
     return {
-        "analytic_at_W1": {k: str(v) for k, v in analytic.items()},
+        "analytic_at_W1": {k: q2_str(v) for k, v in analytic.items()},
         "quadrature_at_W1": {"area": q28["area"], "mean": q28["mean"], "variance": q_var,
                               "central3": q_central3, "central4": q_central4, "kappa4": q_k4},
         "max_relative_difference": max(rel.values()),
@@ -218,16 +261,18 @@ def kernel_cumulants():
 
 def two_moment_counterexample():
     A, B, q = 0.1, 0.2, 1.0
-    A2, B2 = 0.05, 0.5
+    A2 = 0.05
+    s2 = math.sqrt(2.0)
+    B2 = B + s2 * (A - A2)
     rows = []
     max_diff = 0.0
     for f in (80.5, 81.5, 60):
         x = (81.0 / f) ** 2
-        c1 = B + 6 * A
-        c2 = B2 + 6 * A2
-        v1 = q + 54 * A ** 2 * x ** 4
-        q2 = q + 54 * (A ** 2 - A2 ** 2) * x ** 4
-        v2 = q2 + 54 * A2 ** 2 * x ** 4
+        c1 = B + s2 * A
+        c2 = B2 + s2 * A2
+        v1 = q + A ** 2 * x ** 4
+        q2 = q + (A ** 2 - A2 ** 2) * x ** 4
+        v2 = q2 + A2 ** 2 * x ** 4
         max_diff = max(max_diff, abs(c1 - c2), abs(v1 - v2))
         rows.append({"f_MHz": f, "x": x, "centroid_1": c1, "centroid_2": c2,
                      "variance_1": v1, "variance_2": v2, "q2": q2})
@@ -262,13 +307,14 @@ def _two_point_moments(q, p):
 
 def third_cumulant_test():
     A, A2, q = 0.1, 0.05, 1.0
+    s2 = math.sqrt(2.0)
     rows = []
     for f in (80.5, 81.5, 60, 40):
         x = (81.0 / f) ** 2
-        k3_1 = 1332 * A ** 3 * x ** 6   # intrinsic third cumulant c = 0
-        k3_2_fixed_c = 1332 * A2 ** 3 * x ** 6
-        c2 = 1332 * (A ** 3 - A2 ** 3) * x ** 6
-        q2 = q + 54 * (A ** 2 - A2 ** 2) * x ** 4
+        k3_1 = s2 * A ** 3 * x ** 6   # intrinsic third cumulant c = 0
+        k3_2_fixed_c = s2 * A2 ** 3 * x ** 6
+        c2 = s2 * (A ** 3 - A2 ** 3) * x ** 6
+        q2 = q + (A ** 2 - A2 ** 2) * x ** 4
         p = _two_point_for(q2, c2)
         m, v, mu3 = _two_point_moments(q2, p)
         rows.append({
@@ -282,8 +328,8 @@ def third_cumulant_test():
             "two_point_mean_error": abs(m),
             "two_point_variance_error": abs(v - q2),
             "two_point_third_moment_error": abs(mu3 - c2),
-            "matched_total_kappa3": mu3 + 1332 * A2 ** 3 * x ** 6,
-            "matched_total_difference": abs(mu3 + 1332 * A2 ** 3 * x ** 6 - k3_1),
+            "matched_total_kappa3": mu3 + s2 * A2 ** 3 * x ** 6,
+            "matched_total_difference": abs(mu3 + s2 * A2 ** 3 * x ** 6 - k3_1),
         })
     return {
         "rows": rows,
@@ -291,8 +337,8 @@ def third_cumulant_test():
                                          r["two_point_third_moment_error"]) for r in rows),
         "max_matched_total_difference": max(r["matched_total_difference"] for r in rows),
         "single_frequency_symmetric_intrinsic_check": [
-            dict(f_MHz=f, kappa3=1332 * A ** 3 * ((81.0 / f) ** 2) ** 6,
-                 A_recovered=(1332 * A ** 3 * ((81.0 / f) ** 2) ** 6 / (1332 * ((81.0 / f) ** 2) ** 6)) ** (1 / 3))
+            dict(f_MHz=f, kappa3=s2 * A ** 3 * ((81.0 / f) ** 2) ** 6,
+                 A_recovered=(s2 * A ** 3 * ((81.0 / f) ** 2) ** 6 / (s2 * ((81.0 / f) ** 2) ** 6)) ** (1 / 3))
             for f in (80.5, 60.0)
         ],
     }
@@ -313,19 +359,19 @@ def convolution_witness():
     except Exception as exc:  # pragma: no cover
         return {"available": False, "reason": str(exc)}
     W = 1.0
-    n = 6000
+    n = 12000
     hu = 60.0 / n
     ui = np.arange(n + 1) * hu
     ws = np.ones(n + 1)
     ws[1:-1:2] = 4
     ws[2:-1:2] = 2
-    wu = ws * (ui ** 2 * np.exp(-ui)) / 2 * hu / 3
+    wu = ws * (ui * np.exp(-ui)) * hu / 3
     wu /= wu.sum()
-    d = W * ui ** 2 / 2
+    d = W * ui / math.sqrt(2.0)
     q = 0.25
     sd = math.sqrt(q)
-    M = 401
-    lim = 6 * sd
+    M = 801
+    lim = 8 * sd
     ht = 2 * lim / (M - 1)
     tj = np.linspace(-lim, lim, M)
     wt = np.exp(-0.5 * (tj / sd) ** 2) * ht
@@ -335,11 +381,11 @@ def convolution_witness():
         "available": True,
         "gaussian_intrinsic": {
             "W": W, "q": q, "mean": m, "variance": v, "central3": c3,
-            "expected": {"mean": 6 * W, "variance": q + 54 * W * W, "central3": 1332 * W ** 3},
+            "expected": {"mean": math.sqrt(2.0) * W, "variance": q + W * W, "central3": math.sqrt(2.0) * W ** 3},
             "relative_error": {
-                "mean": abs(m - 6 * W) / (6 * W),
-                "variance": abs(v - (q + 54 * W * W)) / (q + 54 * W * W),
-                "central3": abs(c3 - 1332 * W ** 3) / (1332 * W ** 3),
+                "mean": abs(m - math.sqrt(2.0) * W) / (math.sqrt(2.0) * W),
+                "variance": abs(v - (q + W * W)) / (q + W * W),
+                "central3": abs(c3 - math.sqrt(2.0) * W ** 3) / (math.sqrt(2.0) * W ** 3),
             },
         },
     }
@@ -348,9 +394,10 @@ def convolution_witness():
     x = (81.0 / f) ** 2
     A, A2, q0 = 0.1, 0.05, 1.0
     W2 = A2 * x * x
-    d2 = W2 * ui ** 2 / 2
-    q2 = q0 + 54 * (A ** 2 - A2 ** 2) * x ** 4
-    c2 = 1332 * (A ** 3 - A2 ** 3) * x ** 6
+    s2 = math.sqrt(2.0)
+    d2 = W2 * ui / s2
+    q2 = q0 + (A ** 2 - A2 ** 2) * x ** 4
+    c2 = s2 * (A ** 3 - A2 ** 3) * x ** 6
     p = _two_point_for(q2, c2)
     b = math.sqrt(q2 * (1 - p) / p)
     a = -math.sqrt(q2 * p / (1 - p))
@@ -360,10 +407,10 @@ def convolution_witness():
     out["skewed_intrinsic_at_60MHz"] = {
         "W": W2, "q2": q2, "intrinsic_third_cumulant": c2, "p": p,
         "mean": m2, "variance": v2, "central3": c3_2,
-        "model_A_central3": 1332 * A ** 3 * x ** 6,
-        "relative_difference_from_model_A": abs(c3_2 - 1332 * A ** 3 * x ** 6) / (1332 * A ** 3 * x ** 6),
-        "expected_variance": q2 + 54 * W2 * W2,
-        "relative_difference_variance": abs(v2 - (q2 + 54 * W2 * W2)) / (q2 + 54 * W2 * W2),
+        "model_A_central3": s2 * A ** 3 * x ** 6,
+        "relative_difference_from_model_A": abs(c3_2 - s2 * A ** 3 * x ** 6) / (s2 * A ** 3 * x ** 6),
+        "expected_variance": q2 + W2 * W2,
+        "relative_difference_variance": abs(v2 - (q2 + W2 * W2)) / (q2 + W2 * W2),
     }
     return out
 
@@ -372,6 +419,7 @@ def main():
     designs = {f: design(f) for f in FREQS}
     receipt = {
         "date": "2026-12-25",
+        "corrected": "2026-12-26 — Drake (1971) Eq. (1) x = sqrt(2) Delta t / W (not sqrt(2t/W)); see research/mqr_58_eq1_kernel_correction_20261226.md",
         "phase": "MQR 5.8",
         "source": "research/mqr_58_frequency_access_noise_witness_20261224.md",
         "design": design_checks(),

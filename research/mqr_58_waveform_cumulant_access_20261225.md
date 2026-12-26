@@ -6,7 +6,7 @@ Base: main `13548160a6139fece0c9b71a5b7964dd3a7681da`. The frequency-access witn
 
 ## Question and boundary
 
-The 2026-12-25 witness showed that changing the observable from arrival centroid to pulse variance makes the propagation parameter A separable from an intrinsic source delay B when the intrinsic variance q is common across frequencies, and gave a counterexample when q(f) is free. Two questions remain: do the printed frequency-access and kernel-moment numbers reproduce, and does a third cumulant of the profile change the separation? The model is the same constructed one (x=(81 MHz/ν)², W=A x², Drake 1971 p.76 kernel h(t)=u exp(−u)/(2W), u=√(2t/W)). It is not a reconstruction of the historical observation; the original data are not held.
+The 2026-12-25 witness showed that changing the observable from arrival centroid to pulse variance makes the propagation parameter A separable from an intrinsic source delay B when the intrinsic variance q is common across frequencies, and gave a counterexample when q(f) is free. Two questions remain: do the printed frequency-access and kernel-moment numbers reproduce, and does a third cumulant of the profile change the separation? The model is the same constructed one (x=(81 MHz/ν)², W=A x², Drake 1971 p.76 kernel h(t)=(2t/W²) exp(−√2 t/W), u=√2 t/W). It is not a reconstruction of the historical observation; the original data are not held.
 
 ## Independent reproduction (FACT)
 
@@ -22,24 +22,26 @@ Exact rational arithmetic (`fractions.Fraction`) for 80.5 and 81.5 MHz and the f
 
 The 8.3e−5 column maximum is the two-decimal rounding of the printed `52.45`; k agrees to 7.7e−7 relative and SD(B)/σ to 2.5e−6. All 18 covariance cases (3 directions × 6 λ values, 5 frequencies each) reproduce the printed winner values (max relative difference 1.9e−6), and 40 MHz remains the minimum-variance channel in every case: no reversal. The 40-vs-60 MHz crossover reproduces as λ = 417141.706632 (printed 417141.7066). The 12 same-chain-versus-calibration variance pairs agree with the inverse of the 2×2 information matrix exactly (difference 0); N=10000, M=1 gives 9.0001 and M=100 gives 0.0901.
 
-For the delay kernel, exact integration gives E[t]=6W, E[t²]=90W², E[t³]=2520W³, E[t⁴]=113400W⁴, hence central moments 54W², 1332W³, 68472W⁴ and fourth cumulant 59724W⁴. Composite Simpson quadrature in u over [0,80] (400,000 intervals) agreed to a maximum relative error of 2.0e−13. The two-moment counterexample (A=.1, B=.2, q=1 vs A′=.05, B′=.5, q′(f)=1+54(.1²−.05²)x⁴) matched centroid and variance identically (difference 0.0) at 80.5, 81.5 and 60 MHz, with q′ ≥ 1.3855 > 0.
+**Correction (2026-12-26).** The 2026-12-25 text read Drake's Eq. (1) as u=√(2t/W) and gave E[t]=6W, E[t²]=90W², E[t³]=2520W³, E[t⁴]=113400W⁴, central moments 54W², 1332W³, 68472W⁴, κ4=59724W⁴, and the counterexample B′=.5, q′(f)=1+54(.1²−.05²)x⁴. The printed equation has x = √2 Δt/W (square root over 2 only), so the corrected values below supersede those; the full old-vs-corrected table is in [mqr_58_eq1_kernel_correction_20261226.md](mqr_58_eq1_kernel_correction_20261226.md).
+
+For the delay kernel, exact integration gives E[t]=√2W, E[t²]=3W², E[t³]=6√2W³, E[t⁴]=30W⁴, hence variance W², third central moment √2W³, fourth central moment 6W⁴ and fourth cumulant 3W⁴. Composite Simpson quadrature in u over [0,80] (400,000 intervals) agreed to a maximum relative error of 5.7e−13. The two-moment counterexample (A=.1, B=.2, q=1 vs A′=.05, B′=0.2+√2(0.1−0.05)=0.2707106781, q′(f)=1+(.1²−.05²)x⁴=1+0.0075x⁴) matched centroid and variance identically (difference 2.2e−16) at 80.5, 81.5 and 60 MHz, with q′ ≥ 1.00714 > 0.
 
 ## Third cumulant: what it buys, what it does not (COMPUTATIONAL)
 
 With an independent intrinsic pulse profile of frequency-dependent mean, variance q(f) and third cumulant c(f), cumulants add:
 
-    κ3,obs(f) = c(f) + 1332 A³ x⁶.
+    κ3,obs(f) = c(f) + √2 A³ x⁶.
 
 | Case | Intrinsic-profile assumption | What identification follows |
 |---|---|---|
 | L1 (published) | q common across frequencies | variance differences at two frequencies give A; three centroids give B |
 | L2 | q(f) free, c common across frequencies | differences of κ3,obs at two frequencies cancel c and give A |
 | L3 | q(f) and c(f) both free | not identified: a three-moment counterexample exists |
-| L4 | intrinsic profile symmetric (c=0 at every frequency), q free | one frequency suffices: A = (κ3,obs/(1332 x⁶))^{1/3} |
+| L4 | intrinsic profile symmetric (c=0 at every frequency), q free | one frequency suffices: A = (κ3,obs/(√2 x⁶))^{1/3} |
 
-Executed numbers. With c=0 and A=.1, κ3,obs is 1.4347 at 80.5 MHz and 48.8101 at 60 MHz, and the inversion returns A=0.1 exactly. Between A=.1 and A′=.05 under c=0 the third moment gap is 42.7088 at 60 MHz and 1.2554 at 80.5 MHz, so the published two-moment counterexample is separated by a third moment if the intrinsic profile is symmetric.
+Executed numbers (corrected 2026-12-26). With c=0 and A=.1, κ3,obs is 0.0015233 at 80.5 MHz and 0.0518227 at 60 MHz, and the inversion returns A=0.1 exactly. Between A=.1 and A′=.05 under c=0 the third moment gap is 0.0453449 at 60 MHz and 0.0013329 at 80.5 MHz, so the published two-moment counterexample is separated by a third moment if the intrinsic profile is symmetric.
 
-When c(f) is free, the counterexample survives in a sharper form: take c′(f) = 1332(A³−A′³)x⁶, giving 1.2554, 1.0825, 42.7088 and 5541.3 at 80.5, 81.5, 60 and 40 MHz, alongside q′ = 1.4256, 1.3855, 5.4681 and 115.51. At each frequency a zero-mean two-point intrinsic distribution realizes that (q′, c′) exactly (probabilities p = 0.3270, 0.3425, 0.0710, 0.0437; mean, variance and third moment verified to 9.1e−13), and the total κ3,obs then equals the A model to 1.8e−12 absolute. A quadrature convolution witness confirms the addition in the other direction: a Gaussian intrinsic profile (W=1, q=.25) gives mean 6.0, variance 54.25 and third central moment 1332.0 (relative error ≤ 3.6e−10), and the skewed two-point profile at 60 MHz gives κ3,obs 48.81007 against the A model's 48.81007 (relative difference 9.0e−12).
+When c(f) is free, the counterexample survives in a sharper form: take c′(f) = √2(A³−A′³)x⁶, giving 0.0013329, 0.0011493, 0.0453449 and 5.88333 at 80.5, 81.5, 60 and 40 MHz, alongside q′ = 1.00788, 1.00714, 1.08274 and 3.12061. At each frequency a zero-mean two-point intrinsic distribution realizes that (q′, c′) exactly (probabilities p = 0.4997, 0.4997, 0.4899, 0.2646; mean, variance and third moment verified to 8.9e−16), and the total κ3,obs then equals the A model to 1.8e−15 absolute. A quadrature convolution witness confirms the addition in the other direction: a Gaussian intrinsic profile (W=1, q=.25) gives mean 1.41421, variance 1.25 and third central moment 1.41421 (relative error ≤ 6.3e−11), and the skewed two-point profile at 60 MHz gives κ3,obs 0.0518227 against the A model's 0.0518227 (relative difference 7.8e−12).
 
 ## Interpretation (INFERENCE, bounded)
 

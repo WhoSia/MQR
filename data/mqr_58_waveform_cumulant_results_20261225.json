@@ -1,5 +1,6 @@
 {
   "date": "2026-12-25",
+  "corrected": "2026-12-26 — Drake (1971) Eq. (1) x = sqrt(2) Delta t / W (not sqrt(2t/W)); see research/mqr_58_eq1_kernel_correction_20261226.md",
   "phase": "MQR 5.8",
   "source": "research/mqr_58_frequency_access_noise_witness_20261224.md",
   "design": {
@@ -286,32 +287,32 @@
   },
   "kernel_cumulants": {
     "analytic_at_W1": {
-      "E1": "6",
-      "E2": "90",
-      "E3": "2520",
-      "E4": "113400",
-      "mean": "6",
-      "variance": "54",
-      "central3": "1332",
-      "central4": "68472",
-      "kappa4": "59724"
+      "E1": "sqrt(2)",
+      "E2": "3",
+      "E3": "6*sqrt(2)",
+      "E4": "30",
+      "mean": "sqrt(2)",
+      "variance": "1",
+      "central3": "sqrt(2)",
+      "central4": "6",
+      "kappa4": "3"
     },
     "quadrature_at_W1": {
-      "area": 0.9999999999997953,
-      "mean": 5.999999999999682,
-      "variance": 53.999999999992745,
-      "central3": 1331.999999999752,
-      "central4": 68471.99999999913,
-      "kappa4": 59724.00000000148
+      "area": 0.9999999999997846,
+      "mean": 1.4142135623729715,
+      "variance": 1.0000000000000822,
+      "central3": 1.4142135623737877,
+      "central4": 5.9999999999987725,
+      "kappa4": 2.9999999999982796
     },
-    "max_relative_difference": 2.0472512574087887e-13,
+    "max_relative_difference": 5.734671996530475e-13,
     "relative_difference": {
-      "area": 2.0472512574087887e-13,
-      "mean": 5.2994645708774137e-14,
-      "variance": 1.3434520985390043e-13,
-      "central3": 1.8623474467610073e-13,
-      "central4": 1.2751415377117816e-14,
-      "kappa4": 2.473075138435529e-14
+      "area": 2.1538326677728037e-13,
+      "mean": 8.745414994868627e-14,
+      "variance": 8.215650382226158e-14,
+      "central3": 4.897118378634694e-13,
+      "central4": 2.0457709600426219e-13,
+      "kappa4": 5.734671996530475e-13
     },
     "scaling": "kappa_n(W) = coefficient_n * W^n; W = A x^2 with x = (81/f)^2"
   },
@@ -320,108 +321,108 @@
       {
         "f_MHz": 80.5,
         "x": 1.0124609390069825,
-        "centroid_1": 0.8,
-        "centroid_2": 0.8,
-        "variance_1": 1.5674229116018927,
-        "variance_2": 1.5674229116018927,
-        "q2": 1.4255671837014194
+        "centroid_1": 0.3414213562373095,
+        "centroid_2": 0.34142135623730957,
+        "variance_1": 1.0105078316963314,
+        "variance_2": 1.0105078316963312,
+        "q2": 1.0078808737722484
       },
       {
         "f_MHz": 81.5,
         "x": 0.9877676991983139,
-        "centroid_1": 0.8,
-        "centroid_2": 0.8,
-        "variance_1": 1.5140590874431497,
-        "variance_2": 1.5140590874431497,
-        "q2": 1.3855443155823624
+        "centroid_1": 0.3414213562373095,
+        "centroid_2": 0.34142135623730957,
+        "variance_1": 1.0095196127304287,
+        "variance_2": 1.009519612730429,
+        "q2": 1.0071397095478216
       },
       {
         "f_MHz": 60,
         "x": 1.8225000000000002,
-        "centroid_1": 0.8,
-        "centroid_2": 0.8,
-        "variance_1": 6.957498035146099,
-        "variance_2": 6.957498035146099,
-        "q2": 5.468123526359574
+        "centroid_1": 0.3414213562373095,
+        "centroid_2": 0.34142135623730957,
+        "variance_1": 1.1103240376878907,
+        "variance_2": 1.1103240376878907,
+        "q2": 1.082743028265918
       }
     ],
-    "max_absolute_moment_difference": 0.0,
-    "q2_min": 1.3855443155823624
+    "max_absolute_moment_difference": 2.220446049250313e-16,
+    "q2_min": 1.0071397095478216
   },
   "third_cumulant": {
     "rows": [
       {
         "f_MHz": 80.5,
         "x": 1.0124609390069825,
-        "kappa3_model_A": 1.4347422481913916,
-        "kappa3_model_Aprime_c0": 0.17934278102392395,
-        "gap_with_fixed_zero_skewness": 1.2553994671674678,
-        "matched_intrinsic_third_cumulant_c2": 1.2553994671674675,
-        "q2": 1.4255671837014194,
-        "two_point_probability_p": 0.3269979958039052,
+        "kappa3_model_A": 0.0015232972566831316,
+        "kappa3_model_Aprime_c0": 0.00019041215708539145,
+        "gap_with_fixed_zero_skewness": 0.0013328850995977402,
+        "matched_intrinsic_third_cumulant_c2": 0.0013328850995977402,
+        "q2": 1.0078808737722484,
+        "two_point_probability_p": 0.4996706794578293,
         "two_point_mean_error": 0.0,
-        "two_point_variance_error": 4.440892098500626e-16,
-        "two_point_third_moment_error": 4.440892098500626e-16,
-        "matched_total_kappa3": 1.434742248191391,
-        "matched_total_difference": 6.661338147750939e-16
+        "two_point_variance_error": 0.0,
+        "two_point_third_moment_error": 1.2641797331180982e-16,
+        "matched_total_kappa3": 0.0015232972566830052,
+        "matched_total_difference": 1.2641797331180982e-16
       },
       {
         "f_MHz": 81.5,
         "x": 0.9877676991983139,
-        "kappa3_model_A": 1.237180728776712,
-        "kappa3_model_Aprime_c0": 0.154647591097089,
-        "gap_with_fixed_zero_skewness": 1.082533137679623,
-        "matched_intrinsic_third_cumulant_c2": 1.082533137679623,
-        "q2": 1.3855443155823624,
-        "two_point_probability_p": 0.3425071275914304,
-        "two_point_mean_error": 1.1102230246251565e-16,
+        "kappa3_model_A": 0.001313541866173165,
+        "kappa3_model_Aprime_c0": 0.00016419273327164562,
+        "gap_with_fixed_zero_skewness": 0.0011493491329015192,
+        "matched_intrinsic_third_cumulant_c2": 0.0011493491329015195,
+        "q2": 1.0071397095478216,
+        "two_point_probability_p": 0.49971571278337834,
+        "two_point_mean_error": 0.0,
         "two_point_variance_error": 0.0,
-        "two_point_third_moment_error": 2.220446049250313e-16,
-        "matched_total_kappa3": 1.2371807287767118,
-        "matched_total_difference": 2.220446049250313e-16
+        "two_point_third_moment_error": 2.5370330836160804e-17,
+        "matched_total_kappa3": 0.0013135418661731906,
+        "matched_total_difference": 2.5587171270657905e-17
       },
       {
         "f_MHz": 60,
         "x": 1.8225000000000002,
-        "kappa3_model_A": 48.81007182998121,
-        "kappa3_model_Aprime_c0": 6.101258978747651,
-        "gap_with_fixed_zero_skewness": 42.70881285123356,
-        "matched_intrinsic_third_cumulant_c2": 42.70881285123356,
-        "q2": 5.468123526359574,
-        "two_point_probability_p": 0.0710235191640832,
+        "kappa3_model_A": 0.051822721893666955,
+        "kappa3_model_Aprime_c0": 0.006477840236708369,
+        "gap_with_fixed_zero_skewness": 0.04534488165695859,
+        "matched_intrinsic_third_cumulant_c2": 0.04534488165695859,
+        "q2": 1.082743028265918,
+        "two_point_probability_p": 0.4899401323369329,
         "two_point_mean_error": 0.0,
         "two_point_variance_error": 0.0,
-        "two_point_third_moment_error": 7.105427357601002e-15,
-        "matched_total_kappa3": 48.810071829981204,
-        "matched_total_difference": 7.105427357601002e-15
+        "two_point_third_moment_error": 2.3592239273284576e-16,
+        "matched_total_kappa3": 0.05182272189366719,
+        "matched_total_difference": 2.3592239273284576e-16
       },
       {
         "f_MHz": 40,
         "x": 4.100625,
-        "kappa3_model_A": 6332.928072118414,
-        "kappa3_model_Aprime_c0": 791.6160090148018,
-        "gap_with_fixed_zero_skewness": 5541.312063103613,
-        "matched_intrinsic_third_cumulant_c2": 5541.312063103612,
-        "q2": 115.51311897048885,
-        "two_point_probability_p": 0.043713529828317804,
+        "kappa3_model_A": 6.723808385227597,
+        "kappa3_model_Aprime_c0": 0.8404760481534497,
+        "gap_with_fixed_zero_skewness": 5.8833323370741475,
+        "matched_intrinsic_third_cumulant_c2": 5.883332337074148,
+        "q2": 3.120613314268312,
+        "two_point_probability_p": 0.2646068664429053,
         "two_point_mean_error": 0.0,
-        "two_point_variance_error": 2.842170943040401e-14,
-        "two_point_third_moment_error": 9.094947017729282e-13,
-        "matched_total_kappa3": 6332.928072118412,
-        "matched_total_difference": 1.8189894035458565e-12
+        "two_point_variance_error": 0.0,
+        "two_point_third_moment_error": 8.881784197001252e-16,
+        "matched_total_kappa3": 6.723808385227599,
+        "matched_total_difference": 1.7763568394002505e-15
       }
     ],
-    "max_two_point_error": 9.094947017729282e-13,
-    "max_matched_total_difference": 1.8189894035458565e-12,
+    "max_two_point_error": 8.881784197001252e-16,
+    "max_matched_total_difference": 1.7763568394002505e-15,
     "single_frequency_symmetric_intrinsic_check": [
       {
         "f_MHz": 80.5,
-        "kappa3": 1.4347422481913916,
+        "kappa3": 0.0015232972566831316,
         "A_recovered": 0.10000000000000002
       },
       {
         "f_MHz": 60.0,
-        "kappa3": 48.81007182998121,
+        "kappa3": 0.051822721893666955,
         "A_recovered": 0.10000000000000002
       }
     ]
@@ -431,32 +432,32 @@
     "gaussian_intrinsic": {
       "W": 1.0,
       "q": 0.25,
-      "mean": 5.9999999990000195,
-      "variance": 54.249999980322535,
-      "central3": 1331.9999999040049,
+      "mean": 1.4142135624025576,
+      "variance": 1.249999999937482,
+      "central3": 1.4142135624614807,
       "expected": {
-        "mean": 6.0,
-        "variance": 54.25,
-        "central3": 1332.0
+        "mean": 1.4142135623730951,
+        "variance": 1.25,
+        "central3": 1.4142135623730951
       },
       "relative_error": {
-        "mean": 1.6666342380252294e-10,
-        "variance": 3.627182486776744e-10,
-        "central3": 7.206840796475495e-11
+        "mean": 2.0833085806537404e-11,
+        "variance": 5.001439262741769e-11,
+        "central3": 6.249800134564527e-11
       }
     },
     "skewed_intrinsic_at_60MHz": {
       "W": 0.16607531250000004,
-      "q2": 5.468123526359574,
-      "intrinsic_third_cumulant": 42.70881285123356,
-      "p": 0.0710235191640832,
-      "mean": 0.9964518748339282,
-      "variance": 6.957498035063365,
-      "central3": 48.8100718295415,
-      "model_A_central3": 48.81007182998121,
-      "relative_difference_from_model_A": 9.008637973929195e-12,
-      "expected_variance": 6.957498035146098,
-      "relative_difference_variance": 1.1891190079927875e-11
+      "q2": 1.082743028265918,
+      "intrinsic_third_cumulant": 0.04534488165695859,
+      "p": 0.4899401323369329,
+      "mean": 0.2348659593177431,
+      "variance": 1.110324037686167,
+      "central3": 0.05182272189407181,
+      "model_A_central3": 0.051822721893666955,
+      "relative_difference_from_model_A": 7.812339624847977e-12,
+      "expected_variance": 1.1103240376878907,
+      "relative_difference_variance": 1.5524587503504583e-12
     }
   }
 }
