@@ -108,34 +108,36 @@ The philosophical pressure is that measurement capability should be characterize
 
 ## Prospectively declared physical-method transfer (2026-12-25)
 
-Historical donor: Drake (1971), Radio Observations of the Crab Nebula Pulsar, pp. 73–83, doi:10.1017/S0074180900007233; selected pp. 73–79 and Fig. 3 read, p.76 equation visually checked, not full-study or original Rankin dataset. Richards & Comella (1969) primary timing paper remains unheld; abstract only. Drake reviews frequency-dependent pulse broadening from multipath propagation. Explore whether changing the observable from merely arrival-time centroid to pulse *shape* makes a previously aliased question answerable. Under his reported kernel intensity proportional to x exp(-x), x=sqrt(2t/W), W proportional to f^-4, normalize in t and derive first two moments. Test via independent quadrature for W=0.1,1,10 in arbitrary time units. Falsifier: moment formula disagreement beyond relative 1e-4 or counterexample to proposed identifiability under explicitly stated assumptions. Test counterexample with unknown intrinsic frequency-dependent mean and variance; no general inference from apparent shape alone. The physical account motivates, but does not certify, the constructed model.
+Historical donor: Drake (1971), Radio Observations of the Crab Nebula Pulsar, pp. 73–83, doi:10.1017/S0074180900007233; selected pp. 73–79 and Fig. 3 read, p.76 equation visually checked, not full-study or original Rankin dataset. Richards & Comella (1969) primary timing paper remains unheld; abstract only. Drake reviews frequency-dependent pulse broadening from multipath propagation. Explore whether changing the observable from merely arrival-time centroid to pulse *shape* makes a previously aliased question answerable. Under his reported kernel intensity proportional to x exp(-x), x = √2 Δt/W (square root over 2 only; corrected 2026-12-26, the 2026-12-25 draft wrote sqrt(2t/W)), W proportional to f^-4, normalize in t and derive first two moments. Test via independent quadrature for W=0.1,1,10 in arbitrary time units. Falsifier: moment formula disagreement beyond relative 1e-4 or counterexample to proposed identifiability under explicitly stated assumptions. Test counterexample with unknown intrinsic frequency-dependent mean and variance; no general inference from apparent shape alone. The physical account motivates, but does not certify, the constructed model.
 
 ## Result — a different observable can separate a propagation effect from a source delay
 
-The donor's p.76 kernel has shape h(t) proportional to u exp(-u), u=sqrt(2t/W), t>=0. Normalize using dt=W u du: h(t)=u exp(-u)/(2W). The induced u density is u^2 exp(-u)/2, with Gamma moments E[u^2]=12 and E[u^4]=360. Hence E[t]=6W and Var(t)=54W^2. This is an independent reconstruction, not an equation claimed verbatim by Drake. Simpson quadrature in t (one million intervals over [0,800W]) reproduced all three scales; max relative error 1.30e-6, below the committed 1e-4 tolerance.
+**Correction (2026-12-26).** The 2026-12-25 text of this section read Drake's Eq. (1) as x=sqrt(2t/W) and printed h(t)=u exp(-u)/(2W) with u=sqrt(2t/W), an induced Gamma(3,1) density u^2 exp(-u)/2, E[t]=6W, Var(t)=54W^2, table means 0.6/6/60, table variances 0.54/54/5400, convolution mean a+bx+(B+6A)x^2, variance q+54A^2 x^4, counterexample B'=.5, q'(f)=1+54(.1^2-.05^2)x^4 and the matching JS recipe. The printed equation on Drake p.76 puts the square root over 2 only, x = √2 Δt/W, and Rankin et al. (1970) writes x = 2^(1/2) Δt/W; the numbers below supersede those old values. The complete old-vs-corrected table and the source check are in [`mqr_58_eq1_kernel_correction_20261226.md`](mqr_58_eq1_kernel_correction_20261226.md).
+
+The donor's p.76 kernel has density h(t) = (√2/W) x exp(-x) = (2t/W^2) exp(-√2 t/W), x = √2 t/W, t>=0. With dt = (W/√2) dx the induced x density is x exp(-x), Gamma(shape 2, scale 1), with E[x]=2, E[x^2]=6 and Var(x)=2. Hence E[t] = √2 W and Var(t) = W^2. This is an independent normalization and moment derivation; the intensity form x exp(-x) with x = √2 t/W is Drake's Eq. (1) itself, and Rankin et al. (1970) states the same definition. Simpson quadrature in t (one million intervals over [0,800W]) reproduced all three scales; max relative error 1.7e-13, below the committed 1e-4 tolerance.
 
 | W | area | mean | variance |
 |---:|---:|---:|---:|
-| 0.1 | 0.999998701 | 0.600000779 | 0.540000234 |
-| 1 | 0.999998701 | 6.000007793 | 54.00002337 |
-| 10 | 0.999998701 | 60.00007793 | 5400.002337 |
+| 0.1 | 1.000000000 | 0.141421356 | 0.010000000 |
+| 1 | 1.000000000 | 1.414213562 | 1.000000000 |
+| 10 | 1.000000000 | 14.142135624 | 100.000000000 |
 
-Constructed physical-method transfer: x=(81/f)^2; W=A x^2 under precisely delta=4. Suppose independent intrinsic pulse time and propagation delay, an unwrapped isolated pulse with integrable normalized profile, common intrinsic variance q, and centroid a+bx+B x^2 absent scattering. The convolution has mean a+bx+(B+6A)x^2 and variance q+54A^2 x^4. Centroids alone cannot separate B and A even with arbitrarily many frequencies. Variances at two distinct frequencies identify A>=0 if q is common; a third distinct centroid frequency identifies the remaining three coefficients and hence B. The two-moment observation gives a new distinction **without changing the underlying world model**. Real periodic pulses, intrinsic profile evolution, instrument response and scattering law deviations may invalidate these assumptions. Drake reports a range around delta=4, not exact universality; for delta close to 4 the centroid-only fit may be poorly conditioned rather than exactly singular.
+Constructed physical-method transfer: x=(81/f)^2; W=A x^2 under precisely delta=4. Suppose independent intrinsic pulse time and propagation delay, an unwrapped isolated pulse with integrable normalized profile, common intrinsic variance q, and centroid a+bx+B x^2 absent scattering. The convolution has mean a+bx+(B+√2 A)x^2 and variance q+A^2 x^4. Centroids alone cannot separate B and A even with arbitrarily many frequencies. Variances at two distinct frequencies identify A>=0 if q is common; a third distinct centroid frequency identifies the remaining three coefficients and hence B. The two-moment observation gives a new distinction **without changing the underlying world model**. Real periodic pulses, intrinsic profile evolution, instrument response and scattering law deviations may invalidate these assumptions. Drake reports a range around delta=4, not exact universality; for delta close to 4 the centroid-only fit may be poorly conditioned rather than exactly singular.
 
-Counterexample: A=.1, B=.2, q=1 and A'=.05, B'=.5, q'(f)=1+54(.1^2-.05^2)x^4 produce exactly equal first and second moments at every f. Both permitted variances are positive. Checked 80.5,81.5,60 MHz; equal moments to 1e-10. This defeats the claim without a frequency-invariant intrinsic variance restriction, but does not assert equality of the complete pulse shapes. A measurement programme must also ask which assumptions make the new observable a discriminator. An independent estimate of the intrinsic waveform (e.g. high-frequency reference with a justified transfer) is a possible route, not an automatic proof.
+Counterexample: A=.1, B=.2, q=1 and A'=.05, B'=0.2+√2(0.1-0.05)=0.2707106781, q'(f)=1+(.1^2-.05^2)x^4=1+0.0075x^4 produce exactly equal first and second moments at every f. Both permitted variances are positive (min 1.00714 at 81.5 MHz over the checked points). Checked 80.5,81.5,60 MHz; equal moments to 2.2e-16. This defeats the claim without a frequency-invariant intrinsic variance restriction, but does not assert equality of the complete pulse shapes. A measurement programme must also ask which assumptions make the new observable a discriminator. An independent estimate of the intrinsic waveform (e.g. high-frequency reference with a justified transfer) is a possible route, not an automatic proof.
 
 Reproduction recipe (JS, ordinary double precision):
 ```js
 for (const W of [.1,1,10]) {
-  const n=1000000,h=800*W/n,m=[0,0,0];
+  const n=1000000,h=800*W/n,m=[0,0,0],s2=Math.sqrt(2);
   for(let i=0;i<=n;i++) {
-    const t=i*h,u=Math.sqrt(2*t/W),p=u*Math.exp(-u)/(2*W);
+    const t=i*h,p=(2*t/(W*W))*Math.exp(-s2*t/W);
     const w=(i===0||i===n)?1:i%2?4:2;
     for(let j=0;j<3;j++) m[j]+=w*p*t**j;
   }
   const area=m[0]*h/3,mean=m[1]/m[0],v=m[2]/m[0]-mean**2;
-  if(Math.max(Math.abs(area-1),Math.abs(mean/(6*W)-1),
-    Math.abs(v/(54*W*W)-1))>1e-4) throw Error('moment mismatch');
+  if(Math.max(Math.abs(area-1),Math.abs(mean/(s2*W)-1),
+    Math.abs(v/(W*W)-1))>1e-4) throw Error('moment mismatch');
   console.log(W,area,mean,v);
 }
 ```
