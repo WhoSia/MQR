@@ -1,0 +1,187 @@
+{
+  "tool": "hvmq06_program_drift_gate",
+  "version": "1.0.0",
+  "mode": "verify",
+  "prereg": "data/mqr_58_hvmq06_program_drift_plan_20261226.json",
+  "measurement": {
+    "tool": "hvmq06_program_drift_gate",
+    "version": "1.0.0",
+    "mode": "measure",
+    "window": {
+      "label": "mqr58_baseline",
+      "from_sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f",
+      "to_sha": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+      "from_date": "2026-11-29",
+      "to_date": "2026-12-26",
+      "commits": 161
+    },
+    "threshold_k": 6,
+    "counts": {
+      "total": 161,
+      "origin_return": 9,
+      "verification_step": 119,
+      "neutral": 33
+    },
+    "runs": {
+      "max_verification_run": 28,
+      "max_run_span": {
+        "from_sha": "c673966bbd1ea17f368cfeef90cd7fd7cca499ea",
+        "to_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+        "from_date": "2026-12-07",
+        "to_date": "2026-12-07"
+      },
+      "trailing_verification_run": 0
+    },
+    "origin": {
+      "count": 9,
+      "share": 0.055901,
+      "last": {
+        "index": 129,
+        "sha": "039063906f4d5534ac4aba60f8fe0416f898a660",
+        "date": "2026-12-16",
+        "subject": "Strengthen Active MQR Constitution With Founding Research Intent"
+      },
+      "commits_since_last": 31,
+      "gap_list": [
+        48,
+        2,
+        65,
+        0,
+        0,
+        4,
+        2,
+        0
+      ],
+      "gap_max": 65,
+      "gap_median": 2.0,
+      "commits": [
+        {
+          "index": 0,
+          "sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f",
+          "date": "2026-11-29",
+          "subject": "MQR: open 5.8 question-directed inquiry and capability acquisition"
+        },
+        {
+          "index": 49,
+          "sha": "038e8b469113b94cbbb5e3f95ed156e8cb4e7e03",
+          "date": "2026-12-04",
+          "subject": "MQR: reconnect founding alternative-science question to interleaved experiments"
+        },
+        {
+          "index": 52,
+          "sha": "b70bed562a9155342899f24c116b52dcef8df739",
+          "date": "2026-12-04",
+          "subject": "MQR: recover founding questions and prove scoped interleaving criterion"
+        },
+        {
+          "index": 118,
+          "sha": "0bde90266f7e69679fff99cd25f2e57d9a66a0d5",
+          "date": "2026-12-09",
+          "subject": "MQR: restore macro inquiry horizon and separate concept formation from answerability"
+        },
+        {
+          "index": 119,
+          "sha": "475a1eecb9796795ef8ddefcd287e7df7e257e49",
+          "date": "2026-12-15",
+          "subject": "Open Alternative Sciences Argument Draft"
+        },
+        {
+          "index": 120,
+          "sha": "782d4e7ecb32965d1c7f589769a4fe3749037e0e",
+          "date": "2026-12-15",
+          "subject": "Recover Founder Models And Publication Portfolio"
+        },
+        {
+          "index": 125,
+          "sha": "e570a59d2c2a3a8798c5fd29ec80f11a8f77ae36",
+          "date": "2026-12-16",
+          "subject": "Advance Alternative Sciences Draft With Relational Invariants"
+        },
+        {
+          "index": 128,
+          "sha": "c90f0add0a6da799adc39bbada2ee82bea7fd182",
+          "date": "2026-12-16",
+          "subject": "Preserve MQR Intellectual Essentials And Research Intent"
+        },
+        {
+          "index": 129,
+          "sha": "039063906f4d5534ac4aba60f8fe0416f898a660",
+          "date": "2026-12-16",
+          "subject": "Strengthen Active MQR Constitution With Founding Research Intent"
+        }
+      ]
+    },
+    "preregistration_commits": 22,
+    "status": "VERIFICATION-DRIFT",
+    "status_rule": "max_verification_run >= 6 -> VERIFICATION-DRIFT; == 5 (positive) -> WATCH; else CLEAR",
+    "limits": [
+      "subject-keyword classifier over commit subjects only; diffs and document bodies are not read",
+      "same-session precommit of the markers, window and criteria, not a blind preregistration",
+      "neutral commits break verification runs, so drift counts are conservative",
+      "no weighted score is computed; status is one declared threshold rule"
+    ]
+  },
+  "verification": {
+    "status": "MISMATCH",
+    "matched": 6,
+    "total": 7,
+    "results": [
+      {
+        "id": "E1",
+        "claim": "In the frozen 5.8 window the gate status is VERIFICATION-DRIFT: there is a run of at least threshold_k (6) consecutive VERIFICATION_STEP commits with no ORIGIN_RETURN.",
+        "check": "status_eq",
+        "expected": "VERIFICATION-DRIFT",
+        "observed": "VERIFICATION-DRIFT",
+        "matched": true
+      },
+      {
+        "id": "E2",
+        "claim": "ORIGIN_RETURN commits are less than 10% of the window (origin share < 0.10).",
+        "check": "origin_share_lt",
+        "expected": 0.1,
+        "observed": 0.055901,
+        "matched": true
+      },
+      {
+        "id": "E3",
+        "claim": "At baseline 34cc90b the last ORIGIN_RETURN lies at least 6 commits before the newest commit (commits_since_last_origin >= 6).",
+        "check": "commits_since_last_origin_ge",
+        "expected": 6,
+        "observed": 31,
+        "matched": true
+      },
+      {
+        "id": "E4",
+        "claim": "An origin return relapses: at least one inter-origin gap is 24 commits or longer (gap_max >= 24).",
+        "check": "gap_max_ge",
+        "expected": 24,
+        "observed": 65,
+        "matched": true
+      },
+      {
+        "id": "E5",
+        "claim": "ORIGIN_RETURN commits are isolated events: the median inter-origin gap is at least 6 commits (gap_median >= 6).",
+        "check": "gap_median_ge",
+        "expected": 6,
+        "observed": 2.0,
+        "matched": false
+      },
+      {
+        "id": "E6",
+        "claim": "Verification machinery is routine: at least 10 commits in the window carry a preregistration marker (preregister, prerecord, precommit, preseal, freeze).",
+        "check": "preregistration_commits_ge",
+        "expected": 10,
+        "observed": 22,
+        "matched": true
+      },
+      {
+        "id": "E7",
+        "claim": "The frozen window contains exactly the declared 161 commits.",
+        "check": "window_total_eq",
+        "expected": 161,
+        "observed": 161,
+        "matched": true
+      }
+    ]
+  }
+}
