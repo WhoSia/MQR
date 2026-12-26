@@ -58,6 +58,8 @@ Scope limits: the Drake kernel and δ=4 scaling are historical motivation, not v
 | fit real multi-frequency pulse profiles | .80 | .75 | .30 | .50 | .30 | data not held in this session |
 | promote to a new generation or terminology | .20 | .20 | .80 | .15 | .25 | no new scientific authority; hold |
 
+**Holdings update (2026-12-26).** The 2026-12-25 row that listed source custody as missing is superseded on the holdings side: Drake (1971) (`Drake (1971) — Radio Observations of the Crab Nebula Pulsar.pdf`, Drive ID `1hJBUj6zDoUgigUSSMYrhwECOQPvuWO-y`, 1,012,525 B, SHA-256 `0d6c52a5e5b5564176ad87e589beb94d2b1a35273db7e313d1669bdd6c061317`) and Richards & Comella (1969) (`Richards & Comella (1969) — The Period of Pulsar NP 0532.pdf`, Drive ID `1zaR5lNLtLcy28AAOlpwqxP38z_yoGd0O`, 215,765 B, SHA-256 `1440d5b381630e9d51aace7517e5b14f8ec17f73b0a51fbafed9fe77af8c2206`, Nature 222, 551–552, DOI 10.1038/222551a0, scan, p.1 timing values checked) are now held in Drive `10_PAPERS` (promoted from `00_INTAKE` on 2026-12-26). Reading them into the argument remains open.
+
 ## Reproduction
 
     python3 language/real/experiments/waveform_cumulant_access_v58.py > data/mqr_58_waveform_cumulant_results_20261225.json
