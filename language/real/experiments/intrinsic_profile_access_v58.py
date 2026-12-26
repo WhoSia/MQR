@@ -9,11 +9,15 @@ bounded-cumulant condition buy instead?
 
 Model (same constructed one as the preceding file):
     x(f) = (81 MHz / f)^2,  W = A x^2,
-    Drake (1971) p.76 kernel h(t) = u exp(-u) / (2W),  u = sqrt(2t/W),
+    Drake (1971) p.76 kernel h(t) = (2t/W^2) exp(-sqrt(2) t / W),
+    i.e. u = sqrt(2) t / W ~ Gamma(2,1) with density u exp(-u),
     observed waveform = intrinsic profile P_f  *  D(W_f).
 Cumulants add under convolution:
     kappa_n^obs(f) = kappa_n^I(f) + a_n A^n x(f)^{2n},   n >= 1.
-a_n is re-derived here from E[t^k] = (W/2)^k (2k+2)!/2 and checked by quadrature.
+a_n is re-derived here from E[t^k] = (W/sqrt(2))^k (k+1)! and checked by quadrature.
+The printed Eq. (1) is u = sqrt(2) t / W (square root over 2 only), not
+sqrt(2t/W); the 2026-12-25 sqrt(2t/W) reading is superseded (see
+research/mqr_58_eq1_kernel_correction_20261226.md).
 
 Tests (precommit: data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json):
   T1 convolution-swap counterexample (A vs A' give an identical observed waveform);
@@ -40,13 +44,110 @@ TOL_MOMENT = 1e-9
 TOL_RECOVER = 1e-10
 
 
+class QSqrt2:
+    """Exact number a + b*sqrt(2) with Fraction a, b (odd kernel cumulant orders)."""
+    __slots__ = ("a", "b")
+
+    def __init__(self, a=0, b=0):
+        self.a = a if isinstance(a, Q) else Q(a)
+        self.b = b if isinstance(b, Q) else Q(b)
+
+    @staticmethod
+    def _coerce(other):
+        if isinstance(other, QSqrt2):
+            return other
+        if isinstance(other, Q):
+            return QSqrt2(other)
+        return QSqrt2(Q(other))
+
+    def __add__(self, other):
+        other = self._coerce(other)
+        return QSqrt2(self.a + other.a, self.b + other.b)
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return QSqrt2(-self.a, -self.b)
+
+    def __sub__(self, other):
+        other = self._coerce(other)
+        return QSqrt2(self.a - other.a, self.b - other.b)
+
+    def __rsub__(self, other):
+        return self._coerce(other) - self
+
+    def __mul__(self, other):
+        other = self._coerce(other)
+        return QSqrt2(self.a * other.a + 2 * self.b * other.b,
+                      self.a * other.b + self.b * other.a)
+
+    __rmul__ = __mul__
+
+    def __truediv__(self, other):
+        other = self._coerce(other)
+        den = other.a * other.a - 2 * other.b * other.b
+        return QSqrt2((self.a * other.a - 2 * self.b * other.b) / den,
+                      (self.b * other.a - self.a * other.b) / den)
+
+    def __rtruediv__(self, other):
+        return self._coerce(other) / self
+
+    def __pow__(self, n):
+        result = QSqrt2(1)
+        base = self if n >= 0 else QSqrt2(1) / self
+        for _ in range(abs(n)):
+            result = result * base
+        return result
+
+    def __float__(self):
+        return float(self.a) + float(self.b) * math.sqrt(2.0)
+
+    def __abs__(self):
+        return abs(float(self))
+
+    def __lt__(self, other):
+        return float(self) < float(other)
+
+    def __le__(self, other):
+        return float(self) <= float(other)
+
+    def __gt__(self, other):
+        return float(self) > float(other)
+
+    def __ge__(self, other):
+        return float(self) >= float(other)
+
+    def __eq__(self, other):
+        other = self._coerce(other)
+        return self.a == other.a and self.b == other.b
+
+    def __str__(self):
+        if self.b == 0:
+            return str(self.a)
+        if self.a == 0:
+            if self.b == 1:
+                return "sqrt(2)"
+            if self.b == -1:
+                return "-sqrt(2)"
+            return f"{self.b}*sqrt(2)"
+        sign = "+" if self.b > 0 else "-"
+        return f"{self.a}{sign}{abs(self.b)}*sqrt(2)"
+
+
 def x_of(f):
     return (Q(81) / Q(f)) ** 2
 
 
 def drake_raw_moments_at_W1(kmax):
-    """E[t^k] for the Drake kernel at W=1, exact: (1/2)^k * (2k+2)! / 2."""
-    return [Q(1)] + [Q(math.factorial(2 * k + 2), 2 * 2 ** k) for k in range(1, kmax + 1)]
+    """E[t^k] for the Drake kernel at W=1, exact: (k+1)! / 2^(k/2)."""
+    out = [Q(1)]
+    for k in range(1, kmax + 1):
+        f = Q(math.factorial(k + 1))
+        if k % 2 == 0:
+            out.append(QSqrt2(f / 2 ** (k // 2), 0))
+        else:
+            out.append(QSqrt2(0, f / 2 ** ((k + 1) // 2)))
+    return out
 
 
 def cumulants_from_moments(moments):
@@ -70,15 +171,15 @@ def drake_coefficients(kmax):
 
 
 def _drake_moments_quad(W_float, kmax, n=100000):
-    """Composite Simpson in u over [0, 80] for E[t^k] of the Drake kernel at W."""
+    """Composite Simpson in u = sqrt(2) t / W over [0, 80] for E[t^k] of the Drake kernel at W."""
     hi = 80.0
     h = hi / n
     acc = [0.0] * (kmax + 1)
     for i in range(n + 1):
         u = i * h
         w = 1.0 if i in (0, n) else (4.0 if i % 2 else 2.0)
-        base = 0.5 * u * u * math.exp(-u)
-        t = 0.5 * W_float * u * u
+        base = u * math.exp(-u)
+        t = W_float * u / math.sqrt(2.0)
         p = 1.0
         for k in range(kmax + 1):
             acc[k] += w * base * p
@@ -246,6 +347,7 @@ def main():
                  for n in range(1, 5)}
     receipt = {
         "date": "2026-12-25",
+        "corrected": "2026-12-26 — Drake (1971) Eq. (1) x = sqrt(2) Delta t / W (not sqrt(2t/W)); see research/mqr_58_eq1_kernel_correction_20261226.md",
         "phase": "MQR 5.8",
         "plan": "data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json",
         "model": "x=(81/f)^2; W=A x^2; Drake kernel cumulants kappa_n = a_n W^n; "

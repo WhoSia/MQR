@@ -6,15 +6,15 @@ Base: main `c003a1c` (after [`mqr_58_waveform_cumulant_access_20261225.md`](mqr_
 
 ## Question and boundary
 
-The preceding file left one explicit gap: if the intrinsic cumulants at every order are free functions of frequency, no fixed finite list of profile moments identifies A by itself, and "the general finite-order existence argument is not proved and remains open." This file closes that gap for the constructed model, asks what a bounded-cumulant assumption buys in its place, and states the assumption under which identification follows from a single cumulant order. Same constructed setup: x(f) = (81 MHz/f)², W = A x², Drake (1971) p.76 kernel h(t) = u exp(−u)/(2W) with u = √(2t/W); the observed waveform at frequency f is the intrinsic profile P_f convolved with D(A x²). It is not a reconstruction of any observation and the original data are not held.
+The preceding file left one explicit gap: if the intrinsic cumulants at every order are free functions of frequency, no fixed finite list of profile moments identifies A by itself, and "the general finite-order existence argument is not proved and remains open." This file closes that gap for the constructed model, asks what a bounded-cumulant assumption buys in its place, and states the assumption under which identification follows from a single cumulant order. Same constructed setup: x(f) = (81 MHz/f)², W = A x², Drake (1971) p.76 kernel h(t) = (2t/W²) exp(−√2 t/W) with u = √2 t/W; the observed waveform at frequency f is the intrinsic profile P_f convolved with D(A x²). It is not a reconstruction of any observation and the original data are not held. (Corrected 2026-12-26: the 2026-12-25 text used u = √(2t/W); see [mqr_58_eq1_kernel_correction_20261226.md](mqr_58_eq1_kernel_correction_20261226.md).)
 
 ## Model (constructed; not physical validation)
 
-Cumulants of an independent sum add. The Drake kernel has exact raw moments E[t^k] = (W/2)^k (2k+2)!/2, hence cumulants κ_n(D_W) = a_n W^n with a_n = 6, 54, 1332, 59724, 4107024, 395027280 for n = 1..6 (exact rationals; composite Simpson quadrature in u over [0,80] agrees to a maximum relative error of 7.7e−14). So with intrinsic cumulants κ_n^I(f):
+Cumulants of an independent sum add. The Drake kernel (x = √2 t/W ~ Gamma(2,1) with density x exp(−x)) has exact raw moments E[t^k] = (W/√2)^k (k+1)!, hence cumulants κ_n(D_W) = a_n W^n with a_n = 2^{1−n/2}(n−1)! = √2, 1, √2, 3, 6√2, 30 for n = 1..6 (exact values in Q(√2); composite Simpson quadrature in u over [0,80] agrees to a maximum relative error of 2.9e−13). So with intrinsic cumulants κ_n^I(f):
 
     κ_n^obs(f) = κ_n^I(f) + a_n A^n x(f)^{2n},   n ≥ 2,
 
-and κ_1^obs(f) = μ(f) + 6 A x(f)². The mean (arrival time) is free at every frequency and is not used below.
+and κ_1^obs(f) = μ(f) + √2 A x(f)². The mean (arrival time) is free at every frequency and is not used below.
 
 ## Proposition 1 — re-factorization symmetry (FACT: algebraic; COMPUTATIONAL witness)
 
@@ -24,7 +24,7 @@ For any A, A′ > 0, any frequency set F, and any profile family {Q_f}, set the 
 
 The identity is at the level of the whole distribution, not a finite moment list, so every cumulant of every order agrees. Consequence: with an unconstrained frequency-dependent intrinsic profile, the observed waveform at any number of frequencies does not identify A. Data measure only the combined amplitude a_n(A^n + A′^n) x^{2n} when Q_f is frequency-independent; the split between "intrinsic" and "propagation" is a factorization convention, not an observable.
 
-Executed witness (A = 0.10, A′ = 0.05, Q_f = δ_0, frequencies 80.5, 81.5, 60, 40 MHz). Observed cumulants κ_1..κ_4: 0.922569, 0.709279, 1.61409, 7.00655 at 80.5 MHz; 0.878117, 0.642574, 1.39183, 5.75064 at 81.5 MHz; 2.98936, 7.44687, 54.9113, 772.357 at 60 MHz; 15.1336, 190.855, 7124.54, 507316 at 40 MHz. Quadrature moments of the two-kernel sum match the analytic κ_n = a_n(A^n + A′^n)x^{2n} to a maximum relative error of 1.6e−13, with mass error ≤ 5.0e−14. With a zero-mean symmetric two-point core Q (variance 0.25) the observed cumulants shift by exactly (0, 0.25, 0, −0.125) at every frequency and the match persists (same tolerance); the intrinsic profiles remain valid and differ from each other at every frequency because A ≠ A′.
+Executed witness (corrected 2026-12-26; A = 0.10, A′ = 0.05, Q_f = δ_0, frequencies 80.5, 81.5, 60, 40 MHz). Observed cumulants κ_1..κ_4: 0.217452, 0.0131348, 0.00171371, 0.000351946 at 80.5 MHz; 0.206974, 0.0118995, 0.00147773, 0.000288861 at 81.5 MHz; 0.704598, 0.137905, 0.0583006, 0.0387963 at 60 MHz; 3.56703, 3.53436, 7.56428, 25.4830 at 40 MHz. Quadrature moments of the two-kernel sum match the analytic κ_n = a_n(A^n + A′^n)x^{2n} to a maximum relative error of 1.3e−11, with mass error ≤ 6.2e−14. With a zero-mean symmetric two-point core Q (variance 0.25) the observed cumulants shift by exactly (0, 0.25, 0, −0.125) at every frequency and the match persists (same tolerance); the intrinsic profiles remain valid and differ from each other at every frequency because A ≠ A′.
 
 ## Proposition 2 — bounded-cumulant partial identification (FACT: inequality; COMPUTATIONAL witness)
 
@@ -38,20 +38,20 @@ so the data confine A^n to an interval of length 2W_n/(a_n Δ_n). Two candidate 
 
 and the bound is tight: with allowed interval [m⁻, m⁺] of diameter W_n = m⁺ − m⁻, true κ_n^I = (m⁺, m⁻) and rival κ_n^I = (m⁻, m⁺) match the same contrast (for n = 2 the interval is [0, M]). Thus frequency-invariance (W_n = 0) is the special case that turns partial identification into a point; any nonzero bound leaves a finite resolution only.
 
-Executed adversarial witness (order n = 2, 80.5 and 81.5 MHz, A = 0.10, A′ = 0.11, intrinsic variances in [0, M] with M = 0.00560320): true variances (M, 0) and rival (0, M) give the identical observed variance contrast 0.05896702569541168 (difference 0.0); the feasible A² interval is [0.0100, 0.0121], length 0.0021 = 2M/(a_2 Δ_2) exactly, and A′² is its upper endpoint. Selected separation thresholds W_n* for A = 0.10 against A′ = 0.05 (unit of each κ_n):
+Executed adversarial witness (order n = 2, 80.5 and 81.5 MHz, A = 0.10, A′ = 0.11, intrinsic variances in [0, M] with M = 0.000103763): true variances (M, 0) and rival (0, M) give the identical observed variance contrast 0.00109198195732244 (difference 0.0); the feasible A² interval is [0.0100, 0.0121], length 0.0021 = 2M/(a_2 Δ_2) exactly, and A′² is its upper endpoint. Selected separation thresholds W_n* (corrected 2026-12-26) for A = 0.10 against A′ = 0.05 (unit of each κ_n):
 
 | Pair (MHz) | n = 2 | n = 3 | n = 4 |
 |---|---:|---:|---:|
-| 80.5, 81.5 | 0.02001 | 0.08643 | 0.5541 |
-| 60, 81.5 | 2.041 | 20.81 | 338.2 |
-| 40, 81.5 | 57.06 | 2770 | 223800 |
-| 40, 160 | 57.26 | 2771 | 223800 |
+| 80.5, 81.5 | 0.00037058 | 9.1768e−5 | 2.7832e−5 |
+| 60, 81.5 | 0.037802 | 0.022098 | 0.016989 |
+| 40, 81.5 | 1.0567 | 2.9411 | 11.242 |
+| 40, 160 | 1.0603 | 2.9417 | 11.243 |
 
-Sensitivities a_n Δ_n at (80.5, 81.5) MHz are 5.336 (n = 2), 197.6 (n = 3), 11820 (n = 4); the A-interval length at A = 0.10 per unit W_n is 1.874, 0.3374, 0.0423. Cross-order comparison of these numbers is not unit-commensurable: a bound W_n on a higher cumulant is a different physical statement than a bound on the variance, so the table is a sensitivity, not a ranking.
+Sensitivities a_n Δ_n at (80.5, 81.5) MHz are 0.098822 (n = 2), 0.20976 (n = 3), 0.59375 (n = 4); the A-interval length at A = 0.10 per unit W_n is 101.19, 317.83, 842.11. Cross-order comparison of these numbers is not unit-commensurable: a bound W_n on a higher cumulant is a different physical statement than a bound on the variance, so the table is a sensitivity, not a ranking.
 
 ## Proposition 3 — one invariant order, or one known value, suffices (COMPUTATIONAL)
 
-If for one order n ∈ {2, 3, 4} the intrinsic cumulant is common across frequencies (κ_n^I(f) = K_n, with all other intrinsic cumulants free), the difference of observed κ_n at two frequencies cancels K_n and gives A^n = Δκ_n^obs/(a_n Δ_n). With a known intrinsic third cumulant of 0 (symmetric profile), one frequency already gives A = (κ_3^obs/(1332 x⁶))^{1/3}. Executed: recovering A = 0.10 from the 80.5–81.5 MHz difference succeeds at n = 2, 3, 4 and from each of 80.5, 81.5, 60, 40 MHz singly under symmetric intrinsic profile, maximum relative error 1.4e−16.
+If for one order n ∈ {2, 3, 4} the intrinsic cumulant is common across frequencies (κ_n^I(f) = K_n, with all other intrinsic cumulants free), the difference of observed κ_n at two frequencies cancels K_n and gives A^n = Δκ_n^obs/(a_n Δ_n). With a known intrinsic third cumulant of 0 (symmetric profile), one frequency already gives A = (κ_3^obs/(√2 x⁶))^{1/3}. Executed: recovering A = 0.10 from the 80.5–81.5 MHz difference succeeds at n = 2, 3, 4 and from each of 80.5, 81.5, 60, 40 MHz singly under symmetric intrinsic profile, maximum relative error 1.4e−16.
 
 ## Combined access ladder (extends L1–L4 of the preceding file)
 
