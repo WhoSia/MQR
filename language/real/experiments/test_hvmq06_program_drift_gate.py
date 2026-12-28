@@ -22,6 +22,9 @@ sys.path.insert(0, str(HERE))
 import hvmq06_program_drift_gate as gate  # noqa: E402
 
 PREREG = REPO_ROOT / "data" / "mqr_58_hvmq06_program_drift_plan_20261226.json"
+RECEIPT = REPO_ROOT / "data" / "mqr_58_hvmq06_program_drift_results_20261226.json"
+PREREG_SHA256 = "a64ee94447b038cc294c939f9a13bc750121a5c61b8daec9c954df4707e00bdf"
+RECEIPT_SHA256 = "624ba7cdfa60f507cecccb8333306fce7f5e5313f6ea401977342d268f08744c"
 BASELINE_SHA = "34cc90b40d02114635553b7becf4dc0c1f5fbdda"
 V = "MQR: verify exact boundary witness"
 O = "MQR: recover founding questions and founding agenda"
@@ -181,6 +184,21 @@ class AssessTests(unittest.TestCase):
         self.assertEqual(origin["share"], round(3 / 10, 6))
         self.assertEqual(report["runs"]["trailing_verification_run"], 0)
 
+    def test_clustered_origin_burst_median_is_zero(self) -> None:
+        # E5 shape: four of five returns arrive back to back (gaps 0, 0, 2, 0).
+        report = gate.assess(make_commits([O, O, O, V, V, O, O]), 6)
+        origin = report["origin"]
+        self.assertEqual(origin["gap_list"], [0, 0, 2, 0])
+        self.assertEqual(origin["gap_max"], 2)
+        self.assertEqual(origin["gap_median"], 0.0)
+        self.assertIsInstance(origin["gap_median"], float)
+
+    def test_gap_median_is_float_for_odd_gap_count(self) -> None:
+        report = gate.assess(make_commits([O, V, O, V, O, V, O, N]), 6)
+        self.assertEqual(report["origin"]["gap_list"], [1, 1, 1])
+        self.assertEqual(report["origin"]["gap_median"], 1.0)
+        self.assertIsInstance(report["origin"]["gap_median"], float)
+
     def test_preregistration_commit_count(self) -> None:
         subjects = ["Preregister alpha tests", "Implement alpha court",
                     "Precommit falsifiers", "Preseal beta run", "Record gamma result", N]
@@ -241,6 +259,7 @@ class ExpectationTests(unittest.TestCase):
         self.assertFalse(self._one("origin_share_lt", 0.2)["matched"])
         self.assertFalse(self._one("commits_since_last_origin_ge", 2)["matched"])
         self.assertFalse(self._one("gap_max_ge", 8)["matched"])
+        self.assertFalse(self._one("gap_median_ge", 8)["matched"])
         self.assertFalse(self._one("window_total_eq", 9)["matched"])
 
     def test_none_observed_cannot_match(self) -> None:
@@ -289,6 +308,26 @@ class PreregConsistencyTests(unittest.TestCase):
         self.assertEqual(matched, {"E1", "E2", "E3", "E4", "E6", "E7"})
         self.assertEqual(failed, {"E5"})
         self.assertEqual(result["verification"]["status"], "MISMATCH")
+
+    def test_prereg_and_receipt_frozen_after_e5_mismatch(self) -> None:
+        # The precommit (55e8455) and the receipt (6ab8962) are frozen: the
+        # preregistered falsifier records E5 as measured, not repaired post hoc.
+        self.assertEqual(hashlib.sha256(PREREG.read_bytes()).hexdigest(), PREREG_SHA256)
+        self.assertEqual(hashlib.sha256(RECEIPT.read_bytes()).hexdigest(), RECEIPT_SHA256)
+        e5 = next(item for item in self.prereg["expectations"] if item["id"] == "E5")
+        self.assertEqual(e5["check"], "gap_median_ge")
+        self.assertEqual(e5["value"], 6)
+
+    def test_live_measurement_matches_recorded_receipt(self) -> None:
+        commits = gate.read_git_log(REPO_ROOT, BASELINE_SHA)
+        result = gate.run_verify(commits, PREREG)
+        receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(result["measurement"], receipt["measurement"])
+        self.assertEqual(result["verification"], receipt["verification"])
+        failed = [r for r in result["verification"]["results"] if not r["matched"]]
+        self.assertEqual(len(failed), 1)
+        self.assertEqual(failed[0]["id"], "E5")
+        self.assertEqual(failed[0]["observed"], 2.0)
 
 
 class CliTests(unittest.TestCase):
