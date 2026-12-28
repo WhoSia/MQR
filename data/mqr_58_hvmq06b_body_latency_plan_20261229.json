@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-29",
+  "phase": "MQR 5.8",
+  "seed_id": "HV-MQ-06b",
+  "seed_title": "HV-MQ-06 follow-up: do note bodies carry the subject classification, and how fast does a preregistered sub-problem return its result?",
+  "question": "HV-MQ-06 (mqr_58_hvmq06_program_drift_gate_20261226.md) classified commit subjects in the frozen 5.8 window and reported VERIFICATION-DRIFT (longest verification run 28, origin returns 9/161, E5 mismatch). Its two top next directions are (1) classify the research/mqr_58_*.md note bodies beside the commit subjects to test whether the subject classifier matches the documents it summarizes, and (2) measure the verification latency from a preregistration commit to its result commit as a direct proxy for the cost-structure reading that a bounded sub-problem returns a residue quickly while the founding question stays open. This precommit freezes both measurements on the 5.8 window at baseline 34cc90b and on the extension 34cc90b..10086e53 (8 commits, head 10086e53), with the frozen HV-MQ-06 marker classifier reused unchanged.",
+  "baseline": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+  "windows": {
+    "baseline": {
+      "label": "mqr58_baseline",
+      "from_sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f",
+      "to_sha": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+      "commits_declared": 161
+    },
+    "extension": {
+      "label": "mqr58_extension",
+      "after_sha": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+      "to_sha": "10086e5327072d275fc0036d238608604930f1fa",
+      "from_exclusive": true,
+      "commits_declared": 8
+    },
+    "full": {
+      "label": "mqr58_full",
+      "from_sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f",
+      "to_sha": "10086e5327072d275fc0036d238608604930f1fa",
+      "commits_declared": 169
+    }
+  },
+  "threshold_k": 6,
+  "operationalization": {
+    "commit_reader": "git log --reverse --format=%H%x09%aI%x09%s <until> on the chosen repository; the window is an inclusive sha slice (the extension excludes its after_sha and starts at the next commit).",
+    "classifier": "hvmq06_program_drift_gate.classify_subject, unchanged: ORIGIN_RETURN marker list / open-regex first, then VERIFICATION_STEP marker list, else NEUTRAL (case-insensitive substring on a space-padded lowercased string).",
+    "window_gate": "hvmq06_program_drift_gate.assess(window, threshold_k=6, label) on baseline, extension and full windows.",
+    "document_corpus": {
+      "pattern": "research/mqr_58_*.md files present at the window's last commit (ls-tree, top-level research/ only); baseline head 34cc90b and extension head 10086e53.",
+      "title": "the first non-empty line of the file with leading '#' and whitespace stripped (the H1 heading).",
+      "body": "all lines after the title line.",
+      "classes": "title_class = classify_subject(title); body_class = classify_subject(body); both use the frozen HV-MQ-06 classifier.",
+      "agreement": "exact 3-class equality of title_class and body_class per document; agreement_rate = agreement / documents.",
+      "confusion": "3x3 count matrix rows title_class, columns body_class.",
+      "mismatch_record": "for every title_class != body_class document: path, title, title_class, body_class, and the first body line (file line number, 1-based) whose text contains any marker of the body_class (origin marker or open-regex for ORIGIN_RETURN, verification marker for VERIFICATION_STEP), quoted up to 200 characters."
+    },
+    "commit_touched_corpus": {
+      "selection": "every commit of the baseline window whose `git show --name-status --no-renames --format=` lists a file with status A or M, path starting with 'research/' and ending '.md' (any depth).",
+      "unit": "one (commit, path) pair; subject_class = classify_subject(commit subject); body_class = classify_subject(document body at that commit, title line excluded).",
+      "report": "3x3 confusion matrix (rows subject_class, columns body_class), agreement count and rate, and every mismatch with the first triggering body line quoted."
+    },
+    "latency": {
+      "prereg_subject_regex": "\\b(preregister|preregistered|preregistration|prerecord|prerecorded)\\b",
+      "result_subject_regex": "\\b(record|records|recorded|result|results|receipt|receipts)\\b",
+      "subject_rule_priority": "a commit whose subject matches result_subject_regex is a result commit; otherwise, if it matches prereg_subject_regex it is a preregistration commit (so 'Record ... Preregistered ...' is a result commit, and 'prerecord ...' is not a result commit because the word boundary fails inside prerecord).",
+      "marker_rule": "primary. For each preregistration commit at window index i, pair it with the first later result commit at index j in the same window (unresolved if none). commit_gap = j - i. elapsed_minutes = author ISO timestamp (git %aI) difference in minutes.",
+      "file_rule_strict": "sensitivity. A preregistration commit adds exactly one data JSON whose basename contains '_plan_'; the paired result path is the same path with the first '_plan_' in the basename replaced by '_results_'; the pair exists if a later commit in the same window added that path (status A). commit_gap and elapsed_minutes are measured from the plan commit to the result-file commit.",
+      "file_rule_relaxed": "sensitivity. For a plan file added at index i, a candidate result file is any path added later in the same window, in the same directory, whose basename contains the same date token and 'result' or 'receipt', and whose basename shares a common prefix with the plan basename of at least 12 characters; the earliest added commit wins (lexicographic path tie-break).",
+      "statistics": "min, q1, median, q3, max by linear interpolation between order statistics (numpy 'linear' percentile method) over paired values only; unresolved count reported separately. Values are reported for the baseline window and for the full window.",
+      "windows_measured": "baseline and full; the full-window marker_rule carries E5 and E6."
+    },
+    "aggregation": "None. No weighted sum or scalar score is computed; every expectation is a typed comparison on a named observed value."
+  },
+  "expectations": [
+    {
+      "id": "E1",
+      "claim": "The frozen 5.8 window extended to the current head 10086e53 holds exactly 169 commits (161 baseline + 8 extension) and still returns status VERIFICATION-DRIFT (the baseline run of 28 is the window maximum).",
+      "check": "full_window_state",
+      "value": {"commits": 169, "status": "VERIFICATION-DRIFT"}
+    },
+    {
+      "id": "E2",
+      "claim": "The 8-commit extension after 34cc90b is a short mixed round (prereg, gate, controls, receipt, document, test, two docs commits) and does not itself reach the K=6 threshold: it holds 8 commits and its status is CLEAR.",
+      "check": "extension_window_state",
+      "value": {"commits": 8, "status": "CLEAR"}
+    },
+    {
+      "id": "E3",
+      "claim": "The commit-stream dominance of VERIFICATION_STEP is also present in the note bodies: with the frozen classifier applied to the bodies of the 31 baseline research/mqr_58_*.md notes, the VERIFICATION_STEP share is at least 0.60. If the drift were a subject-line artifact, note bodies would not be dominated by verification vocabulary.",
+      "check": "baseline_body_verification_share_ge",
+      "value": 0.60
+    },
+    {
+      "id": "E4",
+      "claim": "A one-line H1 title carries the same frozen-class label as its note body in a majority-plus of the 31 baseline notes: exact 3-class title-body agreement rate at least 0.60. If agreement is below this, the title/subject label cannot be read as representing the document body.",
+      "check": "baseline_title_body_agreement_ge",
+      "value": 0.60
+    },
+    {
+      "id": "E5",
+      "claim": "The residue returns quickly in commit count: under the marker rule on the full window, the median commit gap from a preregistration commit to its paired result commit is at most 3 commits (one three-beat verification cycle).",
+      "check": "full_marker_commit_gap_median_le",
+      "value": 3
+    },
+    {
+      "id": "E6",
+      "claim": "The residue returns quickly in time without exception: under the marker rule on the full window, the longest elapsed time between a preregistration commit and its paired result commit is under 24 hours (1440 minutes).",
+      "check": "full_marker_elapsed_max_minutes_lt",
+      "value": 1440
+    }
+  ],
+  "falsifier": "Every unmet expectation is reported as a mismatch and the corresponding part of the reading is not supported. E1 failing means the extended window does not reproduce the baseline drift verdict; E2 failing means the extension itself meets the drift threshold; E3 failing means note bodies are not dominated by verification vocabulary; E4 failing means title labels do not agree with the bodies they head; E5 failing means preregistered sub-problems do not return their result within one three-beat cycle in commits; E6 failing means at least one preregistered sub-problem takes a day or more to return a result commit. A mismatch is recorded as measured and not repaired post hoc.",
+  "limitations": "Same-session precommit after exploratory inspection of the repository (commit log, note list and candidate pairings were examined before this file was written), not a blind preregistration. The classifier is the frozen HV-MQ-06 keyword classifier over one-line subjects; applied to multi-kilobyte note bodies it is saturated (every body contains verification vocabulary) and no length normalization, statistical calibration or semantic criterion is applied. Title-body agreement uses the H1 heading, which is not the same string as a commit subject. The marker rule pairs a preregistration commit with the next result-word commit in the subject order; it can mis-pair when a line's receipt commit does not use record/result/receipt vocabulary (the file rules are the sensitivity check for that). The file rules depend on data-file naming; a plan without a matching result file stays unresolved. Elapsed time is author timestamp difference and does not measure effort or compute cost. The window covers only the 5.8 era and one lab; no weighted score is computed.",
+  "priority_VDFIK": {
+    "note_body_classification_beside_commit_subjects": [0.82, 0.80, 0.80, 0.78, 0.82],
+    "verification_latency_prereg_to_result": [0.80, 0.78, 0.84, 0.74, 0.86]
+  }
+}
