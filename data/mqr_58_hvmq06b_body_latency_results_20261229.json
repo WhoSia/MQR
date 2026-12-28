@@ -1,0 +1,2865 @@
+{
+  "tool": "hvmq06b_body_latency_gate",
+  "version": "1.0.0",
+  "mode": "verify",
+  "prereg": "data/mqr_58_hvmq06b_body_latency_plan_20261229.json",
+  "measurement": {
+    "tool": "hvmq06b_body_latency_gate",
+    "version": "1.0.0",
+    "mode": "measure",
+    "windows": {
+      "baseline": {
+        "tool": "hvmq06_program_drift_gate",
+        "version": "1.0.0",
+        "mode": "measure",
+        "window": {
+          "label": "mqr58_baseline",
+          "from_sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f",
+          "to_sha": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+          "from_date": "2026-11-29",
+          "to_date": "2026-12-26",
+          "commits": 161
+        },
+        "threshold_k": 6,
+        "counts": {
+          "total": 161,
+          "origin_return": 9,
+          "verification_step": 119,
+          "neutral": 33
+        },
+        "runs": {
+          "max_verification_run": 28,
+          "max_run_span": {
+            "from_sha": "c673966bbd1ea17f368cfeef90cd7fd7cca499ea",
+            "to_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+            "from_date": "2026-12-07",
+            "to_date": "2026-12-07"
+          },
+          "trailing_verification_run": 0
+        },
+        "origin": {
+          "count": 9,
+          "share": 0.055901,
+          "last": {
+            "index": 129,
+            "sha": "039063906f4d5534ac4aba60f8fe0416f898a660",
+            "date": "2026-12-16",
+            "subject": "Strengthen Active MQR Constitution With Founding Research Intent"
+          },
+          "commits_since_last": 31,
+          "gap_list": [
+            48,
+            2,
+            65,
+            0,
+            0,
+            4,
+            2,
+            0
+          ],
+          "gap_max": 65,
+          "gap_median": 2.0,
+          "commits": [
+            {
+              "index": 0,
+              "sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f",
+              "date": "2026-11-29",
+              "subject": "MQR: open 5.8 question-directed inquiry and capability acquisition"
+            },
+            {
+              "index": 49,
+              "sha": "038e8b469113b94cbbb5e3f95ed156e8cb4e7e03",
+              "date": "2026-12-04",
+              "subject": "MQR: reconnect founding alternative-science question to interleaved experiments"
+            },
+            {
+              "index": 52,
+              "sha": "b70bed562a9155342899f24c116b52dcef8df739",
+              "date": "2026-12-04",
+              "subject": "MQR: recover founding questions and prove scoped interleaving criterion"
+            },
+            {
+              "index": 118,
+              "sha": "0bde90266f7e69679fff99cd25f2e57d9a66a0d5",
+              "date": "2026-12-09",
+              "subject": "MQR: restore macro inquiry horizon and separate concept formation from answerability"
+            },
+            {
+              "index": 119,
+              "sha": "475a1eecb9796795ef8ddefcd287e7df7e257e49",
+              "date": "2026-12-15",
+              "subject": "Open Alternative Sciences Argument Draft"
+            },
+            {
+              "index": 120,
+              "sha": "782d4e7ecb32965d1c7f589769a4fe3749037e0e",
+              "date": "2026-12-15",
+              "subject": "Recover Founder Models And Publication Portfolio"
+            },
+            {
+              "index": 125,
+              "sha": "e570a59d2c2a3a8798c5fd29ec80f11a8f77ae36",
+              "date": "2026-12-16",
+              "subject": "Advance Alternative Sciences Draft With Relational Invariants"
+            },
+            {
+              "index": 128,
+              "sha": "c90f0add0a6da799adc39bbada2ee82bea7fd182",
+              "date": "2026-12-16",
+              "subject": "Preserve MQR Intellectual Essentials And Research Intent"
+            },
+            {
+              "index": 129,
+              "sha": "039063906f4d5534ac4aba60f8fe0416f898a660",
+              "date": "2026-12-16",
+              "subject": "Strengthen Active MQR Constitution With Founding Research Intent"
+            }
+          ]
+        },
+        "preregistration_commits": 22,
+        "status": "VERIFICATION-DRIFT",
+        "status_rule": "max_verification_run >= 6 -> VERIFICATION-DRIFT; == 5 (positive) -> WATCH; else CLEAR",
+        "limits": [
+          "subject-keyword classifier over commit subjects only; diffs and document bodies are not read",
+          "same-session precommit of the markers, window and criteria, not a blind preregistration",
+          "neutral commits break verification runs, so drift counts are conservative",
+          "no weighted score is computed; status is one declared threshold rule"
+        ]
+      },
+      "extension": {
+        "tool": "hvmq06_program_drift_gate",
+        "version": "1.0.0",
+        "mode": "measure",
+        "window": {
+          "label": "mqr58_extension",
+          "from_sha": "55e845501864c0b95476e05b5cbec4ce810c3b6e",
+          "to_sha": "10086e5327072d275fc0036d238608604930f1fa",
+          "from_date": "2026-12-27",
+          "to_date": "2026-12-28",
+          "commits": 8
+        },
+        "threshold_k": 6,
+        "counts": {
+          "total": 8,
+          "origin_return": 1,
+          "verification_step": 3,
+          "neutral": 4
+        },
+        "runs": {
+          "max_verification_run": 1,
+          "max_run_span": {
+            "from_sha": "55e845501864c0b95476e05b5cbec4ce810c3b6e",
+            "to_sha": "55e845501864c0b95476e05b5cbec4ce810c3b6e",
+            "from_date": "2026-12-27",
+            "to_date": "2026-12-27"
+          },
+          "trailing_verification_run": 0
+        },
+        "origin": {
+          "count": 1,
+          "share": 0.125,
+          "last": {
+            "index": 7,
+            "sha": "10086e5327072d275fc0036d238608604930f1fa",
+            "date": "2026-12-28",
+            "subject": "docs(agents): add H33 anti-drift and lean context rule"
+          },
+          "commits_since_last": 0,
+          "gap_list": [],
+          "gap_max": null,
+          "gap_median": null,
+          "commits": [
+            {
+              "index": 7,
+              "sha": "10086e5327072d275fc0036d238608604930f1fa",
+              "date": "2026-12-28",
+              "subject": "docs(agents): add H33 anti-drift and lean context rule"
+            }
+          ]
+        },
+        "preregistration_commits": 2,
+        "status": "CLEAR",
+        "status_rule": "max_verification_run >= 6 -> VERIFICATION-DRIFT; == 5 (positive) -> WATCH; else CLEAR",
+        "limits": [
+          "subject-keyword classifier over commit subjects only; diffs and document bodies are not read",
+          "same-session precommit of the markers, window and criteria, not a blind preregistration",
+          "neutral commits break verification runs, so drift counts are conservative",
+          "no weighted score is computed; status is one declared threshold rule"
+        ]
+      },
+      "full": {
+        "tool": "hvmq06_program_drift_gate",
+        "version": "1.0.0",
+        "mode": "measure",
+        "window": {
+          "label": "mqr58_full",
+          "from_sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f",
+          "to_sha": "10086e5327072d275fc0036d238608604930f1fa",
+          "from_date": "2026-11-29",
+          "to_date": "2026-12-28",
+          "commits": 169
+        },
+        "threshold_k": 6,
+        "counts": {
+          "total": 169,
+          "origin_return": 10,
+          "verification_step": 122,
+          "neutral": 37
+        },
+        "runs": {
+          "max_verification_run": 28,
+          "max_run_span": {
+            "from_sha": "c673966bbd1ea17f368cfeef90cd7fd7cca499ea",
+            "to_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+            "from_date": "2026-12-07",
+            "to_date": "2026-12-07"
+          },
+          "trailing_verification_run": 0
+        },
+        "origin": {
+          "count": 10,
+          "share": 0.059172,
+          "last": {
+            "index": 168,
+            "sha": "10086e5327072d275fc0036d238608604930f1fa",
+            "date": "2026-12-28",
+            "subject": "docs(agents): add H33 anti-drift and lean context rule"
+          },
+          "commits_since_last": 0,
+          "gap_list": [
+            48,
+            2,
+            65,
+            0,
+            0,
+            4,
+            2,
+            0,
+            38
+          ],
+          "gap_max": 65,
+          "gap_median": 2.0,
+          "commits": [
+            {
+              "index": 0,
+              "sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f",
+              "date": "2026-11-29",
+              "subject": "MQR: open 5.8 question-directed inquiry and capability acquisition"
+            },
+            {
+              "index": 49,
+              "sha": "038e8b469113b94cbbb5e3f95ed156e8cb4e7e03",
+              "date": "2026-12-04",
+              "subject": "MQR: reconnect founding alternative-science question to interleaved experiments"
+            },
+            {
+              "index": 52,
+              "sha": "b70bed562a9155342899f24c116b52dcef8df739",
+              "date": "2026-12-04",
+              "subject": "MQR: recover founding questions and prove scoped interleaving criterion"
+            },
+            {
+              "index": 118,
+              "sha": "0bde90266f7e69679fff99cd25f2e57d9a66a0d5",
+              "date": "2026-12-09",
+              "subject": "MQR: restore macro inquiry horizon and separate concept formation from answerability"
+            },
+            {
+              "index": 119,
+              "sha": "475a1eecb9796795ef8ddefcd287e7df7e257e49",
+              "date": "2026-12-15",
+              "subject": "Open Alternative Sciences Argument Draft"
+            },
+            {
+              "index": 120,
+              "sha": "782d4e7ecb32965d1c7f589769a4fe3749037e0e",
+              "date": "2026-12-15",
+              "subject": "Recover Founder Models And Publication Portfolio"
+            },
+            {
+              "index": 125,
+              "sha": "e570a59d2c2a3a8798c5fd29ec80f11a8f77ae36",
+              "date": "2026-12-16",
+              "subject": "Advance Alternative Sciences Draft With Relational Invariants"
+            },
+            {
+              "index": 128,
+              "sha": "c90f0add0a6da799adc39bbada2ee82bea7fd182",
+              "date": "2026-12-16",
+              "subject": "Preserve MQR Intellectual Essentials And Research Intent"
+            },
+            {
+              "index": 129,
+              "sha": "039063906f4d5534ac4aba60f8fe0416f898a660",
+              "date": "2026-12-16",
+              "subject": "Strengthen Active MQR Constitution With Founding Research Intent"
+            },
+            {
+              "index": 168,
+              "sha": "10086e5327072d275fc0036d238608604930f1fa",
+              "date": "2026-12-28",
+              "subject": "docs(agents): add H33 anti-drift and lean context rule"
+            }
+          ]
+        },
+        "preregistration_commits": 24,
+        "status": "VERIFICATION-DRIFT",
+        "status_rule": "max_verification_run >= 6 -> VERIFICATION-DRIFT; == 5 (positive) -> WATCH; else CLEAR",
+        "limits": [
+          "subject-keyword classifier over commit subjects only; diffs and document bodies are not read",
+          "same-session precommit of the markers, window and criteria, not a blind preregistration",
+          "neutral commits break verification runs, so drift counts are conservative",
+          "no weighted score is computed; status is one declared threshold rule"
+        ]
+      }
+    },
+    "note_body": {
+      "baseline": {
+        "head": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+        "documents": 31,
+        "title_class_counts": {
+          "ORIGIN_RETURN": 1,
+          "VERIFICATION_STEP": 18,
+          "NEUTRAL": 12
+        },
+        "body_class_counts": {
+          "ORIGIN_RETURN": 7,
+          "VERIFICATION_STEP": 24,
+          "NEUTRAL": 0
+        },
+        "confusion": {
+          "ORIGIN_RETURN": {
+            "ORIGIN_RETURN": 1,
+            "VERIFICATION_STEP": 0,
+            "NEUTRAL": 0
+          },
+          "VERIFICATION_STEP": {
+            "ORIGIN_RETURN": 2,
+            "VERIFICATION_STEP": 16,
+            "NEUTRAL": 0
+          },
+          "NEUTRAL": {
+            "ORIGIN_RETURN": 4,
+            "VERIFICATION_STEP": 8,
+            "NEUTRAL": 0
+          }
+        },
+        "agreement": 17,
+        "agreement_rate": 0.548387,
+        "mismatches": [
+          {
+            "path": "research/mqr_58_affine_timing_bridge_and_metric_warrant_20261207.md",
+            "title": "MQR 5.8 — Affine timing bridges and the metric needed to identify force laws",
+            "title_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-07 KST · MQR 49. Builds on MQR 48 Wigner/ellipse record, 5.7 discoverable bridges and MQR 1 founding question. Prospective plan: data/mqr_58_affine_bridge_plan_20261207.json (committed before "
+          },
+          {
+            "path": "research/mqr_58_clock_gauge_recurrence_and_explanation_20261207.md",
+            "title": "MQR 5.8 — Clock-gauge obstruction, recurrence rigidity, and noisy bridges",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 4,
+            "trigger_quote": "For c=(u,v), |c|<1, define F_c(E)=(E-u sin E+v(cos E-1))/(2π). F'_c=(1-u cos E-v sin E)/(2π)>0, and F_c(E+2π)=F_c(E)+1. It is a smooth increasing bijection R→R. For any c,d, g=F_d∘F_c^{-1} is a smooth"
+          },
+          {
+            "path": "research/mqr_58_explanatory_scope_and_population_lifts_20261207.md",
+            "title": "MQR 5.8 — Explanatory scope, population mixtures and intervention lifts",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 14,
+            "trigger_quote": "Subjective V/D/F/I/K: cross-level causal abstraction prior art and real type-specific independent observations [.99,.99,.84,.99,.93]; actual source-based critical scaling/finite-size data [.99,.99,.80"
+          },
+          {
+            "path": "research/mqr_58_external_pressure_transfer_and_literature_20261203.md",
+            "title": "MQR 5.8 — External physical tabulation, representation transfer and literature operations",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-03 KST. User directs actual pruning of unnecessary missing references and automatic relevant additions. Doctrine amended, single existing Drive file ID 1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1. Prior"
+          },
+          {
+            "path": "research/mqr_58_generative_inquiry_and_escape_probes_20261203.md",
+            "title": "MQR 5.8 — Generative inquiry: selective confirmation and escape from a restricted grammar",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-03 KST. Continue Beyond Anomaly 0.4. Pre-action V/D/F/I/K: model revision [.99,.99,.93,.99,.92] execute; independent physical data [.99,.99,.78,.99,.86], near symmetry [.99,.98,.94,.96,.92], h"
+          },
+          {
+            "path": "research/mqr_58_interfield_questions_and_disciplinary_legitimation_20261207.md",
+            "title": "MQR 5.8 — Interfield question generation, discipline formation and reflexive legitimation",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-07 KST · MQR 49. Prospective plan: data/mqr_58_disciplinary_genesis_history_plan_20261207.json. Historical study, not a physical experiment or a new universal causal theory. User stressed valu"
+          },
+          {
+            "path": "research/mqr_58_macro_horizon_concept_genesis_20261209.md",
+            "title": "MQR 5.8 — Recovering the macro research horizon: the formation of concepts, questions and disciplines",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 19,
+            "trigger_quote": "Next nondominated options: (a) compare a mathematical representational bridge (Grosholz or Goguen/Burstall held works) with a physical historical bridge (Maxwell/Nersessian) to identify which structur"
+          },
+          {
+            "path": "research/mqr_58_pair_response_calibration_and_locality_20261207.md",
+            "title": "MQR 5.8 — Calibrating an unknown local intervention, and why locality still matters",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-07 KST · MQR 49. Prospective plan: research/data/mqr_58_pair_response_calibration_plan_20261207.json. Reopened 4.122 P0 original Notion (https://app.notion.com/p/3feef561cf92811ab91bfd52a78966"
+          },
+          {
+            "path": "research/mqr_58_pulsar_phenomenon_and_explanation_20261224.md",
+            "title": "Distinguishing a discovered phenomenon from its first explanation",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 20,
+            "trigger_quote": "A new practice can license a new local contrast without licensing its entire interpretation, and its first theoretical account can fail without erasing the question. Both N-rays and pulsars demand cla"
+          },
+          {
+            "path": "research/mqr_58_question_directed_access_20261129.md",
+            "title": "MQR 5.8 — Question-directed inquiry with capability acquisition",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-11-29 KST. User asks to build a coherent substantive research direction, not merely repeat narrow experiments. Plan: research/data/mqr_58_question_access_priority_20261129.json. Priorities V/D/F/"
+          },
+          {
+            "path": "research/mqr_58_relational_interface_and_mediation_20261216.md",
+            "title": "MQR 5.8 — Relational invariants without a shared native coordinate system",
+            "title_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-16 · MQR 49. Precommitted plan: data/mqr_58_relational_interface_plan_20261216.json (d1e63385). Executed source: language/real/experiments/relational_interface_v58.mjs; results: data/mqr_58_re"
+          },
+          {
+            "path": "research/mqr_58_study_note_quality_and_rg_repair_20261208.md",
+            "title": "MQR 5.8 — Study-note quality audit and source-led repair",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-08 KST, MQR 49. User requested continued learning and quality check, not a global doctrine change. Read current Paper Study Library quality loop. Reopened seven shared notes: Anderson, Lange ("
+          },
+          {
+            "path": "research/mqr_58_task_relative_question_significance_20261203.md",
+            "title": "MQR 5.8 — Task-relative scientific significance, joint questions, and historical scope",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-03 KST. Plan: research/data/mqr_58_task_relative_significance_plan_20261203.json. Prospective V/D/F/I/K: question relevance [.99,.99,.95,.98,.94], Faraday historical cross-check [.99,.96,.78,."
+          },
+          {
+            "path": "research/mqr_58_wigner_geometry_timing_and_structural_explanation_20261207.md",
+            "title": "MQR 5.8 — Wigner, geometrical success and the recoverability of physical structure",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 5,
+            "trigger_quote": "Study canonical page https://app.notion.com/p/42eef561cf9281e7b4affb190796d2c5 ; Wigner 1960 DOI 10.1002/cpa.3160130102, held retyped nine-page PDF (39,951 bytes, SHA256 ea41c389238a9da40bb310482c6b2d"
+          }
+        ]
+      },
+      "extension": {
+        "head": "10086e5327072d275fc0036d238608604930f1fa",
+        "documents": 32,
+        "title_class_counts": {
+          "ORIGIN_RETURN": 1,
+          "VERIFICATION_STEP": 18,
+          "NEUTRAL": 13
+        },
+        "body_class_counts": {
+          "ORIGIN_RETURN": 8,
+          "VERIFICATION_STEP": 24,
+          "NEUTRAL": 0
+        },
+        "confusion": {
+          "ORIGIN_RETURN": {
+            "ORIGIN_RETURN": 1,
+            "VERIFICATION_STEP": 0,
+            "NEUTRAL": 0
+          },
+          "VERIFICATION_STEP": {
+            "ORIGIN_RETURN": 2,
+            "VERIFICATION_STEP": 16,
+            "NEUTRAL": 0
+          },
+          "NEUTRAL": {
+            "ORIGIN_RETURN": 5,
+            "VERIFICATION_STEP": 8,
+            "NEUTRAL": 0
+          }
+        },
+        "agreement": 17,
+        "agreement_rate": 0.53125,
+        "mismatches": [
+          {
+            "path": "research/mqr_58_affine_timing_bridge_and_metric_warrant_20261207.md",
+            "title": "MQR 5.8 — Affine timing bridges and the metric needed to identify force laws",
+            "title_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-07 KST · MQR 49. Builds on MQR 48 Wigner/ellipse record, 5.7 discoverable bridges and MQR 1 founding question. Prospective plan: data/mqr_58_affine_bridge_plan_20261207.json (committed before "
+          },
+          {
+            "path": "research/mqr_58_clock_gauge_recurrence_and_explanation_20261207.md",
+            "title": "MQR 5.8 — Clock-gauge obstruction, recurrence rigidity, and noisy bridges",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 4,
+            "trigger_quote": "For c=(u,v), |c|<1, define F_c(E)=(E-u sin E+v(cos E-1))/(2π). F'_c=(1-u cos E-v sin E)/(2π)>0, and F_c(E+2π)=F_c(E)+1. It is a smooth increasing bijection R→R. For any c,d, g=F_d∘F_c^{-1} is a smooth"
+          },
+          {
+            "path": "research/mqr_58_explanatory_scope_and_population_lifts_20261207.md",
+            "title": "MQR 5.8 — Explanatory scope, population mixtures and intervention lifts",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 14,
+            "trigger_quote": "Subjective V/D/F/I/K: cross-level causal abstraction prior art and real type-specific independent observations [.99,.99,.84,.99,.93]; actual source-based critical scaling/finite-size data [.99,.99,.80"
+          },
+          {
+            "path": "research/mqr_58_external_pressure_transfer_and_literature_20261203.md",
+            "title": "MQR 5.8 — External physical tabulation, representation transfer and literature operations",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-03 KST. User directs actual pruning of unnecessary missing references and automatic relevant additions. Doctrine amended, single existing Drive file ID 1NtFbOpy9Mcv_f-f_iIr6adDuZQTyWoy1. Prior"
+          },
+          {
+            "path": "research/mqr_58_generative_inquiry_and_escape_probes_20261203.md",
+            "title": "MQR 5.8 — Generative inquiry: selective confirmation and escape from a restricted grammar",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-03 KST. Continue Beyond Anomaly 0.4. Pre-action V/D/F/I/K: model revision [.99,.99,.93,.99,.92] execute; independent physical data [.99,.99,.78,.99,.86], near symmetry [.99,.98,.94,.96,.92], h"
+          },
+          {
+            "path": "research/mqr_58_hvmq06_program_drift_gate_20261226.md",
+            "title": "MQR 5.8 — HV-MQ-06 Programme Verification-Drift Gate",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 17,
+            "trigger_quote": "Only the commit subject is read, and each subject is placed in one class. ORIGIN_RETURN means the subject names the founding-scale question or a programme-level constitution opening (markers include \""
+          },
+          {
+            "path": "research/mqr_58_interfield_questions_and_disciplinary_legitimation_20261207.md",
+            "title": "MQR 5.8 — Interfield question generation, discipline formation and reflexive legitimation",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-07 KST · MQR 49. Prospective plan: data/mqr_58_disciplinary_genesis_history_plan_20261207.json. Historical study, not a physical experiment or a new universal causal theory. User stressed valu"
+          },
+          {
+            "path": "research/mqr_58_macro_horizon_concept_genesis_20261209.md",
+            "title": "MQR 5.8 — Recovering the macro research horizon: the formation of concepts, questions and disciplines",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 19,
+            "trigger_quote": "Next nondominated options: (a) compare a mathematical representational bridge (Grosholz or Goguen/Burstall held works) with a physical historical bridge (Maxwell/Nersessian) to identify which structur"
+          },
+          {
+            "path": "research/mqr_58_pair_response_calibration_and_locality_20261207.md",
+            "title": "MQR 5.8 — Calibrating an unknown local intervention, and why locality still matters",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-07 KST · MQR 49. Prospective plan: research/data/mqr_58_pair_response_calibration_plan_20261207.json. Reopened 4.122 P0 original Notion (https://app.notion.com/p/3feef561cf92811ab91bfd52a78966"
+          },
+          {
+            "path": "research/mqr_58_pulsar_phenomenon_and_explanation_20261224.md",
+            "title": "Distinguishing a discovered phenomenon from its first explanation",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 20,
+            "trigger_quote": "A new practice can license a new local contrast without licensing its entire interpretation, and its first theoretical account can fail without erasing the question. Both N-rays and pulsars demand cla"
+          },
+          {
+            "path": "research/mqr_58_question_directed_access_20261129.md",
+            "title": "MQR 5.8 — Question-directed inquiry with capability acquisition",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-11-29 KST. User asks to build a coherent substantive research direction, not merely repeat narrow experiments. Plan: research/data/mqr_58_question_access_priority_20261129.json. Priorities V/D/F/"
+          },
+          {
+            "path": "research/mqr_58_relational_interface_and_mediation_20261216.md",
+            "title": "MQR 5.8 — Relational invariants without a shared native coordinate system",
+            "title_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-16 · MQR 49. Precommitted plan: data/mqr_58_relational_interface_plan_20261216.json (d1e63385). Executed source: language/real/experiments/relational_interface_v58.mjs; results: data/mqr_58_re"
+          },
+          {
+            "path": "research/mqr_58_study_note_quality_and_rg_repair_20261208.md",
+            "title": "MQR 5.8 — Study-note quality audit and source-led repair",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-08 KST, MQR 49. User requested continued learning and quality check, not a global doctrine change. Read current Paper Study Library quality loop. Reopened seven shared notes: Anderson, Lange ("
+          },
+          {
+            "path": "research/mqr_58_task_relative_question_significance_20261203.md",
+            "title": "MQR 5.8 — Task-relative scientific significance, joint questions, and historical scope",
+            "title_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-03 KST. Plan: research/data/mqr_58_task_relative_significance_plan_20261203.json. Prospective V/D/F/I/K: question relevance [.99,.99,.95,.98,.94], Faraday historical cross-check [.99,.96,.78,."
+          },
+          {
+            "path": "research/mqr_58_wigner_geometry_timing_and_structural_explanation_20261207.md",
+            "title": "MQR 5.8 — Wigner, geometrical success and the recoverability of physical structure",
+            "title_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 5,
+            "trigger_quote": "Study canonical page https://app.notion.com/p/42eef561cf9281e7b4affb190796d2c5 ; Wigner 1960 DOI 10.1002/cpa.3160130102, held retyped nine-page PDF (39,951 bytes, SHA256 ea41c389238a9da40bb310482c6b2d"
+          }
+        ]
+      }
+    },
+    "commit_touched": {
+      "baseline": {
+        "pairs": 62,
+        "commits_touching": 60,
+        "subject_class_counts": {
+          "ORIGIN_RETURN": 8,
+          "VERIFICATION_STEP": 40,
+          "NEUTRAL": 14
+        },
+        "body_class_counts": {
+          "ORIGIN_RETURN": 22,
+          "VERIFICATION_STEP": 40,
+          "NEUTRAL": 0
+        },
+        "confusion": {
+          "ORIGIN_RETURN": {
+            "ORIGIN_RETURN": 8,
+            "VERIFICATION_STEP": 0,
+            "NEUTRAL": 0
+          },
+          "VERIFICATION_STEP": {
+            "ORIGIN_RETURN": 9,
+            "VERIFICATION_STEP": 31,
+            "NEUTRAL": 0
+          },
+          "NEUTRAL": {
+            "ORIGIN_RETURN": 5,
+            "VERIFICATION_STEP": 9,
+            "NEUTRAL": 0
+          }
+        },
+        "agreement": 39,
+        "agreement_rate": 0.629032,
+        "mismatches": [
+          {
+            "index": 17,
+            "sha": "e051861b052e7c2fa80a16f82cbce8d2671085b5",
+            "subject": "MQR: formalize external-task relevance and distinguish Faraday historical evidence",
+            "path": "research/mqr_58_task_relative_question_significance_20261203.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-03 KST. Plan: research/data/mqr_58_task_relative_significance_plan_20261203.json. Prospective V/D/F/I/K: question relevance [.99,.99,.95,.98,.94], Faraday historical cross-check [.99,.96,.78,."
+          },
+          {
+            "index": 25,
+            "sha": "a1ac648f0eba6554969d03f0b0966556bbba3bc2",
+            "subject": "MQR: synthesize physical transfer, design instability and model expansion",
+            "path": "research/mqr_58_concept_transfer_and_model_revision_20261203.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-03 KST. Continue Beyond Anomaly 0.3. Pre-execution decision research/data/mqr_58_concept_transfer_plan_20261203.json: transfer [.99,.99,.90,.99,.92], near symmetry [.99,.98,.94,.96,.92], expan"
+          },
+          {
+            "index": 41,
+            "sha": "566f931184be5db303c1fcdea5813ee626665ab4",
+            "subject": "MQR: advance Beyond Anomaly 0.6 with independent-source tabulated transfer pilot",
+            "path": "research/manuscripts/MQR_5_8_Beyond_Anomaly_working_manuscript.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 3,
+            "trigger_quote": "**Working manuscript 0.6 — MQR 5.8, 2026-12-03. Not submitted or peer reviewed.**"
+          },
+          {
+            "index": 47,
+            "sha": "3fcfd83190f46be746ec0ca7f6aae071b31db66c",
+            "subject": "MQR: integrate external representation transfer, methodological iteration and ledger audit",
+            "path": "research/mqr_58_grouped_representation_and_iteration_20261204.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-04 KST. Pre-action plan: research/data/mqr_58_grouped_representation_plan_20261204.json. V/D/F/I/K external group transfer [.99,.99,.85,.99,.92] execute; grammar revision [.99,.99,.91,.98,.91]"
+          },
+          {
+            "index": 48,
+            "sha": "db11533934cbeba1f3a45034a1040419aca8efa5",
+            "subject": "MQR: advance Beyond Anomaly 0.7 with representation transfer and iteration distinction",
+            "path": "research/manuscripts/MQR_5_8_Beyond_Anomaly_working_manuscript.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 3,
+            "trigger_quote": "**Working manuscript 0.7 — MQR 5.8, 2026-12-04. Not submitted or peer reviewed.**"
+          },
+          {
+            "index": 53,
+            "sha": "5e68a9d44f6f269cefb7eb3b909604311b9a1857",
+            "subject": "MQR: reorganize Beyond Anomaly 0.8 around access, interleaving, warrant and history",
+            "path": "research/manuscripts/MQR_5_8_Beyond_Anomaly_working_manuscript.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 122,
+            "trigger_quote": "Success within an experimental practice does not establish closure under enlargement or composition of practices. The coupled-mode and interleaving constructions exhibit two precise ways in which new "
+          },
+          {
+            "index": 57,
+            "sha": "c48f74135a4db62e3540f7d1b5bf3fc07a86fe65",
+            "subject": "MQR: connect Wigner study to exact ellipse center classification and timing recovery",
+            "path": "research/mqr_58_wigner_geometry_timing_and_structural_explanation_20261207.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 5,
+            "trigger_quote": "Study canonical page https://app.notion.com/p/42eef561cf9281e7b4affb190796d2c5 ; Wigner 1960 DOI 10.1002/cpa.3160130102, held retyped nine-page PDF (39,951 bytes, SHA256 ea41c389238a9da40bb310482c6b2d"
+          },
+          {
+            "index": 58,
+            "sha": "5f1d3365eb41576095c87d30ced7f3c26661b0f5",
+            "subject": "MQR: integrate geometry and timing limits with Wigner and Elliott in Beyond Anomaly 0.9",
+            "path": "research/manuscripts/MQR_5_8_Beyond_Anomaly_working_manuscript.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 132,
+            "trigger_quote": "Success within an experimental practice does not establish closure under enlargement or composition of practices. The coupled-mode and interleaving constructions exhibit two precise ways in which new "
+          },
+          {
+            "index": 62,
+            "sha": "bf5dce7ccf1b74d68277742f6ef0e8f64bcc14b2",
+            "subject": "MQR: derive affine timing equivalence and metric-relative force-law identification",
+            "path": "research/mqr_58_affine_timing_bridge_and_metric_warrant_20261207.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-07 KST · MQR 49. Builds on MQR 48 Wigner/ellipse record, 5.7 discoverable bridges and MQR 1 founding question. Prospective plan: data/mqr_58_affine_bridge_plan_20261207.json (committed before "
+          },
+          {
+            "index": 71,
+            "sha": "e0168813207b7ffe2bf62b90528b9c37b5ef3c77",
+            "subject": "MQR: advance Beyond Anomaly to 0.10 with calibration and diffusion examples",
+            "path": "research/manuscripts/MQR_5_8_Beyond_Anomaly_working_manuscript.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 140,
+            "trigger_quote": "Success within an experimental practice does not establish closure under enlargement or composition of practices. The coupled-mode and interleaving constructions exhibit two precise ways in which new "
+          },
+          {
+            "index": 79,
+            "sha": "849c350f5664674a8957bec131f7b40ed1c3740f",
+            "subject": "MQR: strengthen manuscript's interfield-theory and disciplinary-history prior art",
+            "path": "research/manuscripts/MQR_5_8_Beyond_Anomaly_working_manuscript.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 142,
+            "trigger_quote": "Success within an experimental practice does not establish closure under enlargement or composition of practices. The coupled-mode and interleaving constructions exhibit two precise ways in which new "
+          },
+          {
+            "index": 105,
+            "sha": "07e33588fb4932f681924312a2af7a864e2f3b66",
+            "subject": "MQR: connect multiple realizability and population-level intervention identifiability",
+            "path": "research/mqr_58_explanatory_scope_and_population_lifts_20261207.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 14,
+            "trigger_quote": "Subjective V/D/F/I/K: cross-level causal abstraction prior art and real type-specific independent observations [.99,.99,.84,.99,.93]; actual source-based critical scaling/finite-size data [.99,.99,.80"
+          },
+          {
+            "index": 109,
+            "sha": "0968f860c6065a2d23abf71d03c8dbede4f05748",
+            "subject": "MQR: distinguish equilibrium coarse-graining from causal transformation and audit normalization",
+            "path": "research/mqr_58_rg_and_causal_abstraction_20261208.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-08 KST · MQR 49. Prospective plan 4b4d7e89a094f6e3bc3304bf33763c9c26fb978d. Directly reopened 5.6 macro access lifts, inherited 5.4 hidden spin effective interactions and 5.8 calibrated equili"
+          },
+          {
+            "index": 113,
+            "sha": "1f5b761509c5070063e1645f52c75a587b2fb8b8",
+            "subject": "MQR: document study-note quality audit and source-led repairs",
+            "path": "research/mqr_58_study_note_quality_and_rg_repair_20261208.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-08 KST, MQR 49. User requested continued learning and quality check, not a global doctrine change. Read current Paper Study Library quality loop. Reopened seven shared notes: Anderson, Lange ("
+          },
+          {
+            "index": 124,
+            "sha": "b0d4899449931c151c80d2ab86b26b527e16329c",
+            "subject": "Develop Relational Invariants And Global Mediation Limits",
+            "path": "research/mqr_58_relational_interface_and_mediation_20261216.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 2,
+            "trigger_quote": "2026-12-16 · MQR 49. Precommitted plan: data/mqr_58_relational_interface_plan_20261216.json (d1e63385). Executed source: language/real/experiments/relational_interface_v58.mjs; results: data/mqr_58_re"
+          },
+          {
+            "index": 126,
+            "sha": "fd4d2d06cda7ca6c764d872f086c6425f4252755",
+            "subject": "Open Generative Role Of Theory Argument Draft",
+            "path": "research/manuscripts/MQR_The_Generative_Role_of_Theory_argument_draft.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 9,
+            "trigger_quote": "### 1. The founding question"
+          },
+          {
+            "index": 127,
+            "sha": "072a30d52d7b5bac43be000c0e595c409cd038da",
+            "subject": "Develop Historical Transformation Of Scientific Warrant",
+            "path": "research/manuscripts/MQR_The_Generative_Role_of_Theory_argument_draft.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 9,
+            "trigger_quote": "### 1. The founding question"
+          },
+          {
+            "index": 136,
+            "sha": "5a4b9f4f53af051677019eb23f3a712575211523",
+            "subject": "Record Pulsar Discovery and Relative Discrimination",
+            "path": "research/mqr_58_pulsar_phenomenon_and_explanation_20261224.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 20,
+            "trigger_quote": "A new practice can license a new local contrast without licensing its entire interpretation, and its first theoretical account can fail without erasing the question. Both N-rays and pulsars demand cla"
+          },
+          {
+            "index": 147,
+            "sha": "13548160a6139fece0c9b71a5b7964dd3a7681da",
+            "subject": "Connect Waveform Observables To Theory Generativity",
+            "path": "research/manuscripts/MQR_The_Generative_Role_of_Theory_argument_draft.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 9,
+            "trigger_quote": "### 1. The founding question"
+          },
+          {
+            "index": 159,
+            "sha": "9bff09ee2e4435ff2319c64b8471bd371de10af8",
+            "subject": "Correct Pulsar Moment Coefficients In Generative Role Draft",
+            "path": "research/manuscripts/MQR_The_Generative_Role_of_Theory_argument_draft.md",
+            "subject_class": "VERIFICATION_STEP",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 9,
+            "trigger_quote": "### 1. The founding question"
+          },
+          {
+            "index": 160,
+            "sha": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+            "subject": "Optional Update Richards Comella And Drake Holdings Status",
+            "path": "research/manuscripts/MQR_The_Generative_Role_of_Theory_argument_draft.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "ORIGIN_RETURN",
+            "trigger_line": 9,
+            "trigger_quote": "### 1. The founding question"
+          },
+          {
+            "index": 160,
+            "sha": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+            "subject": "Optional Update Richards Comella And Drake Holdings Status",
+            "path": "research/mqr_58_frequency_access_noise_witness_20261224.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 7,
+            "trigger_quote": "The earlier pulsar case distinguished the stability of the phenomenon from its first explanation. Hewish et al. (1968), Nature 217, 709–713, DOI 10.1038/217709a0, reported distinct measurement paths f"
+          },
+          {
+            "index": 160,
+            "sha": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+            "subject": "Optional Update Richards Comella And Drake Holdings Status",
+            "path": "research/mqr_58_waveform_cumulant_access_20261225.md",
+            "subject_class": "NEUTRAL",
+            "body_class": "VERIFICATION_STEP",
+            "trigger_line": 5,
+            "trigger_quote": "Base: main `13548160a6139fece0c9b71a5b7964dd3a7681da`. The frequency-access witness file ([`mqr_58_frequency_access_noise_witness_20261224.md`](mqr_58_frequency_access_noise_witness_20261224.md)) was "
+          }
+        ]
+      }
+    },
+    "latency": {
+      "baseline": {
+        "marker_rule": {
+          "rule": "marker",
+          "prereg_commits": 21,
+          "result_commits": 24,
+          "paired": 21,
+          "unresolved": 0,
+          "commit_gap": {
+            "count": 21,
+            "min": 1.0,
+            "q1": 2.0,
+            "median": 3.0,
+            "q3": 6.0,
+            "max": 10.0
+          },
+          "elapsed_minutes": {
+            "count": 21,
+            "min": 0.0667,
+            "q1": 0.7167,
+            "median": 1.9333,
+            "q3": 8.85,
+            "max": 2513.6167
+          },
+          "elapsed_hours": {
+            "count": 21,
+            "min": 0.0011116666666666666,
+            "q1": 0.011945,
+            "median": 0.03222166666666667,
+            "q3": 0.1475,
+            "max": 41.893611666666665
+          },
+          "elapsed_days": {
+            "count": 21,
+            "min": 4.631944444444444e-05,
+            "q1": 0.0004977083333333333,
+            "median": 0.0013425694444444444,
+            "q3": 0.006145833333333333,
+            "max": 1.7455671527777779
+          },
+          "pairs": [
+            {
+              "prereg_index": 19,
+              "prereg_sha": "5d896e7ed6e3a8ed22a5dc47e17abe3fd46f4844",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord physical transfer tasks and nonlinear counterexample",
+              "result_index": 24,
+              "result_sha": "d7a795b407f123cc939f214a8b2a44644144e318",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: retain weak design and finite support counterexample results",
+              "commit_gap": 5,
+              "elapsed_minutes": 2.0
+            },
+            {
+              "prereg_index": 30,
+              "prereg_sha": "32173ef0bae37a93104b40d76a344574f7d3d69d",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord equal-budget grammar escape design and cancellation cases",
+              "result_index": 40,
+              "result_sha": "9ce547c667f8d2580762469f695fe6fab8d739f2",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: record externally sourced transfer results and verified literature ledger maintenance",
+              "commit_gap": 10,
+              "elapsed_minutes": 33.9167
+            },
+            {
+              "prereg_index": 36,
+              "prereg_sha": "1a4e70cdb70bdc69414ab552a5417108d40d8b16",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord external tabulated physics benchmark and directional transfer splits",
+              "result_index": 40,
+              "result_sha": "9ce547c667f8d2580762469f695fe6fab8d739f2",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: record externally sourced transfer results and verified literature ledger maintenance",
+              "commit_gap": 4,
+              "elapsed_minutes": 2.55
+            },
+            {
+              "prereg_index": 42,
+              "prereg_sha": "c99011a7fc4615da9346334468b2c62763f0dcad",
+              "prereg_date": "2026-12-04",
+              "prereg_subject": "MQR: prerecord grouped representation transfer across external datasets",
+              "result_index": 46,
+              "result_sha": "89335275eb96a0cde15644a2e31d097ca033a69d",
+              "result_date": "2026-12-04",
+              "result_subject": "MQR: archive external group-held-out extrapolation results",
+              "commit_gap": 4,
+              "elapsed_minutes": 0.75
+            },
+            {
+              "prereg_index": 59,
+              "prereg_sha": "5deac8306a545bf64f45aa795d9eb9c18bdab152",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord affine timing bridge and metric ambiguity test",
+              "result_index": 65,
+              "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record clock and timestamp-noise numerical results",
+              "commit_gap": 6,
+              "elapsed_minutes": 7.3667
+            },
+            {
+              "prereg_index": 63,
+              "prereg_sha": "947cc53ec88e5df75d3bdf38381bb280b6229a81",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord clock-gauge obstruction and uncertainty experiment",
+              "result_index": 65,
+              "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record clock and timestamp-noise numerical results",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.6
+            },
+            {
+              "prereg_index": 67,
+              "prereg_sha": "3291cdf808f44fd430105c9535e0b709c8e926e7",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord diffusion gauge and calibrated source discrimination",
+              "result_index": 69,
+              "result_sha": "cb14ed1c1d312e160b37d2b9739e6466f1312f33",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record physical-grid convergence including failed initial tolerance",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.7167
+            },
+            {
+              "prereg_index": 72,
+              "prereg_sha": "c0bf05974475c38e60110a2f4e1c1f5ce920e264",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord transient source recovery with explicit historical ancestry",
+              "result_index": 75,
+              "result_sha": "b1741dc537bd3b3b7a536743fba50976eef5916f",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: reconnect early foundations and historical measurement results to current research",
+              "commit_gap": 3,
+              "elapsed_minutes": 2.0333
+            },
+            {
+              "prereg_index": 77,
+              "prereg_sha": "aaec23133bf3583587e790897d9d43953e3b0650",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord historical comparison of interfield theories and disciplinary legitimation",
+              "result_index": 82,
+              "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+              "commit_gap": 5,
+              "elapsed_minutes": 8.85
+            },
+            {
+              "prereg_index": 80,
+              "prereg_sha": "f5bcacfc5c19ba438864a4a8e01014aa68c21f34",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord maximum-entropy rival and compositional response test",
+              "result_index": 82,
+              "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5667
+            },
+            {
+              "prereg_index": 85,
+              "prereg_sha": "ee875acef881f4bc3311168fd75bfc93ba0380c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord conditional response calibration and leakage falsification",
+              "result_index": 87,
+              "result_sha": "b2d1ea0f193643727b34a255494707a669173ad7",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record finite-sample confidence sets and leakage witnesses",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9
+            },
+            {
+              "prereg_index": 89,
+              "prereg_sha": "b616b6f197fd7ef59c18e70935f65fd0960e1811",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord grouped ultrasonic calibration and URA trial",
+              "result_index": 92,
+              "result_sha": "cc1ab45fb8ff28b64bbd413d2316630651d2d3cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain observed ultrasonic calibration comparison results",
+              "commit_gap": 3,
+              "elapsed_minutes": 1.9333
+            },
+            {
+              "prereg_index": 94,
+              "prereg_sha": "99415e6d0a5da80968b42f527474ceb1fa698b01",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord target-relative invariance counterexamples after source study",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "commit_gap": 10,
+              "elapsed_minutes": 17.8333
+            },
+            {
+              "prereg_index": 98,
+              "prereg_sha": "713c941324c25ae6752156a89b86054ab74d6843",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord moment-resolution and variance-shift identification audit",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "commit_gap": 6,
+              "elapsed_minutes": 9.55
+            },
+            {
+              "prereg_index": 102,
+              "prereg_sha": "81a45f030d2e401b1a40a722f6af7f8fa95f18c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord cross-population intervention-lift identification",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3833
+            },
+            {
+              "prereg_index": 106,
+              "prereg_sha": "4b4d7e89a094f6e3bc3304bf33763c9c26fb978d",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord coarse-graining versus causal abstraction and source audit",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "commit_gap": 10,
+              "elapsed_minutes": 2513.6167
+            },
+            {
+              "prereg_index": 110,
+              "prereg_sha": "c642e162c8578c36879cda29cce4118006166b57",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord targeted study-note quality repairs and numerical checks",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "commit_gap": 6,
+              "elapsed_minutes": 2495.5667
+            },
+            {
+              "prereg_index": 114,
+              "prereg_sha": "b7d7ac002fd51235906de7a9af7a2aae11ed3b81",
+              "prereg_date": "2026-12-09",
+              "prereg_subject": "MQR: prerecord Wilson functional recursion reproduction and sensitivity",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "commit_gap": 2,
+              "elapsed_minutes": 1.35
+            },
+            {
+              "prereg_index": 121,
+              "prereg_sha": "d1e63385ec919fa5a45bdb223d2f15e3243b92ce",
+              "prereg_date": "2026-12-16",
+              "prereg_subject": "Preregister Relational Interface And Calibration Tests",
+              "result_index": 123,
+              "result_sha": "725e5a781b9e3fc6af14e8935222a9c7069ecac5",
+              "result_date": "2026-12-16",
+              "result_subject": "Record Relational Rank And Calibration Counterexamples",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5833
+            },
+            {
+              "prereg_index": 148,
+              "prereg_sha": "49121ab8f7cb1ade947299504cad5b4b08dd128f",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Waveform Cumulant Access Tests",
+              "result_index": 149,
+              "result_sha": "6853d92249dfc32c5b65c034fe1056687aacbf29",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Waveform Cumulant Audit Script And Receipt",
+              "commit_gap": 1,
+              "elapsed_minutes": 0.0667
+            },
+            {
+              "prereg_index": 151,
+              "prereg_sha": "382e54fcd12e0f7eebbd504d41fc65de23b98d97",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Intrinsic-Profile Non-Identifiability Tests",
+              "result_index": 152,
+              "result_sha": "c003a1c3de2bc154d9b2e55e588e9bf3d3c62fd9",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Intrinsic-Profile Access Script And Receipt",
+              "commit_gap": 1,
+              "elapsed_minutes": 1.6667
+            }
+          ],
+          "unresolved_items": []
+        },
+        "file_rule_strict": {
+          "rule": "file_strict",
+          "paired": 18,
+          "unresolved": 3,
+          "commit_gap": {
+            "count": 18,
+            "min": 1.0,
+            "q1": 2.0,
+            "median": 2.0,
+            "q3": 2.0,
+            "max": 4.0
+          },
+          "elapsed_minutes": {
+            "count": 18,
+            "min": 0.0667,
+            "q1": 0.43335,
+            "median": 0.65835,
+            "q3": 0.8125249999999999,
+            "max": 1.9333
+          },
+          "elapsed_hours": {
+            "count": 18,
+            "min": 0.0011116666666666666,
+            "q1": 0.007222500000000001,
+            "median": 0.0109725,
+            "q3": 0.013542083333333333,
+            "max": 0.03222166666666667
+          },
+          "elapsed_days": {
+            "count": 18,
+            "min": 4.631944444444444e-05,
+            "q1": 0.0003009375,
+            "median": 0.00045718749999999997,
+            "q3": 0.0005642534722222222,
+            "max": 0.0013425694444444444
+          },
+          "pairs": [
+            {
+              "prereg_index": 19,
+              "prereg_sha": "5d896e7ed6e3a8ed22a5dc47e17abe3fd46f4844",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord physical transfer tasks and nonlinear counterexample",
+              "plan_path": "research/data/mqr_58_concept_transfer_plan_20261203.json",
+              "result_index": 21,
+              "result_sha": "887c17f72c3dce87f872f1fe23c4f27aece0225e",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: archive prospective physical task errors and exact counterexamples",
+              "result_path": "research/data/mqr_58_concept_transfer_results_20261203.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.4833
+            },
+            {
+              "prereg_index": 30,
+              "prereg_sha": "32173ef0bae37a93104b40d76a344574f7d3d69d",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord equal-budget grammar escape design and cancellation cases",
+              "plan_path": "research/data/mqr_58_escape_probe_cancellation_plan_20261203.json",
+              "result_index": 32,
+              "result_sha": "cc366798f0cb08f975211fadeaff74db8977e647",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: preserve 50000 grammar escape comparisons",
+              "result_path": "research/data/mqr_58_escape_probe_cancellation_results_20261203.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 36,
+              "prereg_sha": "1a4e70cdb70bdc69414ab552a5417108d40d8b16",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord external tabulated physics benchmark and directional transfer splits",
+              "plan_path": "research/data/mqr_58_external_pressure_transfer_plan_20261203.json",
+              "result_index": 39,
+              "result_sha": "c69338e1547a788d0f788780574ca600e2812c79",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: archive external tabulation extrapolation errors and validation choices",
+              "result_path": "research/data/mqr_58_external_pressure_transfer_results_20261203.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 0.7833
+            },
+            {
+              "prereg_index": 42,
+              "prereg_sha": "c99011a7fc4615da9346334468b2c62763f0dcad",
+              "prereg_date": "2026-12-04",
+              "prereg_subject": "MQR: prerecord grouped representation transfer across external datasets",
+              "plan_path": "research/data/mqr_58_grouped_representation_plan_20261204.json",
+              "result_index": 46,
+              "result_sha": "89335275eb96a0cde15644a2e31d097ca033a69d",
+              "result_date": "2026-12-04",
+              "result_subject": "MQR: archive external group-held-out extrapolation results",
+              "result_path": "research/data/mqr_58_grouped_representation_results_20261204.json",
+              "commit_gap": 4,
+              "elapsed_minutes": 0.75
+            },
+            {
+              "prereg_index": 59,
+              "prereg_sha": "5deac8306a545bf64f45aa795d9eb9c18bdab152",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord affine timing bridge and metric ambiguity test",
+              "plan_path": "data/mqr_58_affine_bridge_plan_20261207.json",
+              "result_index": 61,
+              "result_sha": "e17ffb732a901eda03d11464de22f00e136efbec",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve affine bridge numerical checks and radial metric counterexamples",
+              "result_path": "data/mqr_58_affine_bridge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9333
+            },
+            {
+              "prereg_index": 63,
+              "prereg_sha": "947cc53ec88e5df75d3bdf38381bb280b6229a81",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord clock-gauge obstruction and uncertainty experiment",
+              "plan_path": "data/mqr_58_clock_gauge_plan_20261207.json",
+              "result_index": 65,
+              "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record clock and timestamp-noise numerical results",
+              "result_path": "data/mqr_58_clock_gauge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.6
+            },
+            {
+              "prereg_index": 67,
+              "prereg_sha": "3291cdf808f44fd430105c9535e0b709c8e926e7",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord diffusion gauge and calibrated source discrimination",
+              "plan_path": "data/mqr_58_diffusion_gauge_plan_20261207.json",
+              "result_index": 69,
+              "result_sha": "cb14ed1c1d312e160b37d2b9739e6466f1312f33",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record physical-grid convergence including failed initial tolerance",
+              "result_path": "data/mqr_58_diffusion_gauge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.7167
+            },
+            {
+              "prereg_index": 72,
+              "prereg_sha": "c0bf05974475c38e60110a2f4e1c1f5ce920e264",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord transient source recovery with explicit historical ancestry",
+              "plan_path": "data/mqr_58_transient_source_plan_20261207.json",
+              "result_index": 74,
+              "result_sha": "68e7c799c6fd1d5514557940e7099c55e0df6b17",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve quadrature and physical-grid transient transfer checks",
+              "result_path": "data/mqr_58_transient_source_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.8167
+            },
+            {
+              "prereg_index": 80,
+              "prereg_sha": "f5bcacfc5c19ba438864a4a8e01014aa68c21f34",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord maximum-entropy rival and compositional response test",
+              "plan_path": "research/data/mqr_58_maxent_joint_response_plan_20261207.json",
+              "result_index": 82,
+              "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+              "result_path": "research/data/mqr_58_maxent_joint_response_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5667
+            },
+            {
+              "prereg_index": 85,
+              "prereg_sha": "ee875acef881f4bc3311168fd75bfc93ba0380c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord conditional response calibration and leakage falsification",
+              "plan_path": "research/data/mqr_58_pair_response_calibration_plan_20261207.json",
+              "result_index": 87,
+              "result_sha": "b2d1ea0f193643727b34a255494707a669173ad7",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record finite-sample confidence sets and leakage witnesses",
+              "result_path": "research/data/mqr_58_pair_response_calibration_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9
+            },
+            {
+              "prereg_index": 89,
+              "prereg_sha": "b616b6f197fd7ef59c18e70935f65fd0960e1811",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord grouped ultrasonic calibration and URA trial",
+              "plan_path": "research/data/mqr_58_ultrasonic_calibration_plan_20261207.json",
+              "result_index": 92,
+              "result_sha": "cc1ab45fb8ff28b64bbd413d2316630651d2d3cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain observed ultrasonic calibration comparison results",
+              "result_path": "research/data/mqr_58_ultrasonic_calibration_results_20261207.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 1.9333
+            },
+            {
+              "prereg_index": 98,
+              "prereg_sha": "713c941324c25ae6752156a89b86054ab74d6843",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord moment-resolution and variance-shift identification audit",
+              "plan_path": "research/data/mqr_58_invariance_moment_resolution_plan_20261207.json",
+              "result_index": 100,
+              "result_sha": "a0975ca2c712c952e1ddc7c1918b449b28aa541d",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain moment-test simulation and exact kernel counts",
+              "result_path": "research/data/mqr_58_invariance_moment_resolution_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.8
+            },
+            {
+              "prereg_index": 102,
+              "prereg_sha": "81a45f030d2e401b1a40a722f6af7f8fa95f18c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord cross-population intervention-lift identification",
+              "plan_path": "research/data/mqr_58_population_lift_plan_20261207.json",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "result_path": "research/data/mqr_58_population_lift_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3833
+            },
+            {
+              "prereg_index": 106,
+              "prereg_sha": "4b4d7e89a094f6e3bc3304bf33763c9c26fb978d",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord coarse-graining versus causal abstraction and source audit",
+              "plan_path": "research/data/mqr_58_rg_causal_abstraction_plan_20261208.json",
+              "result_index": 108,
+              "result_sha": "1a64099b063080cc17270b2f120730e8e88f1b46",
+              "result_date": "2026-12-08",
+              "result_subject": "MQR: retain linear and spin decimation verification",
+              "result_path": "research/data/mqr_58_rg_causal_abstraction_results_20261208.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 110,
+              "prereg_sha": "c642e162c8578c36879cda29cce4118006166b57",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord targeted study-note quality repairs and numerical checks",
+              "plan_path": "research/data/mqr_58_study_quality_rg_plan_20261208.json",
+              "result_index": 112,
+              "result_sha": "38eae6d1c0a844b8a0c5e9e54cd8405408335d5c",
+              "result_date": "2026-12-08",
+              "result_subject": "MQR: retain numerical learning checks for Wilson recurrence",
+              "result_path": "research/data/mqr_58_study_quality_rg_results_20261208.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.4167
+            },
+            {
+              "prereg_index": 114,
+              "prereg_sha": "b7d7ac002fd51235906de7a9af7a2aae11ed3b81",
+              "prereg_date": "2026-12-09",
+              "prereg_subject": "MQR: prerecord Wilson functional recursion reproduction and sensitivity",
+              "plan_path": "research/data/mqr_58_wilson_fixed_point_plan_20261209.json",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "result_path": "research/data/mqr_58_wilson_fixed_point_results_20261209.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 1.35
+            },
+            {
+              "prereg_index": 121,
+              "prereg_sha": "d1e63385ec919fa5a45bdb223d2f15e3243b92ce",
+              "prereg_date": "2026-12-16",
+              "prereg_subject": "Preregister Relational Interface And Calibration Tests",
+              "plan_path": "data/mqr_58_relational_interface_plan_20261216.json",
+              "result_index": 123,
+              "result_sha": "725e5a781b9e3fc6af14e8935222a9c7069ecac5",
+              "result_date": "2026-12-16",
+              "result_subject": "Record Relational Rank And Calibration Counterexamples",
+              "result_path": "data/mqr_58_relational_interface_results_20261216.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5833
+            },
+            {
+              "prereg_index": 148,
+              "prereg_sha": "49121ab8f7cb1ade947299504cad5b4b08dd128f",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Waveform Cumulant Access Tests",
+              "plan_path": "data/mqr_58_waveform_cumulant_plan_20261225.json",
+              "result_index": 149,
+              "result_sha": "6853d92249dfc32c5b65c034fe1056687aacbf29",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Waveform Cumulant Audit Script And Receipt",
+              "result_path": "data/mqr_58_waveform_cumulant_results_20261225.json",
+              "commit_gap": 1,
+              "elapsed_minutes": 0.0667
+            }
+          ],
+          "unresolved_items": [
+            {
+              "index": 77,
+              "sha": "aaec23133bf3583587e790897d9d43953e3b0650",
+              "subject": "MQR: prerecord historical comparison of interfield theories and disciplinary legitimation",
+              "plan_path": "data/mqr_58_disciplinary_genesis_history_plan_20261207.json"
+            },
+            {
+              "index": 94,
+              "sha": "99415e6d0a5da80968b42f527474ceb1fa698b01",
+              "subject": "MQR: prerecord target-relative invariance counterexamples after source study",
+              "plan_path": "research/data/mqr_58_invariance_target_plan_20261207.json"
+            },
+            {
+              "index": 151,
+              "sha": "382e54fcd12e0f7eebbd504d41fc65de23b98d97",
+              "subject": "Preregister Intrinsic-Profile Non-Identifiability Tests",
+              "plan_path": "data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json"
+            }
+          ]
+        },
+        "file_rule_relaxed": {
+          "rule": "file_relaxed",
+          "paired": 20,
+          "unresolved": 1,
+          "commit_gap": {
+            "count": 20,
+            "min": 1.0,
+            "q1": 2.0,
+            "median": 2.0,
+            "q3": 2.0,
+            "max": 4.0
+          },
+          "elapsed_minutes": {
+            "count": 20,
+            "min": 0.0667,
+            "q1": 0.40835,
+            "median": 0.65835,
+            "q3": 0.837525,
+            "max": 1.9333
+          },
+          "elapsed_hours": {
+            "count": 20,
+            "min": 0.0011116666666666666,
+            "q1": 0.006805833333333334,
+            "median": 0.0109725,
+            "q3": 0.013958749999999999,
+            "max": 0.03222166666666667
+          },
+          "elapsed_days": {
+            "count": 20,
+            "min": 4.631944444444444e-05,
+            "q1": 0.0002835763888888889,
+            "median": 0.00045718749999999997,
+            "q3": 0.0005816145833333333,
+            "max": 0.0013425694444444444
+          },
+          "pairs": [
+            {
+              "prereg_index": 19,
+              "prereg_sha": "5d896e7ed6e3a8ed22a5dc47e17abe3fd46f4844",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord physical transfer tasks and nonlinear counterexample",
+              "plan_path": "research/data/mqr_58_concept_transfer_plan_20261203.json",
+              "result_index": 21,
+              "result_sha": "887c17f72c3dce87f872f1fe23c4f27aece0225e",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: archive prospective physical task errors and exact counterexamples",
+              "result_path": "research/data/mqr_58_concept_transfer_results_20261203.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.4833
+            },
+            {
+              "prereg_index": 30,
+              "prereg_sha": "32173ef0bae37a93104b40d76a344574f7d3d69d",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord equal-budget grammar escape design and cancellation cases",
+              "plan_path": "research/data/mqr_58_escape_probe_cancellation_plan_20261203.json",
+              "result_index": 32,
+              "result_sha": "cc366798f0cb08f975211fadeaff74db8977e647",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: preserve 50000 grammar escape comparisons",
+              "result_path": "research/data/mqr_58_escape_probe_cancellation_results_20261203.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 36,
+              "prereg_sha": "1a4e70cdb70bdc69414ab552a5417108d40d8b16",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord external tabulated physics benchmark and directional transfer splits",
+              "plan_path": "research/data/mqr_58_external_pressure_transfer_plan_20261203.json",
+              "result_index": 39,
+              "result_sha": "c69338e1547a788d0f788780574ca600e2812c79",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: archive external tabulation extrapolation errors and validation choices",
+              "result_path": "research/data/mqr_58_external_pressure_transfer_results_20261203.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 0.7833
+            },
+            {
+              "prereg_index": 42,
+              "prereg_sha": "c99011a7fc4615da9346334468b2c62763f0dcad",
+              "prereg_date": "2026-12-04",
+              "prereg_subject": "MQR: prerecord grouped representation transfer across external datasets",
+              "plan_path": "research/data/mqr_58_grouped_representation_plan_20261204.json",
+              "result_index": 46,
+              "result_sha": "89335275eb96a0cde15644a2e31d097ca033a69d",
+              "result_date": "2026-12-04",
+              "result_subject": "MQR: archive external group-held-out extrapolation results",
+              "result_path": "research/data/mqr_58_grouped_representation_results_20261204.json",
+              "commit_gap": 4,
+              "elapsed_minutes": 0.75
+            },
+            {
+              "prereg_index": 59,
+              "prereg_sha": "5deac8306a545bf64f45aa795d9eb9c18bdab152",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord affine timing bridge and metric ambiguity test",
+              "plan_path": "data/mqr_58_affine_bridge_plan_20261207.json",
+              "result_index": 61,
+              "result_sha": "e17ffb732a901eda03d11464de22f00e136efbec",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve affine bridge numerical checks and radial metric counterexamples",
+              "result_path": "data/mqr_58_affine_bridge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9333
+            },
+            {
+              "prereg_index": 63,
+              "prereg_sha": "947cc53ec88e5df75d3bdf38381bb280b6229a81",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord clock-gauge obstruction and uncertainty experiment",
+              "plan_path": "data/mqr_58_clock_gauge_plan_20261207.json",
+              "result_index": 65,
+              "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record clock and timestamp-noise numerical results",
+              "result_path": "data/mqr_58_clock_gauge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.6
+            },
+            {
+              "prereg_index": 67,
+              "prereg_sha": "3291cdf808f44fd430105c9535e0b709c8e926e7",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord diffusion gauge and calibrated source discrimination",
+              "plan_path": "data/mqr_58_diffusion_gauge_plan_20261207.json",
+              "result_index": 69,
+              "result_sha": "cb14ed1c1d312e160b37d2b9739e6466f1312f33",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record physical-grid convergence including failed initial tolerance",
+              "result_path": "data/mqr_58_diffusion_gauge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.7167
+            },
+            {
+              "prereg_index": 72,
+              "prereg_sha": "c0bf05974475c38e60110a2f4e1c1f5ce920e264",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord transient source recovery with explicit historical ancestry",
+              "plan_path": "data/mqr_58_transient_source_plan_20261207.json",
+              "result_index": 74,
+              "result_sha": "68e7c799c6fd1d5514557940e7099c55e0df6b17",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve quadrature and physical-grid transient transfer checks",
+              "result_path": "data/mqr_58_transient_source_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.8167
+            },
+            {
+              "prereg_index": 80,
+              "prereg_sha": "f5bcacfc5c19ba438864a4a8e01014aa68c21f34",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord maximum-entropy rival and compositional response test",
+              "plan_path": "research/data/mqr_58_maxent_joint_response_plan_20261207.json",
+              "result_index": 82,
+              "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+              "result_path": "research/data/mqr_58_maxent_joint_response_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5667
+            },
+            {
+              "prereg_index": 85,
+              "prereg_sha": "ee875acef881f4bc3311168fd75bfc93ba0380c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord conditional response calibration and leakage falsification",
+              "plan_path": "research/data/mqr_58_pair_response_calibration_plan_20261207.json",
+              "result_index": 87,
+              "result_sha": "b2d1ea0f193643727b34a255494707a669173ad7",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record finite-sample confidence sets and leakage witnesses",
+              "result_path": "research/data/mqr_58_pair_response_calibration_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9
+            },
+            {
+              "prereg_index": 89,
+              "prereg_sha": "b616b6f197fd7ef59c18e70935f65fd0960e1811",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord grouped ultrasonic calibration and URA trial",
+              "plan_path": "research/data/mqr_58_ultrasonic_calibration_plan_20261207.json",
+              "result_index": 92,
+              "result_sha": "cc1ab45fb8ff28b64bbd413d2316630651d2d3cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain observed ultrasonic calibration comparison results",
+              "result_path": "research/data/mqr_58_ultrasonic_calibration_results_20261207.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 1.9333
+            },
+            {
+              "prereg_index": 94,
+              "prereg_sha": "99415e6d0a5da80968b42f527474ceb1fa698b01",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord target-relative invariance counterexamples after source study",
+              "plan_path": "research/data/mqr_58_invariance_target_plan_20261207.json",
+              "result_index": 96,
+              "result_sha": "6b1ea3c1d6a50d9df41cc27acb7f4bdec16cf9ab",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve population invariance and empty-family counterexamples",
+              "result_path": "research/data/mqr_58_invariant_target_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 98,
+              "prereg_sha": "713c941324c25ae6752156a89b86054ab74d6843",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord moment-resolution and variance-shift identification audit",
+              "plan_path": "research/data/mqr_58_invariance_moment_resolution_plan_20261207.json",
+              "result_index": 100,
+              "result_sha": "a0975ca2c712c952e1ddc7c1918b449b28aa541d",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain moment-test simulation and exact kernel counts",
+              "result_path": "research/data/mqr_58_invariance_moment_resolution_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.8
+            },
+            {
+              "prereg_index": 102,
+              "prereg_sha": "81a45f030d2e401b1a40a722f6af7f8fa95f18c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord cross-population intervention-lift identification",
+              "plan_path": "research/data/mqr_58_population_lift_plan_20261207.json",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "result_path": "research/data/mqr_58_population_lift_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3833
+            },
+            {
+              "prereg_index": 106,
+              "prereg_sha": "4b4d7e89a094f6e3bc3304bf33763c9c26fb978d",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord coarse-graining versus causal abstraction and source audit",
+              "plan_path": "research/data/mqr_58_rg_causal_abstraction_plan_20261208.json",
+              "result_index": 108,
+              "result_sha": "1a64099b063080cc17270b2f120730e8e88f1b46",
+              "result_date": "2026-12-08",
+              "result_subject": "MQR: retain linear and spin decimation verification",
+              "result_path": "research/data/mqr_58_rg_causal_abstraction_results_20261208.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 110,
+              "prereg_sha": "c642e162c8578c36879cda29cce4118006166b57",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord targeted study-note quality repairs and numerical checks",
+              "plan_path": "research/data/mqr_58_study_quality_rg_plan_20261208.json",
+              "result_index": 112,
+              "result_sha": "38eae6d1c0a844b8a0c5e9e54cd8405408335d5c",
+              "result_date": "2026-12-08",
+              "result_subject": "MQR: retain numerical learning checks for Wilson recurrence",
+              "result_path": "research/data/mqr_58_study_quality_rg_results_20261208.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.4167
+            },
+            {
+              "prereg_index": 114,
+              "prereg_sha": "b7d7ac002fd51235906de7a9af7a2aae11ed3b81",
+              "prereg_date": "2026-12-09",
+              "prereg_subject": "MQR: prerecord Wilson functional recursion reproduction and sensitivity",
+              "plan_path": "research/data/mqr_58_wilson_fixed_point_plan_20261209.json",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "result_path": "research/data/mqr_58_wilson_fixed_point_results_20261209.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 1.35
+            },
+            {
+              "prereg_index": 121,
+              "prereg_sha": "d1e63385ec919fa5a45bdb223d2f15e3243b92ce",
+              "prereg_date": "2026-12-16",
+              "prereg_subject": "Preregister Relational Interface And Calibration Tests",
+              "plan_path": "data/mqr_58_relational_interface_plan_20261216.json",
+              "result_index": 123,
+              "result_sha": "725e5a781b9e3fc6af14e8935222a9c7069ecac5",
+              "result_date": "2026-12-16",
+              "result_subject": "Record Relational Rank And Calibration Counterexamples",
+              "result_path": "data/mqr_58_relational_interface_results_20261216.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5833
+            },
+            {
+              "prereg_index": 148,
+              "prereg_sha": "49121ab8f7cb1ade947299504cad5b4b08dd128f",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Waveform Cumulant Access Tests",
+              "plan_path": "data/mqr_58_waveform_cumulant_plan_20261225.json",
+              "result_index": 149,
+              "result_sha": "6853d92249dfc32c5b65c034fe1056687aacbf29",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Waveform Cumulant Audit Script And Receipt",
+              "result_path": "data/mqr_58_waveform_cumulant_results_20261225.json",
+              "commit_gap": 1,
+              "elapsed_minutes": 0.0667
+            },
+            {
+              "prereg_index": 151,
+              "prereg_sha": "382e54fcd12e0f7eebbd504d41fc65de23b98d97",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Intrinsic-Profile Non-Identifiability Tests",
+              "plan_path": "data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json",
+              "result_index": 152,
+              "result_sha": "c003a1c3de2bc154d9b2e55e588e9bf3d3c62fd9",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Intrinsic-Profile Access Script And Receipt",
+              "result_path": "data/mqr_58_intrinsic_profile_results_20261225.json",
+              "commit_gap": 1,
+              "elapsed_minutes": 1.6667
+            }
+          ],
+          "unresolved_items": [
+            {
+              "index": 77,
+              "sha": "aaec23133bf3583587e790897d9d43953e3b0650",
+              "subject": "MQR: prerecord historical comparison of interfield theories and disciplinary legitimation",
+              "plan_path": "data/mqr_58_disciplinary_genesis_history_plan_20261207.json"
+            }
+          ]
+        }
+      },
+      "full": {
+        "marker_rule": {
+          "rule": "marker",
+          "prereg_commits": 22,
+          "result_commits": 25,
+          "paired": 22,
+          "unresolved": 0,
+          "commit_gap": {
+            "count": 22,
+            "min": 1.0,
+            "q1": 2.0,
+            "median": 3.0,
+            "q3": 5.75,
+            "max": 10.0
+          },
+          "elapsed_minutes": {
+            "count": 22,
+            "min": 0.0667,
+            "q1": 0.725025,
+            "median": 1.96665,
+            "q3": 8.479175,
+            "max": 2513.6167
+          },
+          "elapsed_hours": {
+            "count": 22,
+            "min": 0.0011116666666666666,
+            "q1": 0.01208375,
+            "median": 0.0327775,
+            "q3": 0.14131958333333333,
+            "max": 41.893611666666665
+          },
+          "elapsed_days": {
+            "count": 22,
+            "min": 4.631944444444444e-05,
+            "q1": 0.0005034895833333333,
+            "median": 0.0013657291666666666,
+            "q3": 0.005888315972222222,
+            "max": 1.7455671527777779
+          },
+          "pairs": [
+            {
+              "prereg_index": 19,
+              "prereg_sha": "5d896e7ed6e3a8ed22a5dc47e17abe3fd46f4844",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord physical transfer tasks and nonlinear counterexample",
+              "result_index": 24,
+              "result_sha": "d7a795b407f123cc939f214a8b2a44644144e318",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: retain weak design and finite support counterexample results",
+              "commit_gap": 5,
+              "elapsed_minutes": 2.0
+            },
+            {
+              "prereg_index": 30,
+              "prereg_sha": "32173ef0bae37a93104b40d76a344574f7d3d69d",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord equal-budget grammar escape design and cancellation cases",
+              "result_index": 40,
+              "result_sha": "9ce547c667f8d2580762469f695fe6fab8d739f2",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: record externally sourced transfer results and verified literature ledger maintenance",
+              "commit_gap": 10,
+              "elapsed_minutes": 33.9167
+            },
+            {
+              "prereg_index": 36,
+              "prereg_sha": "1a4e70cdb70bdc69414ab552a5417108d40d8b16",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord external tabulated physics benchmark and directional transfer splits",
+              "result_index": 40,
+              "result_sha": "9ce547c667f8d2580762469f695fe6fab8d739f2",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: record externally sourced transfer results and verified literature ledger maintenance",
+              "commit_gap": 4,
+              "elapsed_minutes": 2.55
+            },
+            {
+              "prereg_index": 42,
+              "prereg_sha": "c99011a7fc4615da9346334468b2c62763f0dcad",
+              "prereg_date": "2026-12-04",
+              "prereg_subject": "MQR: prerecord grouped representation transfer across external datasets",
+              "result_index": 46,
+              "result_sha": "89335275eb96a0cde15644a2e31d097ca033a69d",
+              "result_date": "2026-12-04",
+              "result_subject": "MQR: archive external group-held-out extrapolation results",
+              "commit_gap": 4,
+              "elapsed_minutes": 0.75
+            },
+            {
+              "prereg_index": 59,
+              "prereg_sha": "5deac8306a545bf64f45aa795d9eb9c18bdab152",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord affine timing bridge and metric ambiguity test",
+              "result_index": 65,
+              "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record clock and timestamp-noise numerical results",
+              "commit_gap": 6,
+              "elapsed_minutes": 7.3667
+            },
+            {
+              "prereg_index": 63,
+              "prereg_sha": "947cc53ec88e5df75d3bdf38381bb280b6229a81",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord clock-gauge obstruction and uncertainty experiment",
+              "result_index": 65,
+              "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record clock and timestamp-noise numerical results",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.6
+            },
+            {
+              "prereg_index": 67,
+              "prereg_sha": "3291cdf808f44fd430105c9535e0b709c8e926e7",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord diffusion gauge and calibrated source discrimination",
+              "result_index": 69,
+              "result_sha": "cb14ed1c1d312e160b37d2b9739e6466f1312f33",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record physical-grid convergence including failed initial tolerance",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.7167
+            },
+            {
+              "prereg_index": 72,
+              "prereg_sha": "c0bf05974475c38e60110a2f4e1c1f5ce920e264",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord transient source recovery with explicit historical ancestry",
+              "result_index": 75,
+              "result_sha": "b1741dc537bd3b3b7a536743fba50976eef5916f",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: reconnect early foundations and historical measurement results to current research",
+              "commit_gap": 3,
+              "elapsed_minutes": 2.0333
+            },
+            {
+              "prereg_index": 77,
+              "prereg_sha": "aaec23133bf3583587e790897d9d43953e3b0650",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord historical comparison of interfield theories and disciplinary legitimation",
+              "result_index": 82,
+              "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+              "commit_gap": 5,
+              "elapsed_minutes": 8.85
+            },
+            {
+              "prereg_index": 80,
+              "prereg_sha": "f5bcacfc5c19ba438864a4a8e01014aa68c21f34",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord maximum-entropy rival and compositional response test",
+              "result_index": 82,
+              "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5667
+            },
+            {
+              "prereg_index": 85,
+              "prereg_sha": "ee875acef881f4bc3311168fd75bfc93ba0380c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord conditional response calibration and leakage falsification",
+              "result_index": 87,
+              "result_sha": "b2d1ea0f193643727b34a255494707a669173ad7",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record finite-sample confidence sets and leakage witnesses",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9
+            },
+            {
+              "prereg_index": 89,
+              "prereg_sha": "b616b6f197fd7ef59c18e70935f65fd0960e1811",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord grouped ultrasonic calibration and URA trial",
+              "result_index": 92,
+              "result_sha": "cc1ab45fb8ff28b64bbd413d2316630651d2d3cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain observed ultrasonic calibration comparison results",
+              "commit_gap": 3,
+              "elapsed_minutes": 1.9333
+            },
+            {
+              "prereg_index": 94,
+              "prereg_sha": "99415e6d0a5da80968b42f527474ceb1fa698b01",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord target-relative invariance counterexamples after source study",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "commit_gap": 10,
+              "elapsed_minutes": 17.8333
+            },
+            {
+              "prereg_index": 98,
+              "prereg_sha": "713c941324c25ae6752156a89b86054ab74d6843",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord moment-resolution and variance-shift identification audit",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "commit_gap": 6,
+              "elapsed_minutes": 9.55
+            },
+            {
+              "prereg_index": 102,
+              "prereg_sha": "81a45f030d2e401b1a40a722f6af7f8fa95f18c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord cross-population intervention-lift identification",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3833
+            },
+            {
+              "prereg_index": 106,
+              "prereg_sha": "4b4d7e89a094f6e3bc3304bf33763c9c26fb978d",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord coarse-graining versus causal abstraction and source audit",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "commit_gap": 10,
+              "elapsed_minutes": 2513.6167
+            },
+            {
+              "prereg_index": 110,
+              "prereg_sha": "c642e162c8578c36879cda29cce4118006166b57",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord targeted study-note quality repairs and numerical checks",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "commit_gap": 6,
+              "elapsed_minutes": 2495.5667
+            },
+            {
+              "prereg_index": 114,
+              "prereg_sha": "b7d7ac002fd51235906de7a9af7a2aae11ed3b81",
+              "prereg_date": "2026-12-09",
+              "prereg_subject": "MQR: prerecord Wilson functional recursion reproduction and sensitivity",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "commit_gap": 2,
+              "elapsed_minutes": 1.35
+            },
+            {
+              "prereg_index": 121,
+              "prereg_sha": "d1e63385ec919fa5a45bdb223d2f15e3243b92ce",
+              "prereg_date": "2026-12-16",
+              "prereg_subject": "Preregister Relational Interface And Calibration Tests",
+              "result_index": 123,
+              "result_sha": "725e5a781b9e3fc6af14e8935222a9c7069ecac5",
+              "result_date": "2026-12-16",
+              "result_subject": "Record Relational Rank And Calibration Counterexamples",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5833
+            },
+            {
+              "prereg_index": 148,
+              "prereg_sha": "49121ab8f7cb1ade947299504cad5b4b08dd128f",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Waveform Cumulant Access Tests",
+              "result_index": 149,
+              "result_sha": "6853d92249dfc32c5b65c034fe1056687aacbf29",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Waveform Cumulant Audit Script And Receipt",
+              "commit_gap": 1,
+              "elapsed_minutes": 0.0667
+            },
+            {
+              "prereg_index": 151,
+              "prereg_sha": "382e54fcd12e0f7eebbd504d41fc65de23b98d97",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Intrinsic-Profile Non-Identifiability Tests",
+              "result_index": 152,
+              "result_sha": "c003a1c3de2bc154d9b2e55e588e9bf3d3c62fd9",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Intrinsic-Profile Access Script And Receipt",
+              "commit_gap": 1,
+              "elapsed_minutes": 1.6667
+            },
+            {
+              "prereg_index": 161,
+              "prereg_sha": "55e845501864c0b95476e05b5cbec4ce810c3b6e",
+              "prereg_date": "2026-12-27",
+              "prereg_subject": "Preregister HV-MQ-06 Programme Verification-Drift Gate",
+              "result_index": 164,
+              "result_sha": "6ab896224fcbe91b247ce00b047acf178ce366dd",
+              "result_date": "2026-12-27",
+              "result_subject": "Record Programme Verification-Drift Gate Result And Preregistered Mismatch",
+              "commit_gap": 3,
+              "elapsed_minutes": 6.95
+            }
+          ],
+          "unresolved_items": []
+        },
+        "file_rule_strict": {
+          "rule": "file_strict",
+          "paired": 19,
+          "unresolved": 3,
+          "commit_gap": {
+            "count": 19,
+            "min": 1.0,
+            "q1": 2.0,
+            "median": 2.0,
+            "q3": 2.0,
+            "max": 4.0
+          },
+          "elapsed_minutes": {
+            "count": 19,
+            "min": 0.0667,
+            "q1": 0.45,
+            "median": 0.7167,
+            "q3": 0.85835,
+            "max": 6.95
+          },
+          "elapsed_hours": {
+            "count": 19,
+            "min": 0.0011116666666666666,
+            "q1": 0.0075,
+            "median": 0.011945,
+            "q3": 0.014305833333333334,
+            "max": 0.11583333333333333
+          },
+          "elapsed_days": {
+            "count": 19,
+            "min": 4.631944444444444e-05,
+            "q1": 0.0003125,
+            "median": 0.0004977083333333333,
+            "q3": 0.0005960763888888888,
+            "max": 0.004826388888888889
+          },
+          "pairs": [
+            {
+              "prereg_index": 19,
+              "prereg_sha": "5d896e7ed6e3a8ed22a5dc47e17abe3fd46f4844",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord physical transfer tasks and nonlinear counterexample",
+              "plan_path": "research/data/mqr_58_concept_transfer_plan_20261203.json",
+              "result_index": 21,
+              "result_sha": "887c17f72c3dce87f872f1fe23c4f27aece0225e",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: archive prospective physical task errors and exact counterexamples",
+              "result_path": "research/data/mqr_58_concept_transfer_results_20261203.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.4833
+            },
+            {
+              "prereg_index": 30,
+              "prereg_sha": "32173ef0bae37a93104b40d76a344574f7d3d69d",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord equal-budget grammar escape design and cancellation cases",
+              "plan_path": "research/data/mqr_58_escape_probe_cancellation_plan_20261203.json",
+              "result_index": 32,
+              "result_sha": "cc366798f0cb08f975211fadeaff74db8977e647",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: preserve 50000 grammar escape comparisons",
+              "result_path": "research/data/mqr_58_escape_probe_cancellation_results_20261203.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 36,
+              "prereg_sha": "1a4e70cdb70bdc69414ab552a5417108d40d8b16",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord external tabulated physics benchmark and directional transfer splits",
+              "plan_path": "research/data/mqr_58_external_pressure_transfer_plan_20261203.json",
+              "result_index": 39,
+              "result_sha": "c69338e1547a788d0f788780574ca600e2812c79",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: archive external tabulation extrapolation errors and validation choices",
+              "result_path": "research/data/mqr_58_external_pressure_transfer_results_20261203.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 0.7833
+            },
+            {
+              "prereg_index": 42,
+              "prereg_sha": "c99011a7fc4615da9346334468b2c62763f0dcad",
+              "prereg_date": "2026-12-04",
+              "prereg_subject": "MQR: prerecord grouped representation transfer across external datasets",
+              "plan_path": "research/data/mqr_58_grouped_representation_plan_20261204.json",
+              "result_index": 46,
+              "result_sha": "89335275eb96a0cde15644a2e31d097ca033a69d",
+              "result_date": "2026-12-04",
+              "result_subject": "MQR: archive external group-held-out extrapolation results",
+              "result_path": "research/data/mqr_58_grouped_representation_results_20261204.json",
+              "commit_gap": 4,
+              "elapsed_minutes": 0.75
+            },
+            {
+              "prereg_index": 59,
+              "prereg_sha": "5deac8306a545bf64f45aa795d9eb9c18bdab152",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord affine timing bridge and metric ambiguity test",
+              "plan_path": "data/mqr_58_affine_bridge_plan_20261207.json",
+              "result_index": 61,
+              "result_sha": "e17ffb732a901eda03d11464de22f00e136efbec",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve affine bridge numerical checks and radial metric counterexamples",
+              "result_path": "data/mqr_58_affine_bridge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9333
+            },
+            {
+              "prereg_index": 63,
+              "prereg_sha": "947cc53ec88e5df75d3bdf38381bb280b6229a81",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord clock-gauge obstruction and uncertainty experiment",
+              "plan_path": "data/mqr_58_clock_gauge_plan_20261207.json",
+              "result_index": 65,
+              "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record clock and timestamp-noise numerical results",
+              "result_path": "data/mqr_58_clock_gauge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.6
+            },
+            {
+              "prereg_index": 67,
+              "prereg_sha": "3291cdf808f44fd430105c9535e0b709c8e926e7",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord diffusion gauge and calibrated source discrimination",
+              "plan_path": "data/mqr_58_diffusion_gauge_plan_20261207.json",
+              "result_index": 69,
+              "result_sha": "cb14ed1c1d312e160b37d2b9739e6466f1312f33",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record physical-grid convergence including failed initial tolerance",
+              "result_path": "data/mqr_58_diffusion_gauge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.7167
+            },
+            {
+              "prereg_index": 72,
+              "prereg_sha": "c0bf05974475c38e60110a2f4e1c1f5ce920e264",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord transient source recovery with explicit historical ancestry",
+              "plan_path": "data/mqr_58_transient_source_plan_20261207.json",
+              "result_index": 74,
+              "result_sha": "68e7c799c6fd1d5514557940e7099c55e0df6b17",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve quadrature and physical-grid transient transfer checks",
+              "result_path": "data/mqr_58_transient_source_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.8167
+            },
+            {
+              "prereg_index": 80,
+              "prereg_sha": "f5bcacfc5c19ba438864a4a8e01014aa68c21f34",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord maximum-entropy rival and compositional response test",
+              "plan_path": "research/data/mqr_58_maxent_joint_response_plan_20261207.json",
+              "result_index": 82,
+              "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+              "result_path": "research/data/mqr_58_maxent_joint_response_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5667
+            },
+            {
+              "prereg_index": 85,
+              "prereg_sha": "ee875acef881f4bc3311168fd75bfc93ba0380c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord conditional response calibration and leakage falsification",
+              "plan_path": "research/data/mqr_58_pair_response_calibration_plan_20261207.json",
+              "result_index": 87,
+              "result_sha": "b2d1ea0f193643727b34a255494707a669173ad7",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record finite-sample confidence sets and leakage witnesses",
+              "result_path": "research/data/mqr_58_pair_response_calibration_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9
+            },
+            {
+              "prereg_index": 89,
+              "prereg_sha": "b616b6f197fd7ef59c18e70935f65fd0960e1811",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord grouped ultrasonic calibration and URA trial",
+              "plan_path": "research/data/mqr_58_ultrasonic_calibration_plan_20261207.json",
+              "result_index": 92,
+              "result_sha": "cc1ab45fb8ff28b64bbd413d2316630651d2d3cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain observed ultrasonic calibration comparison results",
+              "result_path": "research/data/mqr_58_ultrasonic_calibration_results_20261207.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 1.9333
+            },
+            {
+              "prereg_index": 98,
+              "prereg_sha": "713c941324c25ae6752156a89b86054ab74d6843",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord moment-resolution and variance-shift identification audit",
+              "plan_path": "research/data/mqr_58_invariance_moment_resolution_plan_20261207.json",
+              "result_index": 100,
+              "result_sha": "a0975ca2c712c952e1ddc7c1918b449b28aa541d",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain moment-test simulation and exact kernel counts",
+              "result_path": "research/data/mqr_58_invariance_moment_resolution_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.8
+            },
+            {
+              "prereg_index": 102,
+              "prereg_sha": "81a45f030d2e401b1a40a722f6af7f8fa95f18c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord cross-population intervention-lift identification",
+              "plan_path": "research/data/mqr_58_population_lift_plan_20261207.json",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "result_path": "research/data/mqr_58_population_lift_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3833
+            },
+            {
+              "prereg_index": 106,
+              "prereg_sha": "4b4d7e89a094f6e3bc3304bf33763c9c26fb978d",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord coarse-graining versus causal abstraction and source audit",
+              "plan_path": "research/data/mqr_58_rg_causal_abstraction_plan_20261208.json",
+              "result_index": 108,
+              "result_sha": "1a64099b063080cc17270b2f120730e8e88f1b46",
+              "result_date": "2026-12-08",
+              "result_subject": "MQR: retain linear and spin decimation verification",
+              "result_path": "research/data/mqr_58_rg_causal_abstraction_results_20261208.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 110,
+              "prereg_sha": "c642e162c8578c36879cda29cce4118006166b57",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord targeted study-note quality repairs and numerical checks",
+              "plan_path": "research/data/mqr_58_study_quality_rg_plan_20261208.json",
+              "result_index": 112,
+              "result_sha": "38eae6d1c0a844b8a0c5e9e54cd8405408335d5c",
+              "result_date": "2026-12-08",
+              "result_subject": "MQR: retain numerical learning checks for Wilson recurrence",
+              "result_path": "research/data/mqr_58_study_quality_rg_results_20261208.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.4167
+            },
+            {
+              "prereg_index": 114,
+              "prereg_sha": "b7d7ac002fd51235906de7a9af7a2aae11ed3b81",
+              "prereg_date": "2026-12-09",
+              "prereg_subject": "MQR: prerecord Wilson functional recursion reproduction and sensitivity",
+              "plan_path": "research/data/mqr_58_wilson_fixed_point_plan_20261209.json",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "result_path": "research/data/mqr_58_wilson_fixed_point_results_20261209.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 1.35
+            },
+            {
+              "prereg_index": 121,
+              "prereg_sha": "d1e63385ec919fa5a45bdb223d2f15e3243b92ce",
+              "prereg_date": "2026-12-16",
+              "prereg_subject": "Preregister Relational Interface And Calibration Tests",
+              "plan_path": "data/mqr_58_relational_interface_plan_20261216.json",
+              "result_index": 123,
+              "result_sha": "725e5a781b9e3fc6af14e8935222a9c7069ecac5",
+              "result_date": "2026-12-16",
+              "result_subject": "Record Relational Rank And Calibration Counterexamples",
+              "result_path": "data/mqr_58_relational_interface_results_20261216.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5833
+            },
+            {
+              "prereg_index": 148,
+              "prereg_sha": "49121ab8f7cb1ade947299504cad5b4b08dd128f",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Waveform Cumulant Access Tests",
+              "plan_path": "data/mqr_58_waveform_cumulant_plan_20261225.json",
+              "result_index": 149,
+              "result_sha": "6853d92249dfc32c5b65c034fe1056687aacbf29",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Waveform Cumulant Audit Script And Receipt",
+              "result_path": "data/mqr_58_waveform_cumulant_results_20261225.json",
+              "commit_gap": 1,
+              "elapsed_minutes": 0.0667
+            },
+            {
+              "prereg_index": 161,
+              "prereg_sha": "55e845501864c0b95476e05b5cbec4ce810c3b6e",
+              "prereg_date": "2026-12-27",
+              "prereg_subject": "Preregister HV-MQ-06 Programme Verification-Drift Gate",
+              "plan_path": "data/mqr_58_hvmq06_program_drift_plan_20261226.json",
+              "result_index": 164,
+              "result_sha": "6ab896224fcbe91b247ce00b047acf178ce366dd",
+              "result_date": "2026-12-27",
+              "result_subject": "Record Programme Verification-Drift Gate Result And Preregistered Mismatch",
+              "result_path": "data/mqr_58_hvmq06_program_drift_results_20261226.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 6.95
+            }
+          ],
+          "unresolved_items": [
+            {
+              "index": 77,
+              "sha": "aaec23133bf3583587e790897d9d43953e3b0650",
+              "subject": "MQR: prerecord historical comparison of interfield theories and disciplinary legitimation",
+              "plan_path": "data/mqr_58_disciplinary_genesis_history_plan_20261207.json"
+            },
+            {
+              "index": 94,
+              "sha": "99415e6d0a5da80968b42f527474ceb1fa698b01",
+              "subject": "MQR: prerecord target-relative invariance counterexamples after source study",
+              "plan_path": "research/data/mqr_58_invariance_target_plan_20261207.json"
+            },
+            {
+              "index": 151,
+              "sha": "382e54fcd12e0f7eebbd504d41fc65de23b98d97",
+              "subject": "Preregister Intrinsic-Profile Non-Identifiability Tests",
+              "plan_path": "data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json"
+            }
+          ]
+        },
+        "file_rule_relaxed": {
+          "rule": "file_relaxed",
+          "paired": 21,
+          "unresolved": 1,
+          "commit_gap": {
+            "count": 21,
+            "min": 1.0,
+            "q1": 2.0,
+            "median": 2.0,
+            "q3": 2.0,
+            "max": 4.0
+          },
+          "elapsed_minutes": {
+            "count": 21,
+            "min": 0.0667,
+            "q1": 0.4167,
+            "median": 0.7167,
+            "q3": 0.9,
+            "max": 6.95
+          },
+          "elapsed_hours": {
+            "count": 21,
+            "min": 0.0011116666666666666,
+            "q1": 0.006945000000000001,
+            "median": 0.011945,
+            "q3": 0.015000000000000001,
+            "max": 0.11583333333333333
+          },
+          "elapsed_days": {
+            "count": 21,
+            "min": 4.631944444444444e-05,
+            "q1": 0.00028937500000000003,
+            "median": 0.0004977083333333333,
+            "q3": 0.000625,
+            "max": 0.004826388888888889
+          },
+          "pairs": [
+            {
+              "prereg_index": 19,
+              "prereg_sha": "5d896e7ed6e3a8ed22a5dc47e17abe3fd46f4844",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord physical transfer tasks and nonlinear counterexample",
+              "plan_path": "research/data/mqr_58_concept_transfer_plan_20261203.json",
+              "result_index": 21,
+              "result_sha": "887c17f72c3dce87f872f1fe23c4f27aece0225e",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: archive prospective physical task errors and exact counterexamples",
+              "result_path": "research/data/mqr_58_concept_transfer_results_20261203.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.4833
+            },
+            {
+              "prereg_index": 30,
+              "prereg_sha": "32173ef0bae37a93104b40d76a344574f7d3d69d",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord equal-budget grammar escape design and cancellation cases",
+              "plan_path": "research/data/mqr_58_escape_probe_cancellation_plan_20261203.json",
+              "result_index": 32,
+              "result_sha": "cc366798f0cb08f975211fadeaff74db8977e647",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: preserve 50000 grammar escape comparisons",
+              "result_path": "research/data/mqr_58_escape_probe_cancellation_results_20261203.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 36,
+              "prereg_sha": "1a4e70cdb70bdc69414ab552a5417108d40d8b16",
+              "prereg_date": "2026-12-03",
+              "prereg_subject": "MQR: prerecord external tabulated physics benchmark and directional transfer splits",
+              "plan_path": "research/data/mqr_58_external_pressure_transfer_plan_20261203.json",
+              "result_index": 39,
+              "result_sha": "c69338e1547a788d0f788780574ca600e2812c79",
+              "result_date": "2026-12-03",
+              "result_subject": "MQR: archive external tabulation extrapolation errors and validation choices",
+              "result_path": "research/data/mqr_58_external_pressure_transfer_results_20261203.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 0.7833
+            },
+            {
+              "prereg_index": 42,
+              "prereg_sha": "c99011a7fc4615da9346334468b2c62763f0dcad",
+              "prereg_date": "2026-12-04",
+              "prereg_subject": "MQR: prerecord grouped representation transfer across external datasets",
+              "plan_path": "research/data/mqr_58_grouped_representation_plan_20261204.json",
+              "result_index": 46,
+              "result_sha": "89335275eb96a0cde15644a2e31d097ca033a69d",
+              "result_date": "2026-12-04",
+              "result_subject": "MQR: archive external group-held-out extrapolation results",
+              "result_path": "research/data/mqr_58_grouped_representation_results_20261204.json",
+              "commit_gap": 4,
+              "elapsed_minutes": 0.75
+            },
+            {
+              "prereg_index": 59,
+              "prereg_sha": "5deac8306a545bf64f45aa795d9eb9c18bdab152",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord affine timing bridge and metric ambiguity test",
+              "plan_path": "data/mqr_58_affine_bridge_plan_20261207.json",
+              "result_index": 61,
+              "result_sha": "e17ffb732a901eda03d11464de22f00e136efbec",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve affine bridge numerical checks and radial metric counterexamples",
+              "result_path": "data/mqr_58_affine_bridge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9333
+            },
+            {
+              "prereg_index": 63,
+              "prereg_sha": "947cc53ec88e5df75d3bdf38381bb280b6229a81",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord clock-gauge obstruction and uncertainty experiment",
+              "plan_path": "data/mqr_58_clock_gauge_plan_20261207.json",
+              "result_index": 65,
+              "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record clock and timestamp-noise numerical results",
+              "result_path": "data/mqr_58_clock_gauge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.6
+            },
+            {
+              "prereg_index": 67,
+              "prereg_sha": "3291cdf808f44fd430105c9535e0b709c8e926e7",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord diffusion gauge and calibrated source discrimination",
+              "plan_path": "data/mqr_58_diffusion_gauge_plan_20261207.json",
+              "result_index": 69,
+              "result_sha": "cb14ed1c1d312e160b37d2b9739e6466f1312f33",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record physical-grid convergence including failed initial tolerance",
+              "result_path": "data/mqr_58_diffusion_gauge_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.7167
+            },
+            {
+              "prereg_index": 72,
+              "prereg_sha": "c0bf05974475c38e60110a2f4e1c1f5ce920e264",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord transient source recovery with explicit historical ancestry",
+              "plan_path": "data/mqr_58_transient_source_plan_20261207.json",
+              "result_index": 74,
+              "result_sha": "68e7c799c6fd1d5514557940e7099c55e0df6b17",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve quadrature and physical-grid transient transfer checks",
+              "result_path": "data/mqr_58_transient_source_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.8167
+            },
+            {
+              "prereg_index": 80,
+              "prereg_sha": "f5bcacfc5c19ba438864a4a8e01014aa68c21f34",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord maximum-entropy rival and compositional response test",
+              "plan_path": "research/data/mqr_58_maxent_joint_response_plan_20261207.json",
+              "result_index": 82,
+              "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+              "result_path": "research/data/mqr_58_maxent_joint_response_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5667
+            },
+            {
+              "prereg_index": 85,
+              "prereg_sha": "ee875acef881f4bc3311168fd75bfc93ba0380c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord conditional response calibration and leakage falsification",
+              "plan_path": "research/data/mqr_58_pair_response_calibration_plan_20261207.json",
+              "result_index": 87,
+              "result_sha": "b2d1ea0f193643727b34a255494707a669173ad7",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record finite-sample confidence sets and leakage witnesses",
+              "result_path": "research/data/mqr_58_pair_response_calibration_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.9
+            },
+            {
+              "prereg_index": 89,
+              "prereg_sha": "b616b6f197fd7ef59c18e70935f65fd0960e1811",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord grouped ultrasonic calibration and URA trial",
+              "plan_path": "research/data/mqr_58_ultrasonic_calibration_plan_20261207.json",
+              "result_index": 92,
+              "result_sha": "cc1ab45fb8ff28b64bbd413d2316630651d2d3cd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain observed ultrasonic calibration comparison results",
+              "result_path": "research/data/mqr_58_ultrasonic_calibration_results_20261207.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 1.9333
+            },
+            {
+              "prereg_index": 94,
+              "prereg_sha": "99415e6d0a5da80968b42f527474ceb1fa698b01",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord target-relative invariance counterexamples after source study",
+              "plan_path": "research/data/mqr_58_invariance_target_plan_20261207.json",
+              "result_index": 96,
+              "result_sha": "6b1ea3c1d6a50d9df41cc27acb7f4bdec16cf9ab",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: preserve population invariance and empty-family counterexamples",
+              "result_path": "research/data/mqr_58_invariant_target_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 98,
+              "prereg_sha": "713c941324c25ae6752156a89b86054ab74d6843",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord moment-resolution and variance-shift identification audit",
+              "plan_path": "research/data/mqr_58_invariance_moment_resolution_plan_20261207.json",
+              "result_index": 100,
+              "result_sha": "a0975ca2c712c952e1ddc7c1918b449b28aa541d",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: retain moment-test simulation and exact kernel counts",
+              "result_path": "research/data/mqr_58_invariance_moment_resolution_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.8
+            },
+            {
+              "prereg_index": 102,
+              "prereg_sha": "81a45f030d2e401b1a40a722f6af7f8fa95f18c5",
+              "prereg_date": "2026-12-07",
+              "prereg_subject": "MQR: prerecord cross-population intervention-lift identification",
+              "plan_path": "research/data/mqr_58_population_lift_plan_20261207.json",
+              "result_index": 104,
+              "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+              "result_date": "2026-12-07",
+              "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+              "result_path": "research/data/mqr_58_population_lift_results_20261207.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3833
+            },
+            {
+              "prereg_index": 106,
+              "prereg_sha": "4b4d7e89a094f6e3bc3304bf33763c9c26fb978d",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord coarse-graining versus causal abstraction and source audit",
+              "plan_path": "research/data/mqr_58_rg_causal_abstraction_plan_20261208.json",
+              "result_index": 108,
+              "result_sha": "1a64099b063080cc17270b2f120730e8e88f1b46",
+              "result_date": "2026-12-08",
+              "result_subject": "MQR: retain linear and spin decimation verification",
+              "result_path": "research/data/mqr_58_rg_causal_abstraction_results_20261208.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.3333
+            },
+            {
+              "prereg_index": 110,
+              "prereg_sha": "c642e162c8578c36879cda29cce4118006166b57",
+              "prereg_date": "2026-12-08",
+              "prereg_subject": "MQR: prerecord targeted study-note quality repairs and numerical checks",
+              "plan_path": "research/data/mqr_58_study_quality_rg_plan_20261208.json",
+              "result_index": 112,
+              "result_sha": "38eae6d1c0a844b8a0c5e9e54cd8405408335d5c",
+              "result_date": "2026-12-08",
+              "result_subject": "MQR: retain numerical learning checks for Wilson recurrence",
+              "result_path": "research/data/mqr_58_study_quality_rg_results_20261208.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.4167
+            },
+            {
+              "prereg_index": 114,
+              "prereg_sha": "b7d7ac002fd51235906de7a9af7a2aae11ed3b81",
+              "prereg_date": "2026-12-09",
+              "prereg_subject": "MQR: prerecord Wilson functional recursion reproduction and sensitivity",
+              "plan_path": "research/data/mqr_58_wilson_fixed_point_plan_20261209.json",
+              "result_index": 116,
+              "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+              "result_date": "2026-12-09",
+              "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+              "result_path": "research/data/mqr_58_wilson_fixed_point_results_20261209.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 1.35
+            },
+            {
+              "prereg_index": 121,
+              "prereg_sha": "d1e63385ec919fa5a45bdb223d2f15e3243b92ce",
+              "prereg_date": "2026-12-16",
+              "prereg_subject": "Preregister Relational Interface And Calibration Tests",
+              "plan_path": "data/mqr_58_relational_interface_plan_20261216.json",
+              "result_index": 123,
+              "result_sha": "725e5a781b9e3fc6af14e8935222a9c7069ecac5",
+              "result_date": "2026-12-16",
+              "result_subject": "Record Relational Rank And Calibration Counterexamples",
+              "result_path": "data/mqr_58_relational_interface_results_20261216.json",
+              "commit_gap": 2,
+              "elapsed_minutes": 0.5833
+            },
+            {
+              "prereg_index": 148,
+              "prereg_sha": "49121ab8f7cb1ade947299504cad5b4b08dd128f",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Waveform Cumulant Access Tests",
+              "plan_path": "data/mqr_58_waveform_cumulant_plan_20261225.json",
+              "result_index": 149,
+              "result_sha": "6853d92249dfc32c5b65c034fe1056687aacbf29",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Waveform Cumulant Audit Script And Receipt",
+              "result_path": "data/mqr_58_waveform_cumulant_results_20261225.json",
+              "commit_gap": 1,
+              "elapsed_minutes": 0.0667
+            },
+            {
+              "prereg_index": 151,
+              "prereg_sha": "382e54fcd12e0f7eebbd504d41fc65de23b98d97",
+              "prereg_date": "2026-12-25",
+              "prereg_subject": "Preregister Intrinsic-Profile Non-Identifiability Tests",
+              "plan_path": "data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json",
+              "result_index": 152,
+              "result_sha": "c003a1c3de2bc154d9b2e55e588e9bf3d3c62fd9",
+              "result_date": "2026-12-25",
+              "result_subject": "Add Intrinsic-Profile Access Script And Receipt",
+              "result_path": "data/mqr_58_intrinsic_profile_results_20261225.json",
+              "commit_gap": 1,
+              "elapsed_minutes": 1.6667
+            },
+            {
+              "prereg_index": 161,
+              "prereg_sha": "55e845501864c0b95476e05b5cbec4ce810c3b6e",
+              "prereg_date": "2026-12-27",
+              "prereg_subject": "Preregister HV-MQ-06 Programme Verification-Drift Gate",
+              "plan_path": "data/mqr_58_hvmq06_program_drift_plan_20261226.json",
+              "result_index": 164,
+              "result_sha": "6ab896224fcbe91b247ce00b047acf178ce366dd",
+              "result_date": "2026-12-27",
+              "result_subject": "Record Programme Verification-Drift Gate Result And Preregistered Mismatch",
+              "result_path": "data/mqr_58_hvmq06_program_drift_results_20261226.json",
+              "commit_gap": 3,
+              "elapsed_minutes": 6.95
+            }
+          ],
+          "unresolved_items": [
+            {
+              "index": 77,
+              "sha": "aaec23133bf3583587e790897d9d43953e3b0650",
+              "subject": "MQR: prerecord historical comparison of interfield theories and disciplinary legitimation",
+              "plan_path": "data/mqr_58_disciplinary_genesis_history_plan_20261207.json"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "verification": {
+    "status": "MISMATCH",
+    "matched": 4,
+    "total": 6,
+    "results": [
+      {
+        "id": "E1",
+        "claim": "The frozen 5.8 window extended to the current head 10086e53 holds exactly 169 commits (161 baseline + 8 extension) and still returns status VERIFICATION-DRIFT (the baseline run of 28 is the window maximum).",
+        "check": "full_window_state",
+        "expected": {
+          "commits": 169,
+          "status": "VERIFICATION-DRIFT"
+        },
+        "observed": {
+          "commits": 169,
+          "status": "VERIFICATION-DRIFT"
+        },
+        "matched": true
+      },
+      {
+        "id": "E2",
+        "claim": "The 8-commit extension after 34cc90b is a short mixed round (prereg, gate, controls, receipt, document, test, two docs commits) and does not itself reach the K=6 threshold: it holds 8 commits and its status is CLEAR.",
+        "check": "extension_window_state",
+        "expected": {
+          "commits": 8,
+          "status": "CLEAR"
+        },
+        "observed": {
+          "commits": 8,
+          "status": "CLEAR"
+        },
+        "matched": true
+      },
+      {
+        "id": "E3",
+        "claim": "The commit-stream dominance of VERIFICATION_STEP is also present in the note bodies: with the frozen classifier applied to the bodies of the 31 baseline research/mqr_58_*.md notes, the VERIFICATION_STEP share is at least 0.60. If the drift were a subject-line artifact, note bodies would not be dominated by verification vocabulary.",
+        "check": "baseline_body_verification_share_ge",
+        "expected": 0.6,
+        "observed": 0.7741935483870968,
+        "matched": true
+      },
+      {
+        "id": "E4",
+        "claim": "A one-line H1 title carries the same frozen-class label as its note body in a majority-plus of the 31 baseline notes: exact 3-class title-body agreement rate at least 0.60. If agreement is below this, the title/subject label cannot be read as representing the document body.",
+        "check": "baseline_title_body_agreement_ge",
+        "expected": 0.6,
+        "observed": 0.5483870967741935,
+        "matched": false
+      },
+      {
+        "id": "E5",
+        "claim": "The residue returns quickly in commit count: under the marker rule on the full window, the median commit gap from a preregistration commit to its paired result commit is at most 3 commits (one three-beat verification cycle).",
+        "check": "full_marker_commit_gap_median_le",
+        "expected": 3,
+        "observed": 3.0,
+        "matched": true
+      },
+      {
+        "id": "E6",
+        "claim": "The residue returns quickly in time without exception: under the marker rule on the full window, the longest elapsed time between a preregistration commit and its paired result commit is under 24 hours (1440 minutes).",
+        "check": "full_marker_elapsed_max_minutes_lt",
+        "expected": 1440,
+        "observed": 2513.6167,
+        "matched": false
+      }
+    ]
+  }
+}
