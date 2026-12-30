@@ -22,6 +22,7 @@ MQR is a long-horizon history-and-philosophy-of-science programme on measurement
 - Lazy-senior reuse first: prefer existing repo code, the standard library and an already-installed dependency before writing a new helper, wrapper or abstraction. Delete unused helpers instead of keeping them "for later". No speculative frameworks or config layers.
 - Keep it safe: boundary validation, error handling, security boundaries and small tests stay mandatory; "lazy" never means skipping checks.
 - Native speed only where measured: rewrite a path in Rust (or another native language) only when profiling shows it is the hot path, and record the measured before/after numbers in the receipt. No full rewrite by language taste.
+- Hot-path kernel: `crates/mqr-kernels` (std-only `cdylib`, Simpson accumulator for the 5.8 pulsar-kernel quadrature) is loaded by `language/real/experiments/mqr_kernels.py`; `MQR_KERNELS=0` returns to the pure-Python loop (parity and numbers: `research/mqr_58_hot_path_kernel_receipt_20261231.md`).
 
 ## Scope and upkeep (owner, 2026-12-25)
 
