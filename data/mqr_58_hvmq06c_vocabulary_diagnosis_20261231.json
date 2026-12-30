@@ -1,0 +1,937 @@
+{
+  "tool": "hvmq06c_vocabulary_diagnosis",
+  "version": "1.0.0",
+  "mode": "diagnostic",
+  "ref": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+  "documents": 31,
+  "sections": 198,
+  "vocabulary": {
+    "origin_markers": 33,
+    "verification_markers": 65,
+    "origin_open_regex": "\\bopen [a-z -]{0,20}5\\.[4-8]\\b",
+    "origin_open_regex_sections": 0
+  },
+  "prereg_thresholds": {
+    "E1_neutral_share_ge": 0.25,
+    "E4_interpretation_origin_share_ge": 0.2
+  },
+  "rules": {
+    "frozen": {
+      "classes": {
+        "ORIGIN_RETURN": 8,
+        "VERIFICATION_STEP": 181,
+        "NEUTRAL": 9
+      },
+      "neutral_share": 0.045455,
+      "header_origin_share": 0.064516,
+      "receipt_origin_share": 0.0,
+      "receipt_verification_share": 1.0,
+      "interpretation_origin_share": 0.0625,
+      "interpretation_sections": 32,
+      "by_type": {
+        "header": {
+          "ORIGIN_RETURN": 2,
+          "VERIFICATION_STEP": 22,
+          "NEUTRAL": 7
+        },
+        "question": {
+          "ORIGIN_RETURN": 0,
+          "VERIFICATION_STEP": 12,
+          "NEUTRAL": 0
+        },
+        "receipt": {
+          "ORIGIN_RETURN": 0,
+          "VERIFICATION_STEP": 26,
+          "NEUTRAL": 0
+        },
+        "interpretation": {
+          "ORIGIN_RETURN": 2,
+          "VERIFICATION_STEP": 30,
+          "NEUTRAL": 0
+        },
+        "other": {
+          "ORIGIN_RETURN": 4,
+          "VERIFICATION_STEP": 91,
+          "NEUTRAL": 2
+        }
+      },
+      "meets_E1": false,
+      "meets_E4": false
+    },
+    "start_boundary": {
+      "classes": {
+        "ORIGIN_RETURN": 8,
+        "VERIFICATION_STEP": 179,
+        "NEUTRAL": 11
+      },
+      "neutral_share": 0.055556,
+      "header_origin_share": 0.064516,
+      "receipt_origin_share": 0.0,
+      "receipt_verification_share": 1.0,
+      "interpretation_origin_share": 0.0625,
+      "interpretation_sections": 32,
+      "by_type": {
+        "header": {
+          "ORIGIN_RETURN": 2,
+          "VERIFICATION_STEP": 22,
+          "NEUTRAL": 7
+        },
+        "question": {
+          "ORIGIN_RETURN": 0,
+          "VERIFICATION_STEP": 12,
+          "NEUTRAL": 0
+        },
+        "receipt": {
+          "ORIGIN_RETURN": 0,
+          "VERIFICATION_STEP": 26,
+          "NEUTRAL": 0
+        },
+        "interpretation": {
+          "ORIGIN_RETURN": 2,
+          "VERIFICATION_STEP": 30,
+          "NEUTRAL": 0
+        },
+        "other": {
+          "ORIGIN_RETURN": 4,
+          "VERIFICATION_STEP": 89,
+          "NEUTRAL": 4
+        }
+      },
+      "meets_E1": false,
+      "meets_E4": false
+    },
+    "whole_word": {
+      "classes": {
+        "ORIGIN_RETURN": 7,
+        "VERIFICATION_STEP": 174,
+        "NEUTRAL": 17
+      },
+      "neutral_share": 0.085859,
+      "header_origin_share": 0.064516,
+      "receipt_origin_share": 0.0,
+      "receipt_verification_share": 0.961538,
+      "interpretation_origin_share": 0.0625,
+      "interpretation_sections": 32,
+      "by_type": {
+        "header": {
+          "ORIGIN_RETURN": 2,
+          "VERIFICATION_STEP": 20,
+          "NEUTRAL": 9
+        },
+        "question": {
+          "ORIGIN_RETURN": 0,
+          "VERIFICATION_STEP": 11,
+          "NEUTRAL": 1
+        },
+        "receipt": {
+          "ORIGIN_RETURN": 0,
+          "VERIFICATION_STEP": 25,
+          "NEUTRAL": 1
+        },
+        "interpretation": {
+          "ORIGIN_RETURN": 2,
+          "VERIFICATION_STEP": 30,
+          "NEUTRAL": 0
+        },
+        "other": {
+          "ORIGIN_RETURN": 3,
+          "VERIFICATION_STEP": 88,
+          "NEUTRAL": 6
+        }
+      },
+      "meets_E1": false,
+      "meets_E4": false
+    }
+  },
+  "verification_marker_sections": {
+    "preregister": {
+      "frozen": 2,
+      "start_boundary": 2,
+      "whole_word": 0,
+      "substring_only": 0
+    },
+    "prerecord": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "substring_only": 0
+    },
+    "precommit": {
+      "frozen": 4,
+      "start_boundary": 4,
+      "whole_word": 3,
+      "substring_only": 0
+    },
+    "preseal": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "substring_only": 0
+    },
+    "freeze": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "substring_only": 0
+    },
+    "frozen": {
+      "frozen": 2,
+      "start_boundary": 2,
+      "whole_word": 2,
+      "substring_only": 0
+    },
+    "implement": {
+      "frozen": 11,
+      "start_boundary": 11,
+      "whole_word": 2,
+      "substring_only": 0
+    },
+    "script": {
+      "frozen": 47,
+      "start_boundary": 6,
+      "whole_word": 4,
+      "substring_only": 41
+    },
+    "numerical": {
+      "frozen": 24,
+      "start_boundary": 24,
+      "whole_word": 21,
+      "substring_only": 0
+    },
+    "simulation": {
+      "frozen": 7,
+      "start_boundary": 7,
+      "whole_word": 5,
+      "substring_only": 0
+    },
+    "simulate": {
+      "frozen": 2,
+      "start_boundary": 2,
+      "whole_word": 0,
+      "substring_only": 0
+    },
+    "compute": {
+      "frozen": 7,
+      "start_boundary": 4,
+      "whole_word": 1,
+      "substring_only": 3
+    },
+    "solver": {
+      "frozen": 2,
+      "start_boundary": 2,
+      "whole_word": 2,
+      "substring_only": 0
+    },
+    "verify": {
+      "frozen": 2,
+      "start_boundary": 2,
+      "whole_word": 2,
+      "substring_only": 0
+    },
+    " test": {
+      "frozen": 43,
+      "start_boundary": 44,
+      "whole_word": 25,
+      "substring_only": -1
+    },
+    "tests": {
+      "frozen": 14,
+      "start_boundary": 14,
+      "whole_word": 14,
+      "substring_only": 0
+    },
+    "testing": {
+      "frozen": 5,
+      "start_boundary": 5,
+      "whole_word": 5,
+      "substring_only": 0
+    },
+    "receipt": {
+      "frozen": 7,
+      "start_boundary": 7,
+      "whole_word": 6,
+      "substring_only": 0
+    },
+    "result": {
+      "frozen": 57,
+      "start_boundary": 57,
+      "whole_word": 21,
+      "substring_only": 0
+    },
+    "exact": {
+      "frozen": 72,
+      "start_boundary": 72,
+      "whole_word": 60,
+      "substring_only": 0
+    },
+    "counterexample": {
+      "frozen": 20,
+      "start_boundary": 20,
+      "whole_word": 15,
+      "substring_only": 0
+    },
+    "witness": {
+      "frozen": 23,
+      "start_boundary": 23,
+      "whole_word": 20,
+      "substring_only": 0
+    },
+    "tolerance": {
+      "frozen": 10,
+      "start_boundary": 10,
+      "whole_word": 9,
+      "substring_only": 0
+    },
+    "check": {
+      "frozen": 50,
+      "start_boundary": 48,
+      "whole_word": 17,
+      "substring_only": 2
+    },
+    "calibration": {
+      "frozen": 42,
+      "start_boundary": 41,
+      "whole_word": 38,
+      "substring_only": 1
+    },
+    "calibrated": {
+      "frozen": 13,
+      "start_boundary": 13,
+      "whole_word": 13,
+      "substring_only": 0
+    },
+    "identifiab": {
+      "frozen": 13,
+      "start_boundary": 9,
+      "whole_word": 0,
+      "substring_only": 4
+    },
+    "identification": {
+      "frozen": 20,
+      "start_boundary": 20,
+      "whole_word": 20,
+      "substring_only": 0
+    },
+    "bounded": {
+      "frozen": 27,
+      "start_boundary": 24,
+      "whole_word": 24,
+      "substring_only": 3
+    },
+    "finite": {
+      "frozen": 49,
+      "start_boundary": 45,
+      "whole_word": 44,
+      "substring_only": 4
+    },
+    "closure": {
+      "frozen": 7,
+      "start_boundary": 6,
+      "whole_word": 6,
+      "substring_only": 1
+    },
+    "court": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "substring_only": 0
+    },
+    "retain": {
+      "frozen": 27,
+      "start_boundary": 27,
+      "whole_word": 15,
+      "substring_only": 0
+    },
+    "derive": {
+      "frozen": 3,
+      "start_boundary": 3,
+      "whole_word": 3,
+      "substring_only": 0
+    },
+    "prove": {
+      "frozen": 18,
+      "start_boundary": 12,
+      "whole_word": 1,
+      "substring_only": 6
+    },
+    "proof": {
+      "frozen": 33,
+      "start_boundary": 33,
+      "whole_word": 31,
+      "substring_only": 0
+    },
+    "correct": {
+      "frozen": 25,
+      "start_boundary": 25,
+      "whole_word": 3,
+      "substring_only": 0
+    },
+    "kernel": {
+      "frozen": 24,
+      "start_boundary": 24,
+      "whole_word": 21,
+      "substring_only": 0
+    },
+    "cumulant": {
+      "frozen": 24,
+      "start_boundary": 24,
+      "whole_word": 14,
+      "substring_only": 0
+    },
+    "pulsar": {
+      "frozen": 6,
+      "start_boundary": 6,
+      "whole_word": 6,
+      "substring_only": 0
+    },
+    "dataset": {
+      "frozen": 9,
+      "start_boundary": 9,
+      "whole_word": 6,
+      "substring_only": 0
+    },
+    "benchmark": {
+      "frozen": 10,
+      "start_boundary": 10,
+      "whole_word": 8,
+      "substring_only": 0
+    },
+    "probe": {
+      "frozen": 5,
+      "start_boundary": 5,
+      "whole_word": 4,
+      "substring_only": 0
+    },
+    "sample": {
+      "frozen": 18,
+      "start_boundary": 18,
+      "whole_word": 11,
+      "substring_only": 0
+    },
+    "reproduc": {
+      "frozen": 28,
+      "start_boundary": 28,
+      "whole_word": 0,
+      "substring_only": 0
+    },
+    "replay": {
+      "frozen": 2,
+      "start_boundary": 2,
+      "whole_word": 2,
+      "substring_only": 0
+    },
+    "estimator": {
+      "frozen": 5,
+      "start_boundary": 5,
+      "whole_word": 5,
+      "substring_only": 0
+    },
+    "invariance": {
+      "frozen": 11,
+      "start_boundary": 11,
+      "whole_word": 8,
+      "substring_only": 0
+    },
+    "invariant": {
+      "frozen": 15,
+      "start_boundary": 15,
+      "whole_word": 14,
+      "substring_only": 0
+    },
+    "sensitivity": {
+      "frozen": 5,
+      "start_boundary": 5,
+      "whole_word": 5,
+      "substring_only": 0
+    },
+    "residual": {
+      "frozen": 14,
+      "start_boundary": 14,
+      "whole_word": 13,
+      "substring_only": 0
+    },
+    "interval": {
+      "frozen": 19,
+      "start_boundary": 17,
+      "whole_word": 12,
+      "substring_only": 2
+    },
+    "bounds": {
+      "frozen": 4,
+      "start_boundary": 4,
+      "whole_word": 4,
+      "substring_only": 0
+    },
+    "limit": {
+      "frozen": 18,
+      "start_boundary": 17,
+      "whole_word": 3,
+      "substring_only": 1
+    },
+    "identify": {
+      "frozen": 19,
+      "start_boundary": 19,
+      "whole_word": 17,
+      "substring_only": 0
+    },
+    "identified": {
+      "frozen": 10,
+      "start_boundary": 9,
+      "whole_word": 9,
+      "substring_only": 1
+    },
+    "statistic": {
+      "frozen": 11,
+      "start_boundary": 11,
+      "whole_word": 1,
+      "substring_only": 0
+    },
+    "measurement": {
+      "frozen": 43,
+      "start_boundary": 43,
+      "whole_word": 33,
+      "substring_only": 0
+    },
+    "measure": {
+      "frozen": 51,
+      "start_boundary": 51,
+      "whole_word": 5,
+      "substring_only": 0
+    },
+    "noise": {
+      "frozen": 26,
+      "start_boundary": 26,
+      "whole_word": 23,
+      "substring_only": 0
+    },
+    "moment": {
+      "frozen": 27,
+      "start_boundary": 27,
+      "whole_word": 16,
+      "substring_only": 0
+    },
+    "quadrature": {
+      "frozen": 11,
+      "start_boundary": 11,
+      "whole_word": 11,
+      "substring_only": 0
+    },
+    "resolved": {
+      "frozen": 13,
+      "start_boundary": 4,
+      "whole_word": 4,
+      "substring_only": 9
+    },
+    "reversal": {
+      "frozen": 5,
+      "start_boundary": 5,
+      "whole_word": 5,
+      "substring_only": 0
+    },
+    "contrast": {
+      "frozen": 23,
+      "start_boundary": 23,
+      "whole_word": 20,
+      "substring_only": 0
+    }
+  },
+  "origin_marker_sections": {
+    "founding question": {
+      "frozen": 1,
+      "start_boundary": 1,
+      "whole_word": 1,
+      "types": {
+        "header": 1,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "founding ambition": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "founding research portfolio": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "founding agenda": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "founding critique": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "founder-question": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "founder model": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "founder concept-genesis": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "intellectual essentials": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "research intent": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "user intents": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "macro inquiry": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "alternative science": {
+      "frozen": 3,
+      "start_boundary": 3,
+      "whole_word": 1,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 1,
+        "other": 2
+      }
+    },
+    "alternative-science": {
+      "frozen": 2,
+      "start_boundary": 2,
+      "whole_word": 2,
+      "types": {
+        "header": 1,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 1,
+        "other": 0
+      }
+    },
+    "open horizon": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "open-horizon": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "inquiry horizon": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "architecture of possible": {
+      "frozen": 1,
+      "start_boundary": 1,
+      "whole_word": 1,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 1
+      }
+    },
+    "paradigms of paradigms": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "birth of sciences": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "different sciences": {
+      "frozen": 1,
+      "start_boundary": 1,
+      "whole_word": 1,
+      "types": {
+        "header": 1,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "cross-level": {
+      "frozen": 2,
+      "start_boundary": 2,
+      "whole_word": 2,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 1,
+        "other": 1
+      }
+    },
+    "unity of laws": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "anti-drift": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "origin and drift": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "research portfolio": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "seven open scientific questions": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "official origin constitution": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "founding hwpx": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "recover origin questions": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "restore origin-facing": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "restore mqr founding question": {
+      "frozen": 0,
+      "start_boundary": 0,
+      "whole_word": 0,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 0
+      }
+    },
+    "meta-paradigm": {
+      "frozen": 1,
+      "start_boundary": 1,
+      "whole_word": 1,
+      "types": {
+        "header": 0,
+        "question": 0,
+        "receipt": 0,
+        "interpretation": 0,
+        "other": 1
+      }
+    }
+  },
+  "note": "diagnostic only; the frozen classifier, vocabulary, prereg and receipt are unchanged"
+}
