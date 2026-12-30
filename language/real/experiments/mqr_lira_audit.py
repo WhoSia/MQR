@@ -118,7 +118,10 @@ def self_test() -> dict:
     b = Assessment("same-target", (D("0.8"),)*5, D("0.25"), D("0.70"), ("R67",),
                    {**g, "primary_source_read": "R67"})
     assert b.priority() == D("0.75")
-    assert b.record()["delta"] == "0.05"
+    # Decimal subtraction keeps the operand scale (0.7500 - 0.70 = 0.0500), so the
+    # recorded delta is compared by value, not by its trailing-zero string.
+    delta = b.record()["delta"]
+    assert delta is not None and D(delta) == D("0.05")
     assert b.recommendation() == "CONDITIONAL_PILOT"
     all_pass = Assessment("external-passed-synthetic", (D(1),)*5, D(0), None, (),
                           {k: "synthetic-id-"+k for k in RELEASE_GATES})
