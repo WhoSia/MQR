@@ -1,0 +1,16 @@
+[package]
+name = "mqr-kernels"
+version = "0.1.0"
+edition = "2021"
+description = "Std-only hot-path kernels for the MQR 5.8 composite-Simpson quadrature loops (language/real/experiments/*_v58.py)."
+publish = false
+
+[lib]
+name = "mqr_kernels"
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
