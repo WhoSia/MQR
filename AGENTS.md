@@ -40,6 +40,11 @@ Shared by every AI working here (GPT and Claude). Chat memory does not carry ove
 - When finishing: if a result, counterexample, correction or method would change another project's next step, append a telegram (`RT-YYYYMMDD-NNN`, following the rules on that page) and add its line to the open list. Otherwise send no telegram: if a study note or result touches another project without changing its next step, set 「연결 대기」 to that project on the study note with a one-line 「연결 메모」. Never leave a cross-project link only in a chat report.
 - Without Notion access, write "Inbox unchecked" in the report.
 
+## Shared cross-agent harness pointers (`WhoSia/dispatch-hub@f739865`, checked 2026-12-30)
+- Task routing, commit identity and gate rules shared across the labs live in `WhoSia/dispatch-hub` `AGENTS.md` and `rules/HARNESS_INDEX.json` (sha256 `933bbff2723582794c01beba145f1135632d699b41fd15e7db4f6cf3351f6c9b` at `f739865b399d4c2b675cab259c9de5660880fc14`); read only the rule slice the index names for the task type.
+- The Agent-Agnostic Harness rules (`KNOWLEDGE_LOOP_V1`, `SLOP_GATE_PARITY_V1`, `ARCHIVE_BEFORE_RETIRE_V1`, `DESIGN_ANTI_BUSY_V1`, `SHORTS_SEASON_3EP_V1`, `PAPER_STUDY_NOTE_V1`, `CSAT_DIGITIZATION_PIPELINE_V1`) declare `pickle_only: false` with `agent_compatibility` over claude, codex, gpt, gemini, local_ollama, human and pickle; the zero-token knowledge loop is `node tools/knowledge_query.mjs --lab MQR` and `--ledger` (Node >= 20, stdlib only).
+- These pointers do not override this repository's contract (`AGENTS.md` working rules, `doctrine/CURRENT.md` pointer table, 5.8 constitution); where a shared harness rule conflicts with MQR's contract, this repository's contract prevails.
+
 ## Anti-Drift & Lean Context (H33)
 - Pin at start (immutable across compactions): write 3–5 lines once — `GOAL` (exact user outcome), `KEEP/BAN` (hard constraints & exact IDs/terms), `VERIFY` (done criteria) — never paraphrase from summary memory; re-read the pinned block after any compaction/long gap.
 - Log short, pointer-first: ≤1 line per step (`fact + ID/path/commit/hash + delta`); no prose recaps, pasted outputs, or stacked history (details live in Git/Drive/receipt).
