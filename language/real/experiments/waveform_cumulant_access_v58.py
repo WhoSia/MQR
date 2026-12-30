@@ -22,6 +22,13 @@ from fractions import Fraction as Q
 import json
 import math
 import sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+
+from mqr_kernels import simpson_accumulate  # noqa: E402  (stdlib ctypes loader, crates/mqr-kernels)
 
 NU1 = Q(161, 2)   # 80.5 MHz
 NU2 = Q(163, 2)   # 81.5 MHz
@@ -217,18 +224,13 @@ def kernel_cumulants():
                 "central4": central4, "kappa4": kappa4}
 
     # Independent composite Simpson quadrature in x = sqrt(2) t / W over [0, 80].
+    # Accumulator loop: mqr_kernels.simpson_accumulate (the std-only Rust kernel
+    # in crates/mqr-kernels when built, otherwise the same pure-Python loop;
+    # MQR_KERNELS=0 forces the Python loop). The scaling v * h / 3 is unchanged.
     n = 400000
     hi = 80.0
     h = hi / n
-    quad = [0.0] * 5  # moments k = 0..4
-    for i in range(n + 1):
-        x = i * h
-        w = 1 if i in (0, n) else (4 if i % 2 else 2)
-        base = x * math.exp(-x)
-        p = 1.0
-        for k in range(5):
-            quad[k] += w * base * p
-            p *= x / math.sqrt(2.0)
+    quad = simpson_accumulate(1.0, n, 4, hi)  # moments k = 0..4
     quad = [v * h / 3 for v in quad]
     q28 = {
         "area": quad[0],

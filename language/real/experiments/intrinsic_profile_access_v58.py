@@ -31,6 +31,13 @@ from fractions import Fraction as Q
 import json
 import math
 import sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+
+from mqr_kernels import simpson_accumulate  # noqa: E402  (stdlib ctypes loader, crates/mqr-kernels)
 
 FREQS_FULL = (Q(161, 2), Q(163, 2), Q(60), Q(40))    # 80.5, 81.5, 60, 40 MHz
 FREQ_LABELS = {Q(161, 2): 80.5, Q(163, 2): 81.5, Q(60): 60.0, Q(40): 40.0,
@@ -171,19 +178,16 @@ def drake_coefficients(kmax):
 
 
 def _drake_moments_quad(W_float, kmax, n=100000):
-    """Composite Simpson in u = sqrt(2) t / W over [0, 80] for E[t^k] of the Drake kernel at W."""
+    """Composite Simpson in u = sqrt(2) t / W over [0, 80] for E[t^k] of the Drake kernel at W.
+
+    The accumulator loop is mqr_kernels.simpson_accumulate: the std-only Rust
+    kernel in crates/mqr-kernels when built, otherwise the same pure-Python
+    loop (mqr_kernels.simpson_accumulate_py; MQR_KERNELS=0 forces it). The final
+    scaling v * (h / 3) is unchanged from the Python original.
+    """
     hi = 80.0
     h = hi / n
-    acc = [0.0] * (kmax + 1)
-    for i in range(n + 1):
-        u = i * h
-        w = 1.0 if i in (0, n) else (4.0 if i % 2 else 2.0)
-        base = u * math.exp(-u)
-        t = W_float * u / math.sqrt(2.0)
-        p = 1.0
-        for k in range(kmax + 1):
-            acc[k] += w * base * p
-            p *= t
+    acc = simpson_accumulate(W_float, n, kmax, hi)
     h3 = h / 3.0
     return [v * h3 for v in acc]
 
