@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-30",
+  "phase": "MQR 5.8",
+  "seed_id": "HV-MQ-06c",
+  "seed_title": "HV-MQ-06b follow-up: does the marker saturation of note bodies disappear when each section is classified on its own, and does a file-first latency rule remove the 41.9 h pairing artifact in 5.8 and earlier eras?",
+  "question": "HV-MQ-06b (research/mqr_58_hvmq06b_body_and_latency_20261229.md, results data/mqr_58_hvmq06b_body_latency_results_20261229.json) found that the frozen keyword classifier saturates on whole note bodies (0/31 bodies NEUTRAL; E4 title-body agreement 0.548 FAIL) and that the marker latency rule pairs two preregistrations with a result 41.9 h later because the true receipt commits carry no result word in the subject (E6 FAIL). Its two top next directions are measured here: (1) classify note sections (opening header, question, receipt, interpretation) separately; (2) replace the subject-marker latency rule by a file-first rule that starts from every added *_plan_*.json regardless of the commit subject, and apply it to every era that has plan files.",
+  "base": "c30ba412",
+  "baseline_head": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+  "current_head": "c30ba412",
+  "windows": {
+    "full58": {"from_sha": "0d3e88396b27dbafc9de4b265a9b4699db76c77f", "to_sha": "10086e5327072d275fc0036d238608604930f1fa", "commits_declared": 169},
+    "history": {"from_root": true, "to_sha": "c30ba412"}
+  },
+  "operationalization": {
+    "classifier": "hvmq06_program_drift_gate.classify_subject, unchanged; the HV-MQ-06b title/body split (split_title_body) is imported unchanged.",
+    "sections": {
+      "corpus": "research/mqr_58_*.md top-level notes at baseline_head (31 notes, the HV-MQ-06b baseline corpus) and at current_head (reported, no expectation).",
+      "header": "body lines (after the H1 title line) before the first line that starts with '## '; counted only if it has a non-whitespace character.",
+      "level2": "each '## ' heading opens a section that runs to the next '## ' heading or end of file; deeper headings stay inside their section; the heading line is part of the section text.",
+      "type_rule": "ordered, case-insensitive regex on the heading text (the first that matches wins): question = \\b(question|questions|boundary|surface|problem)\\b; receipt = \\b(result|results|measured|expectation|expectations|receipt|receipts|execution|reproduction|latency|classification|confirmation|simulation|custody|check)\\b; interpretation = \\b(reading|interpretation|differed|implication|implications|next|limit|limits|scope|corrected|conclusion|priorities|survives|adds)\\b; otherwise other. The header section always has type header.",
+      "class": "classify_subject(section text) per section.",
+      "reported": "per type: section count and class counts; all-section NEUTRAL share; per-note section-class composition; long-section control: NEUTRAL share among sections above and below the median section length."
+    },
+    "file_first_latency": {
+      "plan_commit": "every commit that adds (status A) a .json file whose basename contains '_plan_', whatever its subject; one item per added plan file.",
+      "result_match": "the earliest later commit (in the same commit list) that adds a .json file in the same directory whose basename contains the plan's date token (last '_'-separated token before .json), contains 'result' or 'receipt', and shares a common prefix of at least 12 characters with the plan basename; exact '_plan_'->'_results_' name wins if added at the same earliest index (lexicographic path tie-break otherwise).",
+      "era": "basename prefix before '_plan_' reduced to 'mqr_<digits>' (e.g. mqr_57, mqr_58); other prefixes form era 'other'.",
+      "windows": "full58 (the HV-MQ-06b full window) and history (repository root to current_head, first-parent order of git log --reverse).",
+      "statistics": "commit_gap and elapsed author minutes, distribution as HV-MQ-06b (linear percentiles); unresolved plans listed."
+    },
+    "aggregation": "None. No weighted sum or scalar score; each expectation is a typed comparison on one named value."
+  },
+  "expectations": [
+    {"id": "E1", "claim": "Marker saturation is a length effect: when the 31 baseline note bodies are split into sections, at least a quarter of all sections (all types) are NEUTRAL.", "check": "baseline_section_neutral_share_ge", "value": 0.25},
+    {"id": "E2", "claim": "Origin vocabulary sits at the top of a note: the ORIGIN_RETURN share of header sections is at least the ORIGIN_RETURN share of receipt sections.", "check": "header_origin_share_minus_receipt_origin_share_ge", "value": 0.0},
+    {"id": "E3", "claim": "Receipt sections are verification text: the VERIFICATION_STEP share of receipt sections is at least 0.60.", "check": "receipt_verification_share_ge", "value": 0.60},
+    {"id": "E4", "claim": "Interpretation sections reach back to the founding question: the ORIGIN_RETURN share of interpretation sections is at least 0.20.", "check": "interpretation_origin_share_ge", "value": 0.20},
+    {"id": "E5", "claim": "The 41.9 h maximum of HV-MQ-06b E6 was a pairing artifact: under the file-first rule in the full58 window the largest paired elapsed time is below 1440 minutes.", "check": "full58_file_first_elapsed_max_minutes_lt", "value": 1440},
+    {"id": "E6", "claim": "Over the whole history the file-first rule pairs almost every plan: at most 4 plan files are unresolved.", "check": "history_file_first_unresolved_le", "value": 4},
+    {"id": "E7", "claim": "A plan returns its result quickly in every era with plan files: the history median elapsed time is at most 30 minutes.", "check": "history_file_first_elapsed_median_minutes_le", "value": 30},
+    {"id": "E8", "claim": "The earlier era (mqr_57) has every plan paired.", "check": "history_mqr57_unresolved_le", "value": 0}
+  ],
+  "refutation": "Any FAIL is recorded as measured and not repaired after the run. E1 FAIL keeps the HV-MQ-06b saturation reading open at section level; E5 FAIL would mean a real delay rather than a naming artifact.",
+  "scope": "Commit and document text only. Measures where markers sit and how names pair; it does not measure effort, cost, reward or the quality of the research."
+}
