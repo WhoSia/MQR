@@ -1,0 +1,2256 @@
+{
+  "date": "2026-12-30",
+  "seed_id": "HV-MQ-06c",
+  "prereg": "data/mqr_58_hvmq06c_section_file_latency_plan_20261230.json",
+  "prereg_commit": "e073d6c",
+  "tool_commit": "ecfe76d",
+  "tool": "hvmq06c_section_file_latency_gate",
+  "version": "1.0.0",
+  "command": "python3 language/real/experiments/hvmq06c_section_file_latency_gate.py verify --repo . --prereg data/mqr_58_hvmq06c_section_file_latency_plan_20261230.json",
+  "exit_code": 1,
+  "verification": {
+    "status": "MISMATCH",
+    "matched": 6,
+    "total": 8,
+    "results": [
+      {
+        "id": "E1",
+        "claim": "Marker saturation is a length effect: when the 31 baseline note bodies are split into sections, at least a quarter of all sections (all types) are NEUTRAL.",
+        "check": "baseline_section_neutral_share_ge",
+        "expected": 0.25,
+        "observed": 0.045455,
+        "matched": false
+      },
+      {
+        "id": "E2",
+        "claim": "Origin vocabulary sits at the top of a note: the ORIGIN_RETURN share of header sections is at least the ORIGIN_RETURN share of receipt sections.",
+        "check": "header_origin_share_minus_receipt_origin_share_ge",
+        "expected": 0.0,
+        "observed": 0.064516,
+        "matched": true
+      },
+      {
+        "id": "E3",
+        "claim": "Receipt sections are verification text: the VERIFICATION_STEP share of receipt sections is at least 0.60.",
+        "check": "receipt_verification_share_ge",
+        "expected": 0.6,
+        "observed": 1.0,
+        "matched": true
+      },
+      {
+        "id": "E4",
+        "claim": "Interpretation sections reach back to the founding question: the ORIGIN_RETURN share of interpretation sections is at least 0.20.",
+        "check": "interpretation_origin_share_ge",
+        "expected": 0.2,
+        "observed": 0.0625,
+        "matched": false
+      },
+      {
+        "id": "E5",
+        "claim": "The 41.9 h maximum of HV-MQ-06b E6 was a pairing artifact: under the file-first rule in the full58 window the largest paired elapsed time is below 1440 minutes.",
+        "check": "full58_file_first_elapsed_max_minutes_lt",
+        "expected": 1440,
+        "observed": 6.95,
+        "matched": true
+      },
+      {
+        "id": "E6",
+        "claim": "Over the whole history the file-first rule pairs almost every plan: at most 4 plan files are unresolved.",
+        "check": "history_file_first_unresolved_le",
+        "expected": 4,
+        "observed": 2,
+        "matched": true
+      },
+      {
+        "id": "E7",
+        "claim": "A plan returns its result quickly in every era with plan files: the history median elapsed time is at most 30 minutes.",
+        "check": "history_file_first_elapsed_median_minutes_le",
+        "expected": 30,
+        "observed": 0.68335,
+        "matched": true
+      },
+      {
+        "id": "E8",
+        "claim": "The earlier era (mqr_57) has every plan paired.",
+        "check": "history_mqr57_unresolved_le",
+        "expected": 0,
+        "observed": 0,
+        "matched": true
+      }
+    ]
+  },
+  "measurement": {
+    "tool": "hvmq06c_section_file_latency_gate",
+    "version": "1.0.0",
+    "mode": "measure",
+    "sections": {
+      "baseline": {
+        "head": "34cc90b40d02114635553b7becf4dc0c1f5fbdda",
+        "documents": 31,
+        "sections": 198,
+        "class_counts": {
+          "ORIGIN_RETURN": 8,
+          "VERIFICATION_STEP": 181,
+          "NEUTRAL": 9
+        },
+        "neutral_share": 0.045455,
+        "by_type": {
+          "header": {
+            "sections": 31,
+            "class_counts": {
+              "ORIGIN_RETURN": 2,
+              "VERIFICATION_STEP": 22,
+              "NEUTRAL": 7
+            },
+            "origin_share": 0.064516,
+            "verification_share": 0.709677,
+            "neutral_share": 0.225806
+          },
+          "question": {
+            "sections": 12,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 12,
+              "NEUTRAL": 0
+            },
+            "origin_share": 0.0,
+            "verification_share": 1.0,
+            "neutral_share": 0.0
+          },
+          "receipt": {
+            "sections": 26,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 26,
+              "NEUTRAL": 0
+            },
+            "origin_share": 0.0,
+            "verification_share": 1.0,
+            "neutral_share": 0.0
+          },
+          "interpretation": {
+            "sections": 32,
+            "class_counts": {
+              "ORIGIN_RETURN": 2,
+              "VERIFICATION_STEP": 30,
+              "NEUTRAL": 0
+            },
+            "origin_share": 0.0625,
+            "verification_share": 0.9375,
+            "neutral_share": 0.0
+          },
+          "other": {
+            "sections": 97,
+            "class_counts": {
+              "ORIGIN_RETURN": 4,
+              "VERIFICATION_STEP": 91,
+              "NEUTRAL": 2
+            },
+            "origin_share": 0.041237,
+            "verification_share": 0.938144,
+            "neutral_share": 0.020619
+          }
+        },
+        "length_control": {
+          "median_chars": 1069.0,
+          "long_sections": 99,
+          "long_neutral_share": 0.0,
+          "short_sections": 99,
+          "short_neutral_share": 0.090909
+        },
+        "notes_without_level2_sections": 0,
+        "notes": [
+          {
+            "path": "research/mqr_58_affine_timing_bridge_and_metric_warrant_20261207.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 4,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "receipt",
+              "receipt",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_beyond_anomaly_manuscript_review_20261130.md",
+            "sections": 4,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 4,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "receipt",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_clock_gauge_recurrence_and_explanation_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_concept_transfer_and_model_revision_20261203.md",
+            "sections": 8,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "other",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_diffusion_gauge_and_calibrated_sources_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 2
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "question",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_eq1_kernel_correction_20261226.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "interpretation",
+              "other",
+              "interpretation",
+              "interpretation",
+              "receipt",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_explanatory_scope_and_population_lifts_20261207.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_external_pressure_transfer_and_literature_20261203.md",
+            "sections": 3,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 3,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_frequency_access_noise_witness_20261224.md",
+            "sections": 11,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 10,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "question",
+              "other",
+              "other",
+              "other",
+              "question",
+              "interpretation",
+              "other",
+              "receipt",
+              "other",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_generative_inquiry_and_escape_probes_20261203.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_grouped_representation_and_iteration_20261204.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "other",
+              "other",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_interfield_questions_and_disciplinary_legitimation_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "question",
+              "other",
+              "other",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_interleaved_sciences_and_founder_recovery_20261204.md",
+            "sections": 8,
+            "class_counts": {
+              "ORIGIN_RETURN": 2,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "question",
+              "other",
+              "other",
+              "interpretation",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_intrinsic_profile_nonidentifiability_20261225.md",
+            "sections": 11,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 11,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "question",
+              "other",
+              "other",
+              "other",
+              "other",
+              "other",
+              "interpretation",
+              "interpretation",
+              "interpretation",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_invariance_moment_resolution_and_covariance_access_20261207.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "interpretation",
+              "other",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_macro_horizon_concept_genesis_20261209.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "question",
+              "interpretation",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_maxent_structural_rivals_and_joint_response_20261207.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_pair_response_calibration_and_locality_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "other",
+              "question",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_phenomena_invariance_and_target_identity_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "interpretation",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_pulsar_phenomenon_and_explanation_20261224.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 3,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "question",
+              "other",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_question_directed_access_20261129.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "other",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_relational_interface_and_mediation_20261216.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "interpretation",
+              "other",
+              "other",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_representation_loss_historical_boundary_20261202.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 4,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "question",
+              "question",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_rg_and_causal_abstraction_20261208.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_study_note_quality_and_rg_repair_20261208.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_task_relative_question_significance_20261203.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_transient_source_and_recoverability_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "interpretation",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_ultrasonic_calibration_and_ura_pilot_20261207.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "other",
+              "receipt",
+              "other",
+              "receipt",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_waveform_cumulant_access_20261225.md",
+            "sections": 8,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 8,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "question",
+              "receipt",
+              "other",
+              "interpretation",
+              "interpretation",
+              "receipt",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_wigner_geometry_timing_and_structural_explanation_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_wilson_fixed_point_reproduction_20261209.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 4,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "interpretation",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          }
+        ]
+      },
+      "current": {
+        "head": "c30ba412",
+        "documents": 34,
+        "sections": 228,
+        "class_counts": {
+          "ORIGIN_RETURN": 15,
+          "VERIFICATION_STEP": 204,
+          "NEUTRAL": 9
+        },
+        "neutral_share": 0.039474,
+        "by_type": {
+          "header": {
+            "sections": 34,
+            "class_counts": {
+              "ORIGIN_RETURN": 2,
+              "VERIFICATION_STEP": 25,
+              "NEUTRAL": 7
+            },
+            "origin_share": 0.058824,
+            "verification_share": 0.735294,
+            "neutral_share": 0.205882
+          },
+          "question": {
+            "sections": 14,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 13,
+              "NEUTRAL": 0
+            },
+            "origin_share": 0.071429,
+            "verification_share": 0.928571,
+            "neutral_share": 0.0
+          },
+          "receipt": {
+            "sections": 38,
+            "class_counts": {
+              "ORIGIN_RETURN": 4,
+              "VERIFICATION_STEP": 34,
+              "NEUTRAL": 0
+            },
+            "origin_share": 0.105263,
+            "verification_share": 0.894737,
+            "neutral_share": 0.0
+          },
+          "interpretation": {
+            "sections": 40,
+            "class_counts": {
+              "ORIGIN_RETURN": 3,
+              "VERIFICATION_STEP": 37,
+              "NEUTRAL": 0
+            },
+            "origin_share": 0.075,
+            "verification_share": 0.925,
+            "neutral_share": 0.0
+          },
+          "other": {
+            "sections": 102,
+            "class_counts": {
+              "ORIGIN_RETURN": 5,
+              "VERIFICATION_STEP": 95,
+              "NEUTRAL": 2
+            },
+            "origin_share": 0.04902,
+            "verification_share": 0.931373,
+            "neutral_share": 0.019608
+          }
+        },
+        "length_control": {
+          "median_chars": 1059.5,
+          "long_sections": 114,
+          "long_neutral_share": 0.0,
+          "short_sections": 114,
+          "short_neutral_share": 0.078947
+        },
+        "notes_without_level2_sections": 0,
+        "notes": [
+          {
+            "path": "research/mqr_58_affine_timing_bridge_and_metric_warrant_20261207.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 4,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "receipt",
+              "receipt",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_beyond_anomaly_manuscript_review_20261130.md",
+            "sections": 4,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 4,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "receipt",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_clock_gauge_recurrence_and_explanation_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_concept_transfer_and_model_revision_20261203.md",
+            "sections": 8,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "other",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_diffusion_gauge_and_calibrated_sources_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 2
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "question",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_eq1_kernel_correction_20261226.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "interpretation",
+              "other",
+              "interpretation",
+              "interpretation",
+              "receipt",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_explanatory_scope_and_population_lifts_20261207.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_external_pressure_transfer_and_literature_20261203.md",
+            "sections": 3,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 3,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_frequency_access_noise_witness_20261224.md",
+            "sections": 11,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 10,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "question",
+              "other",
+              "other",
+              "other",
+              "question",
+              "interpretation",
+              "other",
+              "receipt",
+              "other",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_generative_inquiry_and_escape_probes_20261203.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_grouped_representation_and_iteration_20261204.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "other",
+              "other",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_hvmq06_program_drift_gate_20261226.md",
+            "sections": 9,
+            "class_counts": {
+              "ORIGIN_RETURN": 3,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "question",
+              "receipt",
+              "receipt",
+              "receipt",
+              "interpretation",
+              "interpretation",
+              "interpretation",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_hvmq06b_body_and_latency_20261229.md",
+            "sections": 11,
+            "class_counts": {
+              "ORIGIN_RETURN": 4,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "question",
+              "other",
+              "receipt",
+              "receipt",
+              "receipt",
+              "receipt",
+              "interpretation",
+              "interpretation",
+              "interpretation",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_interfield_questions_and_disciplinary_legitimation_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "question",
+              "other",
+              "other",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_interleaved_sciences_and_founder_recovery_20261204.md",
+            "sections": 8,
+            "class_counts": {
+              "ORIGIN_RETURN": 2,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "question",
+              "other",
+              "other",
+              "interpretation",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_intrinsic_profile_nonidentifiability_20261225.md",
+            "sections": 11,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 11,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "question",
+              "other",
+              "other",
+              "other",
+              "other",
+              "other",
+              "interpretation",
+              "interpretation",
+              "interpretation",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_invariance_moment_resolution_and_covariance_access_20261207.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "interpretation",
+              "other",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_macro_horizon_concept_genesis_20261209.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "question",
+              "interpretation",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_maxent_structural_rivals_and_joint_response_20261207.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_pair_response_calibration_and_locality_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "other",
+              "question",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_phenomena_invariance_and_target_identity_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "interpretation",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_primary_pulsar_source_bridge_20261229.md",
+            "sections": 10,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 10,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "interpretation",
+              "interpretation",
+              "receipt"
+            ]
+          },
+          {
+            "path": "research/mqr_58_pulsar_phenomenon_and_explanation_20261224.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 3,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "question",
+              "other",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_question_directed_access_20261129.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "other",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_relational_interface_and_mediation_20261216.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "interpretation",
+              "other",
+              "other",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_representation_loss_historical_boundary_20261202.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 4,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "question",
+              "question",
+              "other",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_rg_and_causal_abstraction_20261208.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_study_note_quality_and_rg_repair_20261208.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_task_relative_question_significance_20261203.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "receipt",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_transient_source_and_recoverability_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 7,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "other",
+              "receipt",
+              "interpretation",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_ultrasonic_calibration_and_ura_pilot_20261207.md",
+            "sections": 6,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 5,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "other",
+              "receipt",
+              "other",
+              "receipt",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_waveform_cumulant_access_20261225.md",
+            "sections": 8,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 8,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "question",
+              "receipt",
+              "other",
+              "interpretation",
+              "interpretation",
+              "receipt",
+              "other"
+            ]
+          },
+          {
+            "path": "research/mqr_58_wigner_geometry_timing_and_structural_explanation_20261207.md",
+            "sections": 7,
+            "class_counts": {
+              "ORIGIN_RETURN": 1,
+              "VERIFICATION_STEP": 6,
+              "NEUTRAL": 0
+            },
+            "types": [
+              "header",
+              "other",
+              "other",
+              "receipt",
+              "other",
+              "other",
+              "interpretation"
+            ]
+          },
+          {
+            "path": "research/mqr_58_wilson_fixed_point_reproduction_20261209.md",
+            "sections": 5,
+            "class_counts": {
+              "ORIGIN_RETURN": 0,
+              "VERIFICATION_STEP": 4,
+              "NEUTRAL": 1
+            },
+            "types": [
+              "header",
+              "interpretation",
+              "receipt",
+              "other",
+              "interpretation"
+            ]
+          }
+        ]
+      }
+    },
+    "file_first": {
+      "full58": {
+        "rule": "file_first",
+        "paired": 25,
+        "unresolved": 2,
+        "commit_gap": {
+          "count": 25,
+          "min": 1.0,
+          "q1": 2.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "max": 4.0
+        },
+        "elapsed_minutes": {
+          "count": 25,
+          "min": 0.0667,
+          "q1": 0.4,
+          "median": 0.6,
+          "q3": 0.8167,
+          "max": 6.95
+        },
+        "elapsed_hours": {
+          "count": 25,
+          "min": 0.0011116666666666666,
+          "q1": 0.006666666666666667,
+          "median": 0.01,
+          "q3": 0.013611666666666666,
+          "max": 0.11583333333333333
+        },
+        "elapsed_days": {
+          "count": 25,
+          "min": 4.631944444444444e-05,
+          "q1": 0.0002777777777777778,
+          "median": 0.00041666666666666664,
+          "q3": 0.0005671527777777778,
+          "max": 0.004826388888888889
+        },
+        "pairs": [
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_task_relative_significance_plan_20261203.json",
+            "result_path": "research/data/mqr_58_task_relative_significance_results_20261203.json",
+            "plan_sha": "8fdd75f314a4ad3c78b628343325fa5ebd22b26f",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: register task-relative significance and historical cross-check",
+            "plan_subject_kind": "other",
+            "result_sha": "66a4399a13ee60b6eca926f28074e7b140ae7b95",
+            "result_subject": "MQR: preserve exact finite risk comparisons and entropy reversals",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.65
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_concept_transfer_plan_20261203.json",
+            "result_path": "research/data/mqr_58_concept_transfer_results_20261203.json",
+            "plan_sha": "5d896e7ed6e3a8ed22a5dc47e17abe3fd46f4844",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: prerecord physical transfer tasks and nonlinear counterexample",
+            "plan_subject_kind": "prereg",
+            "result_sha": "887c17f72c3dce87f872f1fe23c4f27aece0225e",
+            "result_subject": "MQR: archive prospective physical task errors and exact counterexamples",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.4833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_continuous_transfer_stress_plan_20261203.json",
+            "result_path": "research/data/mqr_58_continuous_transfer_stress_results_20261203.json",
+            "plan_sha": "87ff68a5be31f710df3966af2a9080eab4a2da7e",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: register continuous weak-identification transfer stress after easy discrete benchmark",
+            "plan_subject_kind": "other",
+            "result_sha": "d7a795b407f123cc939f214a8b2a44644144e318",
+            "result_subject": "MQR: retain weak design and finite support counterexample results",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_generative_inquiry_plan_20261203.json",
+            "result_path": "research/data/mqr_58_generative_inquiry_results_20261203.json",
+            "plan_sha": "38208f7585d271a452d6d955162b8b1adae58fb6",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: register model expansion with independent confirmation and grammar escape",
+            "plan_subject_kind": "other",
+            "result_sha": "a1ac2edef05bcb44c496180991b91359de280ef1",
+            "result_subject": "MQR: record 60000 trials of structural selection and grammar failure",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.6
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_escape_probe_cancellation_plan_20261203.json",
+            "result_path": "research/data/mqr_58_escape_probe_cancellation_results_20261203.json",
+            "plan_sha": "32173ef0bae37a93104b40d76a344574f7d3d69d",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: prerecord equal-budget grammar escape design and cancellation cases",
+            "plan_subject_kind": "prereg",
+            "result_sha": "cc366798f0cb08f975211fadeaff74db8977e647",
+            "result_subject": "MQR: preserve 50000 grammar escape comparisons",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_external_pressure_transfer_plan_20261203.json",
+            "result_path": "research/data/mqr_58_external_pressure_transfer_results_20261203.json",
+            "plan_sha": "1a4e70cdb70bdc69414ab552a5417108d40d8b16",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: prerecord external tabulated physics benchmark and directional transfer splits",
+            "plan_subject_kind": "prereg",
+            "result_sha": "c69338e1547a788d0f788780574ca600e2812c79",
+            "result_subject": "MQR: archive external tabulation extrapolation errors and validation choices",
+            "commit_gap": 3,
+            "elapsed_minutes": 0.7833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_grouped_representation_plan_20261204.json",
+            "result_path": "research/data/mqr_58_grouped_representation_results_20261204.json",
+            "plan_sha": "c99011a7fc4615da9346334468b2c62763f0dcad",
+            "plan_date": "2026-12-04",
+            "plan_subject": "MQR: prerecord grouped representation transfer across external datasets",
+            "plan_subject_kind": "prereg",
+            "result_sha": "89335275eb96a0cde15644a2e31d097ca033a69d",
+            "result_subject": "MQR: archive external group-held-out extrapolation results",
+            "commit_gap": 4,
+            "elapsed_minutes": 0.75
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_interleaved_sciences_plan_20261204.json",
+            "result_path": "research/data/mqr_58_interleaved_sciences_results_20261204.json",
+            "plan_sha": "038e8b469113b94cbbb5e3f95ed156e8cb4e7e03",
+            "plan_date": "2026-12-04",
+            "plan_subject": "MQR: reconnect founding alternative-science question to interleaved experiments",
+            "plan_subject_kind": "other",
+            "result_sha": "4b64d7099f369484cdee5a2440e7d28992a5fb0e",
+            "result_subject": "MQR: retain exact interference witnesses and 600 comparisons",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.4
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_affine_bridge_plan_20261207.json",
+            "result_path": "data/mqr_58_affine_bridge_results_20261207.json",
+            "plan_sha": "5deac8306a545bf64f45aa795d9eb9c18bdab152",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord affine timing bridge and metric ambiguity test",
+            "plan_subject_kind": "prereg",
+            "result_sha": "e17ffb732a901eda03d11464de22f00e136efbec",
+            "result_subject": "MQR: preserve affine bridge numerical checks and radial metric counterexamples",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.9333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_clock_gauge_plan_20261207.json",
+            "result_path": "data/mqr_58_clock_gauge_results_20261207.json",
+            "plan_sha": "947cc53ec88e5df75d3bdf38381bb280b6229a81",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord clock-gauge obstruction and uncertainty experiment",
+            "plan_subject_kind": "prereg",
+            "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+            "result_subject": "MQR: record clock and timestamp-noise numerical results",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.6
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_diffusion_gauge_plan_20261207.json",
+            "result_path": "data/mqr_58_diffusion_gauge_results_20261207.json",
+            "plan_sha": "3291cdf808f44fd430105c9535e0b709c8e926e7",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord diffusion gauge and calibrated source discrimination",
+            "plan_subject_kind": "prereg",
+            "result_sha": "cb14ed1c1d312e160b37d2b9739e6466f1312f33",
+            "result_subject": "MQR: record physical-grid convergence including failed initial tolerance",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.7167
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_transient_source_plan_20261207.json",
+            "result_path": "data/mqr_58_transient_source_results_20261207.json",
+            "plan_sha": "c0bf05974475c38e60110a2f4e1c1f5ce920e264",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord transient source recovery with explicit historical ancestry",
+            "plan_subject_kind": "prereg",
+            "result_sha": "68e7c799c6fd1d5514557940e7099c55e0df6b17",
+            "result_subject": "MQR: preserve quadrature and physical-grid transient transfer checks",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.8167
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_maxent_joint_response_plan_20261207.json",
+            "result_path": "research/data/mqr_58_maxent_joint_response_results_20261207.json",
+            "plan_sha": "f5bcacfc5c19ba438864a4a8e01014aa68c21f34",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord maximum-entropy rival and compositional response test",
+            "plan_subject_kind": "prereg",
+            "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+            "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.5667
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_pair_response_calibration_plan_20261207.json",
+            "result_path": "research/data/mqr_58_pair_response_calibration_results_20261207.json",
+            "plan_sha": "ee875acef881f4bc3311168fd75bfc93ba0380c5",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord conditional response calibration and leakage falsification",
+            "plan_subject_kind": "prereg",
+            "result_sha": "b2d1ea0f193643727b34a255494707a669173ad7",
+            "result_subject": "MQR: record finite-sample confidence sets and leakage witnesses",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.9
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_ultrasonic_calibration_plan_20261207.json",
+            "result_path": "research/data/mqr_58_ultrasonic_calibration_results_20261207.json",
+            "plan_sha": "b616b6f197fd7ef59c18e70935f65fd0960e1811",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord grouped ultrasonic calibration and URA trial",
+            "plan_subject_kind": "prereg",
+            "result_sha": "cc1ab45fb8ff28b64bbd413d2316630651d2d3cd",
+            "result_subject": "MQR: retain observed ultrasonic calibration comparison results",
+            "commit_gap": 3,
+            "elapsed_minutes": 1.9333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_invariance_target_plan_20261207.json",
+            "result_path": "research/data/mqr_58_invariant_target_results_20261207.json",
+            "plan_sha": "99415e6d0a5da80968b42f527474ceb1fa698b01",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord target-relative invariance counterexamples after source study",
+            "plan_subject_kind": "prereg",
+            "result_sha": "6b1ea3c1d6a50d9df41cc27acb7f4bdec16cf9ab",
+            "result_subject": "MQR: preserve population invariance and empty-family counterexamples",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_invariance_moment_resolution_plan_20261207.json",
+            "result_path": "research/data/mqr_58_invariance_moment_resolution_results_20261207.json",
+            "plan_sha": "713c941324c25ae6752156a89b86054ab74d6843",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord moment-resolution and variance-shift identification audit",
+            "plan_subject_kind": "prereg",
+            "result_sha": "a0975ca2c712c952e1ddc7c1918b449b28aa541d",
+            "result_subject": "MQR: retain moment-test simulation and exact kernel counts",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.8
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_population_lift_plan_20261207.json",
+            "result_path": "research/data/mqr_58_population_lift_results_20261207.json",
+            "plan_sha": "81a45f030d2e401b1a40a722f6af7f8fa95f18c5",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord cross-population intervention-lift identification",
+            "plan_subject_kind": "prereg",
+            "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+            "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_rg_causal_abstraction_plan_20261208.json",
+            "result_path": "research/data/mqr_58_rg_causal_abstraction_results_20261208.json",
+            "plan_sha": "4b4d7e89a094f6e3bc3304bf33763c9c26fb978d",
+            "plan_date": "2026-12-08",
+            "plan_subject": "MQR: prerecord coarse-graining versus causal abstraction and source audit",
+            "plan_subject_kind": "prereg",
+            "result_sha": "1a64099b063080cc17270b2f120730e8e88f1b46",
+            "result_subject": "MQR: retain linear and spin decimation verification",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_study_quality_rg_plan_20261208.json",
+            "result_path": "research/data/mqr_58_study_quality_rg_results_20261208.json",
+            "plan_sha": "c642e162c8578c36879cda29cce4118006166b57",
+            "plan_date": "2026-12-08",
+            "plan_subject": "MQR: prerecord targeted study-note quality repairs and numerical checks",
+            "plan_subject_kind": "prereg",
+            "result_sha": "38eae6d1c0a844b8a0c5e9e54cd8405408335d5c",
+            "result_subject": "MQR: retain numerical learning checks for Wilson recurrence",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.4167
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_wilson_fixed_point_plan_20261209.json",
+            "result_path": "research/data/mqr_58_wilson_fixed_point_results_20261209.json",
+            "plan_sha": "b7d7ac002fd51235906de7a9af7a2aae11ed3b81",
+            "plan_date": "2026-12-09",
+            "plan_subject": "MQR: prerecord Wilson functional recursion reproduction and sensitivity",
+            "plan_subject_kind": "prereg",
+            "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+            "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+            "commit_gap": 2,
+            "elapsed_minutes": 1.35
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_relational_interface_plan_20261216.json",
+            "result_path": "data/mqr_58_relational_interface_results_20261216.json",
+            "plan_sha": "d1e63385ec919fa5a45bdb223d2f15e3243b92ce",
+            "plan_date": "2026-12-16",
+            "plan_subject": "Preregister Relational Interface And Calibration Tests",
+            "plan_subject_kind": "prereg",
+            "result_sha": "725e5a781b9e3fc6af14e8935222a9c7069ecac5",
+            "result_subject": "Record Relational Rank And Calibration Counterexamples",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.5833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_waveform_cumulant_plan_20261225.json",
+            "result_path": "data/mqr_58_waveform_cumulant_results_20261225.json",
+            "plan_sha": "49121ab8f7cb1ade947299504cad5b4b08dd128f",
+            "plan_date": "2026-12-25",
+            "plan_subject": "Preregister Waveform Cumulant Access Tests",
+            "plan_subject_kind": "prereg",
+            "result_sha": "6853d92249dfc32c5b65c034fe1056687aacbf29",
+            "result_subject": "Add Waveform Cumulant Audit Script And Receipt",
+            "commit_gap": 1,
+            "elapsed_minutes": 0.0667
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json",
+            "result_path": "data/mqr_58_intrinsic_profile_results_20261225.json",
+            "plan_sha": "382e54fcd12e0f7eebbd504d41fc65de23b98d97",
+            "plan_date": "2026-12-25",
+            "plan_subject": "Preregister Intrinsic-Profile Non-Identifiability Tests",
+            "plan_subject_kind": "prereg",
+            "result_sha": "c003a1c3de2bc154d9b2e55e588e9bf3d3c62fd9",
+            "result_subject": "Add Intrinsic-Profile Access Script And Receipt",
+            "commit_gap": 1,
+            "elapsed_minutes": 1.6667
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_hvmq06_program_drift_plan_20261226.json",
+            "result_path": "data/mqr_58_hvmq06_program_drift_results_20261226.json",
+            "plan_sha": "55e845501864c0b95476e05b5cbec4ce810c3b6e",
+            "plan_date": "2026-12-27",
+            "plan_subject": "Preregister HV-MQ-06 Programme Verification-Drift Gate",
+            "plan_subject_kind": "prereg",
+            "result_sha": "6ab896224fcbe91b247ce00b047acf178ce366dd",
+            "result_subject": "Record Programme Verification-Drift Gate Result And Preregistered Mismatch",
+            "commit_gap": 3,
+            "elapsed_minutes": 6.95
+          }
+        ],
+        "unresolved_items": [
+          {
+            "index": 54,
+            "sha": "b338c98f53b1311962faeaa85431925fae5dbe5f",
+            "subject": "MQR: register Wigner study transfer and ellipse timing/force-center question",
+            "plan_path": "research/data/mqr_58_wigner_ellipse_access_plan_20261207.json",
+            "era": "mqr_58"
+          },
+          {
+            "index": 77,
+            "sha": "aaec23133bf3583587e790897d9d43953e3b0650",
+            "subject": "MQR: prerecord historical comparison of interfield theories and disciplinary legitimation",
+            "plan_path": "data/mqr_58_disciplinary_genesis_history_plan_20261207.json",
+            "era": "mqr_58"
+          }
+        ],
+        "by_era": {
+          "mqr_58": {
+            "paired": 25,
+            "unresolved": 2,
+            "elapsed_minutes": {
+              "count": 25,
+              "min": 0.0667,
+              "q1": 0.4,
+              "median": 0.6,
+              "q3": 0.8167,
+              "max": 6.95
+            }
+          }
+        },
+        "plans_without_prereg_subject": 4
+      },
+      "history": {
+        "rule": "file_first",
+        "paired": 30,
+        "unresolved": 2,
+        "commit_gap": {
+          "count": 30,
+          "min": 1.0,
+          "q1": 2.0,
+          "median": 2.0,
+          "q3": 2.0,
+          "max": 4.0
+        },
+        "elapsed_minutes": {
+          "count": 30,
+          "min": 0.0667,
+          "q1": 0.43335,
+          "median": 0.68335,
+          "q3": 0.924975,
+          "max": 6.95
+        },
+        "elapsed_hours": {
+          "count": 30,
+          "min": 0.0011116666666666666,
+          "q1": 0.007222500000000001,
+          "median": 0.011389166666666667,
+          "q3": 0.015416250000000001,
+          "max": 0.11583333333333333
+        },
+        "elapsed_days": {
+          "count": 30,
+          "min": 4.631944444444444e-05,
+          "q1": 0.0003009375,
+          "median": 0.00047454861111111113,
+          "q3": 0.00064234375,
+          "max": 0.004826388888888889
+        },
+        "pairs": [
+          {
+            "era": "mqr_57",
+            "plan_path": "research/data/mqr_57_enso_index_pilot_plan_20261128.json",
+            "result_path": "research/data/mqr_57_enso_index_pilot_results_20261128.json",
+            "plan_sha": "adeb01c5da400fb7c379e1b701bf358c9c8f9b32",
+            "plan_date": "2026-11-28",
+            "plan_subject": "MQR: register observational ENSO index pilot and temporal validation",
+            "plan_subject_kind": "other",
+            "result_sha": "9ec3f05b18dd97acbacbbb50f3ca50cf83c15b9b",
+            "result_subject": "MQR: archive executed observational index results",
+            "commit_gap": 3,
+            "elapsed_minutes": 1.0833
+          },
+          {
+            "era": "mqr_57",
+            "plan_path": "research/data/mqr_57_inverse_sets_plan_20261129.json",
+            "result_path": "research/data/mqr_57_inverse_sets_results_20261129.json",
+            "plan_sha": "66b8825fd8e6e1ebdd60de55480ec8a100f7414d",
+            "plan_date": "2026-11-29",
+            "plan_subject": "MQR: prerecord inverse calibration coverage and ambiguity tests",
+            "plan_subject_kind": "prereg",
+            "result_sha": "eb34408a56db3633f05bb61283b2d2ff61188368",
+            "result_subject": "MQR: preserve inverse calibration experiments and stress test outcomes",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.8667
+          },
+          {
+            "era": "mqr_57",
+            "plan_path": "research/data/mqr_57_model_discrimination_design_plan_20261129.json",
+            "result_path": "research/data/mqr_57_model_discrimination_design_results_20261129.json",
+            "plan_sha": "f23aeafdcd73c561300d29df0ea449991b4f294a",
+            "plan_date": "2026-11-29",
+            "plan_subject": "MQR: register multi-order discrimination and held-out calibration replay",
+            "plan_subject_kind": "other",
+            "result_sha": "02edf6fe8d1e0823fb12badfcf3b8e7178c8e222",
+            "result_subject": "MQR: preserve complete Pareto frontier and calibration replay results",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.5833
+          },
+          {
+            "era": "mqr_57",
+            "plan_path": "research/data/mqr_57_shared_error_partial_id_plan_20261129.json",
+            "result_path": "research/data/mqr_57_shared_error_partial_id_results_20261129.json",
+            "plan_sha": "b29a6d75ebcb0b029406c9759ff34ec4e76885c3",
+            "plan_date": "2026-11-29",
+            "plan_subject": "MQR: register partial identification and weak-denominator confidence projection",
+            "plan_subject_kind": "other",
+            "result_sha": "51ff4ba918a0affd827c465d081c7a13181010e9",
+            "result_subject": "MQR: preserve partial identification witnesses and 8000 simulation outcomes",
+            "commit_gap": 2,
+            "elapsed_minutes": 1.6833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_task_relative_significance_plan_20261203.json",
+            "result_path": "research/data/mqr_58_task_relative_significance_results_20261203.json",
+            "plan_sha": "8fdd75f314a4ad3c78b628343325fa5ebd22b26f",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: register task-relative significance and historical cross-check",
+            "plan_subject_kind": "other",
+            "result_sha": "66a4399a13ee60b6eca926f28074e7b140ae7b95",
+            "result_subject": "MQR: preserve exact finite risk comparisons and entropy reversals",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.65
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_concept_transfer_plan_20261203.json",
+            "result_path": "research/data/mqr_58_concept_transfer_results_20261203.json",
+            "plan_sha": "5d896e7ed6e3a8ed22a5dc47e17abe3fd46f4844",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: prerecord physical transfer tasks and nonlinear counterexample",
+            "plan_subject_kind": "prereg",
+            "result_sha": "887c17f72c3dce87f872f1fe23c4f27aece0225e",
+            "result_subject": "MQR: archive prospective physical task errors and exact counterexamples",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.4833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_continuous_transfer_stress_plan_20261203.json",
+            "result_path": "research/data/mqr_58_continuous_transfer_stress_results_20261203.json",
+            "plan_sha": "87ff68a5be31f710df3966af2a9080eab4a2da7e",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: register continuous weak-identification transfer stress after easy discrete benchmark",
+            "plan_subject_kind": "other",
+            "result_sha": "d7a795b407f123cc939f214a8b2a44644144e318",
+            "result_subject": "MQR: retain weak design and finite support counterexample results",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_generative_inquiry_plan_20261203.json",
+            "result_path": "research/data/mqr_58_generative_inquiry_results_20261203.json",
+            "plan_sha": "38208f7585d271a452d6d955162b8b1adae58fb6",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: register model expansion with independent confirmation and grammar escape",
+            "plan_subject_kind": "other",
+            "result_sha": "a1ac2edef05bcb44c496180991b91359de280ef1",
+            "result_subject": "MQR: record 60000 trials of structural selection and grammar failure",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.6
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_escape_probe_cancellation_plan_20261203.json",
+            "result_path": "research/data/mqr_58_escape_probe_cancellation_results_20261203.json",
+            "plan_sha": "32173ef0bae37a93104b40d76a344574f7d3d69d",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: prerecord equal-budget grammar escape design and cancellation cases",
+            "plan_subject_kind": "prereg",
+            "result_sha": "cc366798f0cb08f975211fadeaff74db8977e647",
+            "result_subject": "MQR: preserve 50000 grammar escape comparisons",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_external_pressure_transfer_plan_20261203.json",
+            "result_path": "research/data/mqr_58_external_pressure_transfer_results_20261203.json",
+            "plan_sha": "1a4e70cdb70bdc69414ab552a5417108d40d8b16",
+            "plan_date": "2026-12-03",
+            "plan_subject": "MQR: prerecord external tabulated physics benchmark and directional transfer splits",
+            "plan_subject_kind": "prereg",
+            "result_sha": "c69338e1547a788d0f788780574ca600e2812c79",
+            "result_subject": "MQR: archive external tabulation extrapolation errors and validation choices",
+            "commit_gap": 3,
+            "elapsed_minutes": 0.7833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_grouped_representation_plan_20261204.json",
+            "result_path": "research/data/mqr_58_grouped_representation_results_20261204.json",
+            "plan_sha": "c99011a7fc4615da9346334468b2c62763f0dcad",
+            "plan_date": "2026-12-04",
+            "plan_subject": "MQR: prerecord grouped representation transfer across external datasets",
+            "plan_subject_kind": "prereg",
+            "result_sha": "89335275eb96a0cde15644a2e31d097ca033a69d",
+            "result_subject": "MQR: archive external group-held-out extrapolation results",
+            "commit_gap": 4,
+            "elapsed_minutes": 0.75
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_interleaved_sciences_plan_20261204.json",
+            "result_path": "research/data/mqr_58_interleaved_sciences_results_20261204.json",
+            "plan_sha": "038e8b469113b94cbbb5e3f95ed156e8cb4e7e03",
+            "plan_date": "2026-12-04",
+            "plan_subject": "MQR: reconnect founding alternative-science question to interleaved experiments",
+            "plan_subject_kind": "other",
+            "result_sha": "4b64d7099f369484cdee5a2440e7d28992a5fb0e",
+            "result_subject": "MQR: retain exact interference witnesses and 600 comparisons",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.4
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_affine_bridge_plan_20261207.json",
+            "result_path": "data/mqr_58_affine_bridge_results_20261207.json",
+            "plan_sha": "5deac8306a545bf64f45aa795d9eb9c18bdab152",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord affine timing bridge and metric ambiguity test",
+            "plan_subject_kind": "prereg",
+            "result_sha": "e17ffb732a901eda03d11464de22f00e136efbec",
+            "result_subject": "MQR: preserve affine bridge numerical checks and radial metric counterexamples",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.9333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_clock_gauge_plan_20261207.json",
+            "result_path": "data/mqr_58_clock_gauge_results_20261207.json",
+            "plan_sha": "947cc53ec88e5df75d3bdf38381bb280b6229a81",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord clock-gauge obstruction and uncertainty experiment",
+            "plan_subject_kind": "prereg",
+            "result_sha": "f3bda7b187c18f4524f78b3d116164bbb7512119",
+            "result_subject": "MQR: record clock and timestamp-noise numerical results",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.6
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_diffusion_gauge_plan_20261207.json",
+            "result_path": "data/mqr_58_diffusion_gauge_results_20261207.json",
+            "plan_sha": "3291cdf808f44fd430105c9535e0b709c8e926e7",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord diffusion gauge and calibrated source discrimination",
+            "plan_subject_kind": "prereg",
+            "result_sha": "cb14ed1c1d312e160b37d2b9739e6466f1312f33",
+            "result_subject": "MQR: record physical-grid convergence including failed initial tolerance",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.7167
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_transient_source_plan_20261207.json",
+            "result_path": "data/mqr_58_transient_source_results_20261207.json",
+            "plan_sha": "c0bf05974475c38e60110a2f4e1c1f5ce920e264",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord transient source recovery with explicit historical ancestry",
+            "plan_subject_kind": "prereg",
+            "result_sha": "68e7c799c6fd1d5514557940e7099c55e0df6b17",
+            "result_subject": "MQR: preserve quadrature and physical-grid transient transfer checks",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.8167
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_maxent_joint_response_plan_20261207.json",
+            "result_path": "research/data/mqr_58_maxent_joint_response_results_20261207.json",
+            "plan_sha": "f5bcacfc5c19ba438864a4a8e01014aa68c21f34",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord maximum-entropy rival and compositional response test",
+            "plan_subject_kind": "prereg",
+            "result_sha": "59e0d5f174f1edd87dd3a89132ae58b6780940cd",
+            "result_subject": "MQR: retain exact enumeration and optimal-fit comparison results",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.5667
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_pair_response_calibration_plan_20261207.json",
+            "result_path": "research/data/mqr_58_pair_response_calibration_results_20261207.json",
+            "plan_sha": "ee875acef881f4bc3311168fd75bfc93ba0380c5",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord conditional response calibration and leakage falsification",
+            "plan_subject_kind": "prereg",
+            "result_sha": "b2d1ea0f193643727b34a255494707a669173ad7",
+            "result_subject": "MQR: record finite-sample confidence sets and leakage witnesses",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.9
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_ultrasonic_calibration_plan_20261207.json",
+            "result_path": "research/data/mqr_58_ultrasonic_calibration_results_20261207.json",
+            "plan_sha": "b616b6f197fd7ef59c18e70935f65fd0960e1811",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord grouped ultrasonic calibration and URA trial",
+            "plan_subject_kind": "prereg",
+            "result_sha": "cc1ab45fb8ff28b64bbd413d2316630651d2d3cd",
+            "result_subject": "MQR: retain observed ultrasonic calibration comparison results",
+            "commit_gap": 3,
+            "elapsed_minutes": 1.9333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_invariance_target_plan_20261207.json",
+            "result_path": "research/data/mqr_58_invariant_target_results_20261207.json",
+            "plan_sha": "99415e6d0a5da80968b42f527474ceb1fa698b01",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord target-relative invariance counterexamples after source study",
+            "plan_subject_kind": "prereg",
+            "result_sha": "6b1ea3c1d6a50d9df41cc27acb7f4bdec16cf9ab",
+            "result_subject": "MQR: preserve population invariance and empty-family counterexamples",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_invariance_moment_resolution_plan_20261207.json",
+            "result_path": "research/data/mqr_58_invariance_moment_resolution_results_20261207.json",
+            "plan_sha": "713c941324c25ae6752156a89b86054ab74d6843",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord moment-resolution and variance-shift identification audit",
+            "plan_subject_kind": "prereg",
+            "result_sha": "a0975ca2c712c952e1ddc7c1918b449b28aa541d",
+            "result_subject": "MQR: retain moment-test simulation and exact kernel counts",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.8
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_population_lift_plan_20261207.json",
+            "result_path": "research/data/mqr_58_population_lift_results_20261207.json",
+            "plan_sha": "81a45f030d2e401b1a40a722f6af7f8fa95f18c5",
+            "plan_date": "2026-12-07",
+            "plan_subject": "MQR: prerecord cross-population intervention-lift identification",
+            "plan_subject_kind": "prereg",
+            "result_sha": "7b80450dd4ec30b25c020b6a97e3e8daeb2307fd",
+            "result_subject": "MQR: record cancellation and weak population-diversity witnesses",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_rg_causal_abstraction_plan_20261208.json",
+            "result_path": "research/data/mqr_58_rg_causal_abstraction_results_20261208.json",
+            "plan_sha": "4b4d7e89a094f6e3bc3304bf33763c9c26fb978d",
+            "plan_date": "2026-12-08",
+            "plan_subject": "MQR: prerecord coarse-graining versus causal abstraction and source audit",
+            "plan_subject_kind": "prereg",
+            "result_sha": "1a64099b063080cc17270b2f120730e8e88f1b46",
+            "result_subject": "MQR: retain linear and spin decimation verification",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.3333
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_study_quality_rg_plan_20261208.json",
+            "result_path": "research/data/mqr_58_study_quality_rg_results_20261208.json",
+            "plan_sha": "c642e162c8578c36879cda29cce4118006166b57",
+            "plan_date": "2026-12-08",
+            "plan_subject": "MQR: prerecord targeted study-note quality repairs and numerical checks",
+            "plan_subject_kind": "prereg",
+            "result_sha": "38eae6d1c0a844b8a0c5e9e54cd8405408335d5c",
+            "result_subject": "MQR: retain numerical learning checks for Wilson recurrence",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.4167
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "research/data/mqr_58_wilson_fixed_point_plan_20261209.json",
+            "result_path": "research/data/mqr_58_wilson_fixed_point_results_20261209.json",
+            "plan_sha": "b7d7ac002fd51235906de7a9af7a2aae11ed3b81",
+            "plan_date": "2026-12-09",
+            "plan_subject": "MQR: prerecord Wilson functional recursion reproduction and sensitivity",
+            "plan_subject_kind": "prereg",
+            "result_sha": "22b62a3a3216d4945150d7abbc095cb34191ebd1",
+            "result_subject": "MQR: record historical critical parameters and resolution sensitivity",
+            "commit_gap": 2,
+            "elapsed_minutes": 1.35
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_relational_interface_plan_20261216.json",
+            "result_path": "data/mqr_58_relational_interface_results_20261216.json",
+            "plan_sha": "d1e63385ec919fa5a45bdb223d2f15e3243b92ce",
+            "plan_date": "2026-12-16",
+            "plan_subject": "Preregister Relational Interface And Calibration Tests",
+            "plan_subject_kind": "prereg",
+            "result_sha": "725e5a781b9e3fc6af14e8935222a9c7069ecac5",
+            "result_subject": "Record Relational Rank And Calibration Counterexamples",
+            "commit_gap": 2,
+            "elapsed_minutes": 0.5833
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_waveform_cumulant_plan_20261225.json",
+            "result_path": "data/mqr_58_waveform_cumulant_results_20261225.json",
+            "plan_sha": "49121ab8f7cb1ade947299504cad5b4b08dd128f",
+            "plan_date": "2026-12-25",
+            "plan_subject": "Preregister Waveform Cumulant Access Tests",
+            "plan_subject_kind": "prereg",
+            "result_sha": "6853d92249dfc32c5b65c034fe1056687aacbf29",
+            "result_subject": "Add Waveform Cumulant Audit Script And Receipt",
+            "commit_gap": 1,
+            "elapsed_minutes": 0.0667
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_intrinsic_profile_nonidentifiability_plan_20261225.json",
+            "result_path": "data/mqr_58_intrinsic_profile_results_20261225.json",
+            "plan_sha": "382e54fcd12e0f7eebbd504d41fc65de23b98d97",
+            "plan_date": "2026-12-25",
+            "plan_subject": "Preregister Intrinsic-Profile Non-Identifiability Tests",
+            "plan_subject_kind": "prereg",
+            "result_sha": "c003a1c3de2bc154d9b2e55e588e9bf3d3c62fd9",
+            "result_subject": "Add Intrinsic-Profile Access Script And Receipt",
+            "commit_gap": 1,
+            "elapsed_minutes": 1.6667
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_hvmq06_program_drift_plan_20261226.json",
+            "result_path": "data/mqr_58_hvmq06_program_drift_results_20261226.json",
+            "plan_sha": "55e845501864c0b95476e05b5cbec4ce810c3b6e",
+            "plan_date": "2026-12-27",
+            "plan_subject": "Preregister HV-MQ-06 Programme Verification-Drift Gate",
+            "plan_subject_kind": "prereg",
+            "result_sha": "6ab896224fcbe91b247ce00b047acf178ce366dd",
+            "result_subject": "Record Programme Verification-Drift Gate Result And Preregistered Mismatch",
+            "commit_gap": 3,
+            "elapsed_minutes": 6.95
+          },
+          {
+            "era": "mqr_58",
+            "plan_path": "data/mqr_58_hvmq06b_body_latency_plan_20261229.json",
+            "result_path": "data/mqr_58_hvmq06b_body_latency_results_20261229.json",
+            "plan_sha": "20edc71eb615b9e73ac885dad49350f23e3cdc9c",
+            "plan_date": "2026-12-29",
+            "plan_subject": "Preregister HV-MQ-06b Note-Body Classification And Verification-Latency Gate",
+            "plan_subject_kind": "prereg",
+            "result_sha": "6b14492eb367503885175ff36cda1ffe8a785482",
+            "result_subject": "Record HV-MQ-06b Note-Body And Latency Gate Result With Honest E4 E6 Mismatch",
+            "commit_gap": 2,
+            "elapsed_minutes": 2.5
+          }
+        ],
+        "unresolved_items": [
+          {
+            "index": 2465,
+            "sha": "b338c98f53b1311962faeaa85431925fae5dbe5f",
+            "subject": "MQR: register Wigner study transfer and ellipse timing/force-center question",
+            "plan_path": "research/data/mqr_58_wigner_ellipse_access_plan_20261207.json",
+            "era": "mqr_58"
+          },
+          {
+            "index": 2488,
+            "sha": "aaec23133bf3583587e790897d9d43953e3b0650",
+            "subject": "MQR: prerecord historical comparison of interfield theories and disciplinary legitimation",
+            "plan_path": "data/mqr_58_disciplinary_genesis_history_plan_20261207.json",
+            "era": "mqr_58"
+          }
+        ],
+        "by_era": {
+          "mqr_57": {
+            "paired": 4,
+            "unresolved": 0,
+            "elapsed_minutes": {
+              "count": 4,
+              "min": 0.5833,
+              "q1": 0.7958500000000001,
+              "median": 0.975,
+              "q3": 1.2332999999999998,
+              "max": 1.6833
+            }
+          },
+          "mqr_58": {
+            "paired": 26,
+            "unresolved": 2,
+            "elapsed_minutes": {
+              "count": 26,
+              "min": 0.0667,
+              "q1": 0.404175,
+              "median": 0.625,
+              "q3": 0.879175,
+              "max": 6.95
+            }
+          }
+        },
+        "plans_without_prereg_subject": 7,
+        "commits": 2585
+      }
+    }
+  }
+}
