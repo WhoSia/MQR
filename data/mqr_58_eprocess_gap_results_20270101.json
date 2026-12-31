@@ -1,0 +1,36 @@
+{
+  "lambdas": [
+    0.0625,
+    0.125,
+    0.25,
+    0.375
+  ],
+  "z2_sequence": [
+    1.0,
+    0.25,
+    4.0,
+    0.0,
+    2.25
+  ],
+  "e_process": [
+    1.0,
+    0.9031293805318199,
+    0.7264643123048986,
+    1.1492908057028839,
+    0.8809205695864798,
+    1.0153721974445864
+  ],
+  "pre_window_var_index3_window4": 0.00035833333333333333,
+  "refused_by_ValueError": {
+    "dt_zero": true,
+    "dt_negative": true,
+    "sigma2_zero": true,
+    "r_nan": true,
+    "sigma2_inf": true,
+    "z2_negative": true,
+    "z2_nan": true,
+    "lam_half": true,
+    "flat_window": true,
+    "one_return": true
+  }
+}
