@@ -1,0 +1,63 @@
+{
+  "alpha": "1/20",
+  "search": {
+    "n": [
+      1,
+      50
+    ],
+    "k": "0..n+1",
+    "rule": "preserve iff K >= k",
+    "pairs_evaluated": 1375
+  },
+  "qualifying": [
+    {
+      "n": 50,
+      "k": 6,
+      "false_preserve_float": 0.037776172989777285,
+      "false_retire_float": 0.04802721937073353,
+      "false_preserve_exact": "1063304741251527324740600581782432996119131511821531203367128221/28147497671065600000000000000000000000000000000000000000000000000",
+      "false_retire_exact": "4265673980328934785163003865071616/88817841970012523233890533447265625"
+    }
+  ],
+  "smallest_n": 50,
+  "thresholds_at_smallest_n": [
+    6
+  ],
+  "no_rule_below": true,
+  "n_minus_1": {
+    "n": 49,
+    "best_k": 6,
+    "best_worst_error_float": 0.054671740340601474,
+    "false_preserve_float": 0.03465740596667573,
+    "false_retire_float": 0.054671740340601474
+  },
+  "recorded_decimals": {
+    "false_preserve": 0.03777617298977728,
+    "false_retire": 0.04802721937073352,
+    "n_minus_1_best_worst_error": 0.05467174034060148
+  },
+  "correctly_rounded_floats": {
+    "false_preserve": 0.037776172989777285,
+    "false_retire": 0.04802721937073353,
+    "n_minus_1_best_worst_error": 0.054671740340601474
+  },
+  "recorded_equals_double_rounded": {
+    "false_preserve": true,
+    "false_retire": true,
+    "n_minus_1_best_worst_error": true
+  },
+  "ulp_gap_to_correctly_rounded": {
+    "false_preserve": -1,
+    "false_retire": -1,
+    "n_minus_1_best_worst_error": 1
+  },
+  "recurrence_cross_check": {
+    "max_abs_diff": 1.249000902703301e-16,
+    "diffs": {
+      "p_low_upper_tail": 6.245004513516506e-17,
+      "p_high_lower_tail": 1.249000902703301e-16
+    },
+    "tolerance": 1.5e-16,
+    "within_tolerance": true
+  }
+}
