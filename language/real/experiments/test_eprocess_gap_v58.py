@@ -87,3 +87,35 @@ class CausalityTest(unittest.TestCase):
         v = e.pre_window_var(returns, 4, 3)
         self.assertEqual(v, e.pre_window_var(returns[1:], 3, 3))
         self.assertNotEqual(v, e.pre_window_var(returns, 4, 4))
+
+
+class NullExpectationTest(unittest.TestCase):
+    def test_one_step_moment_is_one_by_quadrature(self):
+        phi, h, n = 1.0 / math.sqrt(2.0 * math.pi), 0.02, 600
+        for lam in e.LAMBDAS:
+            total = 0.0
+            for k in range(-n, n + 1):
+                z = k * h
+                total += math.exp(lam * z * z) * math.sqrt(1 - 2 * lam) * phi * math.exp(-z * z / 2) * h
+            self.assertAlmostEqual(total, 1.0, places=6)
+
+    def test_single_step_matches_the_closed_form(self):
+        for lam in e.LAMBDAS:
+            self.assertEqual(e.e_process([2.0], (lam,))[1],
+                             math.exp(lam * 2.0) * math.sqrt(1 - 2 * lam))
+
+
+class ReceiptTest(unittest.TestCase):
+    def test_receipt_matches_module_output(self):
+        recorded = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(recorded, json.loads(json.dumps(e.build_results())))
+        self.assertTrue(all(recorded["refused_by_ValueError"].values()))
+
+    def test_receipt_e_values_are_positive_finite(self):
+        recorded = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(recorded["e_process"][0], 1.0)
+        self.assertTrue(all(math.isfinite(x) and x > 0 for x in recorded["e_process"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
