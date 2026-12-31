@@ -32,24 +32,19 @@
     "false_retire_float": 0.054671740340601474
   },
   "recorded_decimals": {
-    "false_preserve": 0.03777617298977728,
-    "false_retire": 0.04802721937073352,
-    "n_minus_1_best_worst_error": 0.05467174034060148
+    "false_preserve": 0.037776172989777285,
+    "false_retire": 0.04802721937073353,
+    "n_minus_1_best_worst_error": 0.054671740340601474
   },
   "correctly_rounded_floats": {
     "false_preserve": 0.037776172989777285,
     "false_retire": 0.04802721937073353,
     "n_minus_1_best_worst_error": 0.054671740340601474
   },
-  "recorded_equals_double_rounded": {
+  "recorded_equals_correctly_rounded": {
     "false_preserve": true,
     "false_retire": true,
     "n_minus_1_best_worst_error": true
-  },
-  "ulp_gap_to_correctly_rounded": {
-    "false_preserve": -1,
-    "false_retire": -1,
-    "n_minus_1_best_worst_error": 1
   },
   "recurrence_cross_check": {
     "max_abs_diff": 1.249000902703301e-16,
