@@ -48,3 +48,45 @@ def gap_z(r, dt, sigma2):
     if not (dt > 0 and sigma2 > 0):
         raise ValueError("dt <= 0 or sigma2 <= 0: the gap statistic is undefined")
     return r / sqrt(dt * sigma2)
+
+
+def e_process(z2s, lambdas=LAMBDAS):
+    """Prefix e-values e_0..e_n (e_0 = 1); each e_k uses z2s[:k] only, so later values leak 0."""
+    for lam in lambdas:
+        if not (0.0 < lam < 0.5):
+            raise ValueError("lambda outside (0, 1/2): the Gaussian moment does not exist")
+    w = 1.0 / len(lambdas)
+    q, out = 0.0, [1.0]
+    for k, z2 in enumerate(z2s, 1):
+        if not isfinite(z2) or z2 < 0:
+            raise ValueError("z^2 must be finite and non-negative")
+        q += z2
+        out.append(fsum(w * (exp(lam * q) if lam * q < MAX_LOG else float("inf"))
+                        * (1 - 2 * lam) ** (k / 2) for lam in lambdas))
+    return out
+
+
+def build_results():
+    z2 = [1.0, 0.25, 4.0, 0.0, 2.25]
+    returns = [0.01, -0.02, 0.015, 0.005, 0.03]
+    refused = {}
+    for name, call in {
+        "dt_zero": lambda: gap_z(1.0, 0.0, 1.0), "dt_negative": lambda: gap_z(1.0, -3.0, 1.0),
+        "sigma2_zero": lambda: gap_z(1.0, 2.0, 0.0), "r_nan": lambda: gap_z(float("nan"), 2.0, 1.0),
+        "sigma2_inf": lambda: gap_z(1.0, 2.0, float("inf")), "z2_negative": lambda: e_process([-1.0]),
+        "z2_nan": lambda: e_process([float("nan")]), "lam_half": lambda: e_process([1.0], (0.5,)),
+        "flat_window": lambda: pre_window_var([0.1, 0.1, 0.2], 2, 5),
+        "one_return": lambda: pre_window_var([0.2, 0.3], 1, 5),
+    }.items():
+        try:
+            call()
+            refused[name] = False
+        except ValueError:
+            refused[name] = True
+    return {"lambdas": list(LAMBDAS), "z2_sequence": z2, "e_process": e_process(z2),
+            "pre_window_var_index3_window4": pre_window_var(returns, 3, 4),
+            "refused_by_ValueError": refused}
+
+
+if __name__ == "__main__":
+    print(json.dumps(build_results(), indent=2))
