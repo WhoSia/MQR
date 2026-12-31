@@ -1,0 +1,90 @@
+{
+  "proposition_A": {
+    "shared_passive_law": "1/25",
+    "threshold": "2/25",
+    "worlds": [
+      {
+        "p": "1/20",
+        "q": "4/5",
+        "passive_law": "1/25",
+        "action_at_threshold": "retire"
+      },
+      {
+        "p": "1/5",
+        "q": "1/5",
+        "passive_law": "1/25",
+        "action_at_threshold": "preserve"
+      }
+    ],
+    "identified_interval": {
+      "q_in_0_1": [
+        "1/25",
+        "1"
+      ],
+      "q_in_1_2_to_4_5": [
+        "1/20",
+        "2/25"
+      ],
+      "q_in_0_to_4_5": [
+        "1/20",
+        "1"
+      ],
+      "r_0_q_low_0": [
+        "0",
+        "1"
+      ],
+      "r_0_q_low_positive": [
+        "0",
+        "0"
+      ]
+    },
+    "passive_rule_min_worst_error": "1/2"
+  },
+  "proposition_B": {
+    "table_11_10_01_00": [
+      "7/200",
+      "1/200",
+      "1/200",
+      "191/200"
+    ],
+    "m": "9/200",
+    "identified_set": [
+      "9/200",
+      "1"
+    ],
+    "frozen_worlds": {
+      "p=1/20": {
+        "conditional": [
+          "7/10",
+          "1/10",
+          "1/10",
+          "1/10"
+        ],
+        "reconstructs_table": true,
+        "conditional_covariance": "3/50"
+      },
+      "p=1/5": {
+        "conditional": [
+          "7/40",
+          "1/40",
+          "1/40",
+          "31/40"
+        ],
+        "reconstructs_table": true,
+        "conditional_covariance": "27/200"
+      }
+    },
+    "conditional_independence_inversion": {
+      "p": "8/175",
+      "q_x": "7/8",
+      "q_y": "7/8",
+      "reproduces_table": true,
+      "p_ge_m": true
+    },
+    "renewed_access_cross_time": {
+      "p=1/20": "4/125",
+      "p=1/5": "1/125"
+    },
+    "shared_gate_alias_pa": "1/25"
+  }
+}
