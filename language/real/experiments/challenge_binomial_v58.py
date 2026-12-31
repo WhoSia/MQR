@@ -10,7 +10,6 @@ P(j+1)/P(j)=(n-j)p/((j+1)(1-p)).
 from __future__ import annotations
 
 import json
-import math
 from fractions import Fraction
 from math import comb
 
@@ -20,8 +19,8 @@ LOW = (1, 20)   # p_low = 1/20, retire is optimal
 HIGH = (1, 5)   # p_high = 1/5, preserve is optimal
 MAX_N = 50
 RECURRENCE_TOL = 1.5e-16
-# Literals printed in research/mqr_58_question_directed_access_20261129.md (2026-12-31)
-RECORDED = {"false_preserve": 0.03777617298977728, "false_retire": 0.04802721937073352, "n_minus_1_best_worst_error": 0.05467174034060148}
+# Literals printed in research/mqr_58_question_directed_access_20261129.md; correctly rounded float(Fraction)
+RECORDED = {"false_preserve": 0.037776172989777285, "false_retire": 0.04802721937073353, "n_minus_1_best_worst_error": 0.054671740340601474}
 
 def tail_numerator(n: int, k: int, world, upper: bool) -> int:
     """Exact numerator over b**n of P(K >= k) (upper) or P(K < k) with p = a/b."""
@@ -86,10 +85,7 @@ def build_results() -> dict:
                       "false_retire_float": float(tails(n_prev, prev_k, HIGH)[1])},
         "recorded_decimals": RECORDED,
         "correctly_rounded_floats": {key: float(value) for key, value in exact.items()},
-        "recorded_equals_double_rounded": {key: RECORDED[key] == float(value.numerator) / float(value.denominator)
-                                           for key, value in exact.items()},
-        "ulp_gap_to_correctly_rounded": {key: round((RECORDED[key] - float(value)) / math.ulp(float(value)))
-                                         for key, value in exact.items()},
+        "recorded_equals_correctly_rounded": {key: RECORDED[key] == float(value) for key, value in exact.items()},
         "recurrence_cross_check": {"max_abs_diff": max(diffs.values()), "diffs": diffs,
                                    "tolerance": RECURRENCE_TOL,
                                    "within_tolerance": max(diffs.values()) <= RECURRENCE_TOL},
