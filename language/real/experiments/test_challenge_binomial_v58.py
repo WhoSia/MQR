@@ -16,6 +16,7 @@ import challenge_binomial_v58 as c  # noqa: E402
 
 F = Fraction
 RECEIPT = REPO_ROOT / "data" / "mqr_58_challenge_binomial_results_20261231.json"
+NOTE = REPO_ROOT / "research" / "mqr_58_question_directed_access_20261129.md"
 
 
 class TailsTest(unittest.TestCase):
@@ -55,13 +56,14 @@ class SearchTest(unittest.TestCase):
         for kk in (k - 1, k + 1):
             self.assertFalse(c.tails(50, kk, c.LOW)[0] <= c.ALPHA and c.tails(50, kk, c.HIGH)[1] <= c.ALPHA)
 
-    def test_recorded_decimals_are_double_rounded_by_one_ulp(self):
+    def test_recorded_decimals_are_correctly_rounded_and_match_the_note(self):
         fp = c.tails(50, 6, c.LOW)[0]
         fr = c.tails(50, 6, c.HIGH)[1]
         prev = c.search()[1][49][1]
+        note = NOTE.read_text(encoding="utf-8")
         for key, value in (("false_preserve", fp), ("false_retire", fr), ("n_minus_1_best_worst_error", prev)):
-            self.assertEqual(c.RECORDED[key], float(value.numerator) / float(value.denominator))
-            self.assertNotEqual(c.RECORDED[key], float(value))
+            self.assertEqual(c.RECORDED[key], float(value))  # float(Fraction) is correctly rounded
+            self.assertIn(str(c.RECORDED[key])[1:], note)   # the note prints the same literal
 
 
 class RecurrenceTest(unittest.TestCase):
