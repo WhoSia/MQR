@@ -69,3 +69,50 @@ class NullLawTest(unittest.TestCase):
         vals = [s.truncated_moment(0.0625, 4, z) for z in (10, 100, 300, 1000)]
         self.assertEqual(vals, sorted(vals))
         self.assertGreater(vals[-1], 1e15)
+
+
+class CappedRepairTest(unittest.TestCase):
+    def test_capped_step_factor_at_cap_stays_below_the_mixture(self):
+        cap = s.one_step_threshold(0.05)
+        at_cap = [math.exp(lam * cap) / s.capped_f_moment(lam, 4, cap) for lam in LAMBDAS]
+        self.assertEqual(at_cap, sorted(at_cap))
+        self.assertAlmostEqual(sum(at_cap) / len(at_cap), 9.01888240891125, places=10)
+
+    @unittest.skipUnless(mpmath is not None, "mpmath not installed")
+    def test_capped_moment_agrees_with_50_digit_quadrature(self):
+        mpmath.mp.dps = 50
+        nu, cap = 4, s.one_step_threshold(0.05)
+        g = mpmath.gamma((nu + 1) / 2) / (mpmath.sqrt(nu * mpmath.pi) * mpmath.gamma(nu / 2))
+        for lam in LAMBDAS:
+            body = mpmath.quad(lambda t: 2 * g * (1 + t * t / nu) ** (-mpmath.mpf(nu + 1) / 2)
+                               * mpmath.e ** (lam * t * t), [0, mpmath.sqrt(cap)])
+            tail = mpmath.e ** (lam * cap) * mpmath.betainc(
+                mpmath.mpf(nu) / 2, mpmath.mpf(1) / 2, 0, mpmath.mpf(nu) / (nu + cap), regularized=True)
+            got = mpmath.mpf(s.capped_f_moment(lam, nu, cap))
+            self.assertLess(abs(got / (body + tail) - 1), mpmath.mpf("1e-12"))
+
+    def test_capped_e_process_truncates_at_the_cap(self):
+        cap = s.one_step_threshold(0.05)
+        self.assertEqual(s.capped_e_process([]), [1.0])
+        self.assertEqual(s.capped_e_process([1e9]), s.capped_e_process([cap]))
+        self.assertAlmostEqual(s.capped_e_process([cap])[1], 9.01888240891125, places=10)
+
+    def test_capped_e_process_refuses_bad_z2(self):
+        for z2 in (-1.0, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                s.capped_e_process([z2])
+
+
+class ReceiptTest(unittest.TestCase):
+    def test_receipt_matches_module_output(self):
+        recorded = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(recorded, json.loads(json.dumps(s.build_results())))
+
+    def test_receipt_flags_the_one_step_violation(self):
+        recorded = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(recorded["one_step_tail_exceeds_alpha"], {"0.05": [1, 2], "0.01": [1, 2, 4]})
+        self.assertAlmostEqual(recorded["capped_f"]["mixture_at_cap"], 9.01888240891125, places=10)
+
+
+if __name__ == "__main__":
+    unittest.main()
