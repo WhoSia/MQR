@@ -43,7 +43,7 @@ Compared to each replicate's baseline, **highest L/T 25** gives +1.7407 and +1.9
 
 ## Author acquisition status and next scientific admission
 
-The correspondence request drafted earlier was **actually sent** and independently verified in Gmail `SENT` at **2026-10-11 19:20:59 KST** to the correspondence address printed on original paper. [Gmail sent original](https://mail.google.com/mail/u/?authuser=15c20%40csh-h.gne.go.kr#all/1a12a7aed78be2f3). User requested a ONE-TIME SENT-ONLY check; NO reply checks, no monitoring and no additional dispatch.
+The correspondence request drafted earlier was **actually sent** and independently verified in Gmail `SENT` at **2026-10-11 19:20:59 KST** to the correspondence address printed on original paper. [Gmail sent original](https://mail.google.com/mail/u/0/#all/1a12a7aed78be2f3). User requested a ONE-TIME SENT-ONLY check; NO reply checks, no monitoring and no additional dispatch.
 
 **Current scientific verdict:** `2021_PUBLIC_PHYSICAL_KEY_TO_FROZEN_JAGS_ROW=PASS`; `SIGNAL_DEPENDENT_SELECTION_CONTRAST=EMPIRICAL_PASS_BOUNDED (HIGH25; other arms with HOLD)`; `FULL_ORIGINAL_AUTHOR_BIN_SELECTION_LOG=HOLD`; `FULL_VS_TUTORIAL_POSTERIOR_DIRECT_EFFECT=HOLD`; `ORIGINAL_2021_AUTHOR_RUNTIME_EXACT=HOLD`; `ORIGINAL_MQR_PHYSICAL_THEORY=HOLD`; `MQR-4.112=OPEN`. No new formal version proposed.
 
