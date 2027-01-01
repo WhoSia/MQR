@@ -24,3 +24,5 @@ Since E0[exp(λ z²)] = (1 − 2λ)^(−1/2), every component and the uniform mi
 ## Scope and reproduction
 
 Arithmetic and a causality invariant only. No market data are used and no empirical anytime-valid claim is made; the λ mixture and the Gaussian null are declared, not calibrated. An endpoint-only Q still cannot show the path inside a gap, so a modest e does not certify a quiet hole. Reproduce: `python3 -m unittest language/real/experiments/test_eprocess_gap_v58.py` (16 tests OK); the full experiments suite ran 538 tests OK (skipped 5).
+
+**Erratum (2027-01-02).** The claim above that z_i = R_i / √(dt_i · σ̂²_i) is N(0, 1) with σ̂²_i the unbiased variance of a finite pre-gap window does not hold: (w − 1) σ̂²_i / σ² ~ χ²_{w−1} gives z_i ~ t_{w−1} (z_i² ~ F_{1, w−1}), E0[exp(λ z_i²)] = +∞ for every λ > 0, and the Ville bound is breached (one-step size 0.1746 at w = 2; sequential 0.0724 at w = 5, N = 3). The z²-sequence arithmetic and its receipt above stand. See [mqr_58_eprocess_gap_studentized_20270102.md](mqr_58_eprocess_gap_studentized_20270102.md) for the derivation and the capped-F repair.
