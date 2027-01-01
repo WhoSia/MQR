@@ -62,3 +62,75 @@ def denominator_mass(lam, nu):
     if not (0.0 < lam < 0.5) or nu < 1:
         raise ValueError("lam must lie in (0, 1/2) and nu >= 1")
     return float(stats.chi2.cdf(2.0 * lam * nu, nu))
+
+
+def truncated_moment(lam, nu, zmax):
+    """Integral of exp(lam z) f_{F_{1,nu}}(z) over z in [0, zmax]; it rises without bound."""
+    if not (0.0 < lam < 0.5) or nu < 1 or not (zmax > 0.0):
+        raise ValueError("bad lam, nu or zmax")
+
+    def integrand(t):  # z = t^2 removes the z^-1/2 endpoint singularity
+        z = t * t
+        return 2.0 * t * math.exp(lam * z) * stats.f.pdf(z, 1, nu)
+
+    return float(integrate.quad(integrand, 0.0, math.sqrt(zmax), epsabs=1e-9, epsrel=1e-12, limit=400)[0])
+
+
+def capped_f_moment(lam, nu, cap):
+    """E_{F_{1,nu}}[exp(lam * min(Z, cap))]: finite for every finite cap, the F-calibrated factor."""
+    if not (0.0 < lam < 0.5) or nu < 1 or not (cap > 0.0):
+        raise ValueError("bad lam, nu or cap")
+
+    def integrand(t):
+        z = t * t
+        return 2.0 * t * math.exp(lam * z) * stats.f.pdf(z, 1, nu)
+
+    body = integrate.quad(integrand, 0.0, math.sqrt(cap), epsabs=1e-14, epsrel=1e-13, limit=200)[0]
+    return float(body + math.exp(lam * cap) * stats.f.sf(cap, 1, nu))
+
+
+def capped_e_process(z2s, nu=CAP_NU, cap=None, lambdas=LAMBDAS):
+    """e_0..e_n, e_k = mean_j prod_{i<=k} exp(lam_j * min(z_i^2, cap)) / M_j(nu, cap).
+
+    Under i.i.d. F_{1, nu} increments each factor has mean 1, so e_k is a nonnegative
+    martingale with E0[e_k] = 1 and Ville gives P0(sup_k e_k >= 1/alpha) <= alpha.
+    cap=None takes the 1/alpha = 20 one-step threshold of the Gaussian calibration.
+    """
+    if cap is None:
+        cap = one_step_threshold(0.05)
+    ms = [capped_f_moment(lam, nu, cap) for lam in lambdas]
+    prod = [1.0] * len(lambdas)
+    out = [1.0]
+    for z2 in z2s:
+        if not math.isfinite(z2) or z2 < 0.0:
+            raise ValueError("z^2 must be finite and non-negative")
+        step = min(z2, cap)
+        for j, (lam, m) in enumerate(zip(lambdas, ms)):
+            expo = math.exp(lam * step) if lam * step <= 709.0 else float("inf")
+            prod[j] = prod[j] * expo / m
+        out.append(sum(prod) / len(lambdas))
+    return out
+
+
+def build_results():
+    """Receipt: thresholds, one-step t tails, denominator mass, capped-F repair numbers."""
+    th = {str(a): one_step_threshold(a) for a in ALPHAS}
+    tails = {str(a): {str(nu): f_tail(th[str(a)], nu) for nu in NUS} for a in ALPHAS}
+    exceed = {str(a): [nu for nu in NUS if tails[str(a)][str(nu)] > a] for a in ALPHAS}
+    mass = {str(nu): denominator_mass(max(LAMBDAS), nu) for nu in NUS}
+    growth = {str(z): truncated_moment(0.0625, CAP_NU, z) for z in (10, 100, 300, 1000, 3000)}
+    cap = th["0.05"]
+    moments = [capped_f_moment(lam, CAP_NU, cap) for lam in LAMBDAS]
+    at_cap = [math.exp(lam * cap) / m for lam, m in zip(LAMBDAS, moments)]
+    return {
+        "alphas": list(ALPHAS), "nus": list(NUS), "lambdas": list(LAMBDAS),
+        "one_step_threshold": th, "one_step_tail": tails,
+        "one_step_tail_exceeds_alpha": exceed, "denominator_mass_le_2lam_max": mass,
+        "truncated_moment_lam_1_16_nu_4": growth,
+        "capped_f": {"nu": CAP_NU, "cap": cap, "moment_by_lambda": moments,
+                     "step_factor_at_cap": at_cap, "mixture_at_cap": sum(at_cap) / len(at_cap)},
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(build_results(), indent=2))
