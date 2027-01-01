@@ -83,3 +83,74 @@ def exact_sup_hit(nu, n_max):
         math.sqrt(q2 - t1 * t1), epsabs=1e-12, epsrel=1e-11, limit=200)[0], 0.0, t1_max,
         epsabs=1e-10, epsrel=1e-9, limit=100)[0]
     return p1 + p2 + p3
+
+
+def simulate_hit(nu, design, b=SIM_B, seed=SIM_SEED):
+    """Seeded Monte Carlo hit rates P0(sup_{n<=k} e_n >= 1/20) at CHECKPOINTS for a t_nu null.
+
+    design='disjoint': each gap is preceded by its own w = nu + 1 returns (i.i.d. increments).
+    design='rolling': a gap at every index along one return path (dependent increments).
+    """
+    if design not in ("disjoint", "rolling"):
+        raise ValueError("design must be disjoint or rolling")
+    rng = np.random.default_rng(seed)
+    w, n_max = nu + 1, max(CHECKPOINTS)
+    lam, scale = np.asarray(LAMBDAS), np.sqrt(1.0 - 2.0 * np.asarray(LAMBDAS))
+    rolling = rng.standard_normal((b, w + n_max)) if design == "rolling" else None
+    q, hit, out = np.zeros(b), np.zeros(b, dtype=bool), {}
+    for n in range(1, n_max + 1):
+        if rolling is None:
+            win, gap = rng.standard_normal((b, w)), rng.standard_normal(b)
+        else:
+            win, gap = rolling[:, n - 1:n - 1 + w], rolling[:, n - 1 + w]
+        q += gap * gap / win.var(axis=1, ddof=1)
+        with np.errstate(over="ignore"):
+            e = np.mean(np.exp(q[:, None] * lam) * scale ** n, axis=1)
+        hit |= e >= LEVEL
+        if n in CHECKPOINTS:
+            out[n] = float(hit.mean())
+    return out
+
+
+def repair_hit_rate(nu=4, b=SIM_B, seed=SIM_SEED):
+    """Seeded MC of the capped-F e-process under i.i.d. F_{1,nu}: P0(sup_{n<=100} e_n >= 20)."""
+    from studentized_gap_v58 import capped_f_moment, one_step_threshold
+
+    cap, n_max = one_step_threshold(ALPHA), max(CHECKPOINTS)
+    ms = np.asarray([capped_f_moment(lam, nu, cap) for lam in LAMBDAS])
+    z = np.minimum(np.random.default_rng(seed).f(1, nu, size=(b, n_max)), cap)
+    q, e = np.cumsum(z, axis=1), np.zeros((b, n_max))
+    for j, lam in enumerate(LAMBDAS):
+        with np.errstate(over="ignore"):
+            e += np.exp(q * lam) / ms[j] ** np.arange(1, n_max + 1) / len(LAMBDAS)
+    return float((e >= LEVEL).any(axis=1).mean())
+
+
+def build_results():
+    """Receipt: exact N <= 3 quadrature, seeded MC at CHECKPOINTS, capped-F repair hit rate."""
+    exact = {str(nu): [exact_sup_hit(nu, n) for n in EXACT_N] for nu in EXACT_NUS}
+    sim = {}
+    for design in ("disjoint", "rolling"):
+        sim[design] = {}
+        for nu in SIM_NUS:
+            rates = simulate_hit(nu, design)
+            sim[design][str(nu)] = [rates[k] for k in CHECKPOINTS]
+    return {
+        "alpha": ALPHA, "exact_nus": list(EXACT_NUS), "sim_nus": list(SIM_NUS),
+        "checkpoints": list(CHECKPOINTS), "sim_b": SIM_B, "sim_seed": SIM_SEED,
+        "mc_se_rule": "sqrt(p * (1 - p) / sim_b)",
+        "exact_sup_hit_by_nu_n1_n2_n3": exact,
+        "sim_sup_hit_by_design_nu": sim,
+        "repair_capped_f_nu4_hit_rate_n100": repair_hit_rate(),
+    }
+
+
+def format_receipt(results):
+    """JSON text with numeric arrays kept on one line (the committed receipt layout)."""
+    text = json.dumps(results, indent=2)
+    return re.sub(r"\[\s*([0-9eE.+\-,\s]+?)\s*\]",
+                  lambda m: "[" + ", ".join(x.strip() for x in m.group(1).split(",")) + "]", text)
+
+
+if __name__ == "__main__":
+    print(format_receipt(build_results()))
