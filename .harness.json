@@ -3,15 +3,7 @@
   "lab": "MQR",
   "ssot_repo": "WhoSia/dispatch-hub",
   "ssot_pin_sha": "41414a5ab8c87d97cf040bdbf126f54c98ce9c99",
-  "verify_cmd": [
-    "cargo test --offline --manifest-path crates/mqr-kernels/Cargo.toml"
-  ],
+  "verify_cmd": ["cargo test --offline --manifest-path crates/mqr-kernels/Cargo.toml"],
   "lang_policy": "Python 3 stdlib research code (language/, experiments/, tools/), std-only Rust cdylib kernel (crates/mqr-kernels), Lean and SWI-Prolog for formal checks; main only",
-  "forbidden": [
-    "force-push",
-    "AI trailers (Co-Authored-By)",
-    "branch sprawl (main only)",
-    "bot or GitHub Actions commits",
-    "a phase bump without its committed constitution"
-  ]
+  "forbidden": ["force-push", "AI trailers (Co-Authored-By)", "branch sprawl (main only)", "bot or GitHub Actions commits", "a phase bump without its committed constitution"]
 }
