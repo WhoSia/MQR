@@ -143,3 +143,85 @@ def decompose(strata):
             "weighted_effect": effect, "bias": bias, "pooled_diff": pooled,
             "identity_holds": pooled == effect + bias, "balanced": w == v,
             "bias_negative": bias < 0}
+
+
+def characterization_scan(max_total, positive=False):
+    """Check the sharp bias rule over every enumerated favorable pair up to max_total.
+
+    With delta_i > 0 the pooled difference is sum_i w_i delta_i + bias, so a non-positive
+    pooled difference needs bias < 0; balanced arms (w = v) remove the bias term exactly.
+    """
+    low = 4 if positive else 2
+    c = {"pairs": 0, "bias_negative": 0, "pooled_nonpositive": 0,
+         "pooled_nonpositive_with_nonneg_bias": 0, "balanced_pairs": 0,
+         "balanced_pooled_nonpositive": 0, "identity_failures": 0}
+    for total in range(low, max_total + 1):
+        for k1 in range(low, total - low + 1):
+            for t1 in favorable_strata(k1, positive):
+                for t2 in favorable_strata(total - k1, positive):
+                    w, v, _, _, _, effect, bias, pooled = _bias_terms((t1, t2))
+                    c["pairs"] += 1
+                    if pooled != effect + bias:
+                        c["identity_failures"] += 1
+                    if bias < 0:
+                        c["bias_negative"] += 1
+                    if pooled <= 0:
+                        c["pooled_nonpositive"] += 1
+                        if bias >= 0:
+                            c["pooled_nonpositive_with_nonneg_bias"] += 1
+                    if w == v:
+                        c["balanced_pairs"] += 1
+                        if pooled <= 0:
+                            c["balanced_pooled_nonpositive"] += 1
+    return c
+
+
+def construct_falsifier(w1, v1, s1, s2, rho=Fraction(1, 2)):
+    """Integer 2-stratum falsifier built from arm shares w1, v1 and control rates s1, s2.
+
+    A falsifier exists exactly when bias = (w1 - v1)(s1 - s2) < 0 and both control rates are
+    below 1: take delta_1 = delta_2 = eps with eps = min(1 - s1, 1 - s2, -bias) / 2, so that
+    pooled difference = eps + bias < 0. The rational cell masses are scaled to integers.
+    """
+    w1, v1, s1, s2, rho = (Fraction(x) for x in (w1, v1, s1, s2, rho))
+    b = (w1 - v1) * (s1 - s2)
+    if not (0 < w1 < 1 and 0 < v1 < 1 and 0 <= s1 < 1 and 0 <= s2 < 1 and b < 0):
+        raise ValueError("no falsifier exists for these margins")
+    eps = min(1 - s1, 1 - s2, -b) / 2
+    w, v, s = (w1, 1 - w1), (v1, 1 - v1), (s1, s2)
+    cells = []
+    for i in range(2):
+        r = s[i] + eps
+        cells.append([rho * w[i] * r, rho * w[i] * (1 - r),
+                      (1 - rho) * v[i] * s[i], (1 - rho) * v[i] * (1 - s[i])])
+    den = 1
+    for row in cells:
+        for x in row:
+            den = lcm(den, x.denominator)
+    t1, t2 = (tuple(int(x * den) for x in row) for row in cells)
+    return {"strata": (t1, t2), "scale": den, "eps": eps,
+            "pooled_diff": pooled_rate_diff((t1, t2)),
+            "verified": stratum_rate_diff(t1) > 0 and stratum_rate_diff(t2) > 0
+                        and pooled_rate_diff((t1, t2)) <= 0}
+
+
+def rate_based_simpson_census(max_total, positive=False):
+    """Lane-E recount of the claim A census with exact Fraction rates only (no cross products)."""
+    low = 4 if positive else 2
+    rows = []
+    for total in range(low, max_total + 1):
+        ties = reversals = 0
+        for k1 in range(low, total - low + 1):
+            for t1 in stratum_tables(k1, positive):
+                if stratum_rate_diff(t1) <= 0:
+                    continue
+                for t2 in stratum_tables(total - k1, positive):
+                    if stratum_rate_diff(t2) <= 0:
+                        continue
+                    p = pooled_rate_diff((t1, t2))
+                    if p == 0:
+                        ties += 1
+                    elif p < 0:
+                        reversals += 1
+        rows.append({"total": total, "ties": ties, "reversals": reversals})
+    return rows
