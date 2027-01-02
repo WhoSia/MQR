@@ -137,3 +137,52 @@ class PooledBreachTest(unittest.TestCase):
         self.assertEqual(c.scan_general(F(1))["invalid"], 5184)
 
 
+class DominanceTest(unittest.TestCase):
+    def test_dominance_breakdown_exact_rational_and_naive_margin(self):
+        star = c.dominance_breakdown(c.ARM_A, c.ARM_B)
+        self.assertEqual(star, F(21, 5))
+        self.assertEqual(c.naive_odds_margin(F(3, 4), F(1, 4)), 9)
+        self.assertEqual(c.naive_odds_margin(F(3, 4), F(1, 4)) / star, F(15, 7))
+        self.assertTrue(c.dominance_holds(F(4), c.ARM_A, c.ARM_B))
+        self.assertFalse(c.dominance_holds(F(5), c.ARM_A, c.ARM_B))
+        self.assertEqual(c.theta_bounds(star, *c.ARM_A)[0], c.theta_bounds(star, *c.ARM_B)[1])
+
+    def test_dominance_breakdown_sign_change_and_mixed_direction_table(self):
+        star = c.dominance_breakdown(c.ARM_A, c.ARM_B)
+        self.assertTrue(c.dominance_holds(star - F(1, 100), c.ARM_A, c.ARM_B))
+        self.assertFalse(c.dominance_holds(star + F(1, 100), c.ARM_A, c.ARM_B))
+        rows = c.rational_breakdowns()
+        self.assertEqual(len(rows), 14)
+        directions = {F(r["breakdown"]) > F(r["naive_odds_margin"]) for r in rows}
+        self.assertEqual(directions, {True, False})
+
+    def test_dominance_scan_counts(self):
+        row = c.dominance_scan(F(5))
+        self.assertEqual((row["naive_pass"], row["breach"]), (9, 1))
+        self.assertEqual(c.dominance_scan(F(2))["breach"], 0)
+
+
+class ReceiptTest(unittest.TestCase):
+    def test_receipt_matches_module_output(self):
+        recorded = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(recorded, json.loads(json.dumps(c.build_results())))
+
+    def test_receipt_records_breach_controls_and_repairs(self):
+        r = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(r["headline"]["classification"], "invalid")
+        self.assertTrue(r["headline"]["disjoint"])
+        self.assertTrue(all(v["equals_weighted_q"] for v in
+                            (r["controls"]["lambda_one_sharp_is_weighted_complete_case"],)))
+        self.assertTrue(r["controls"]["lambda_infinity_manski"]["equal"])
+        self.assertTrue(r["controls"]["equal_q_pooled_equals_stratified"]["equal"])
+        self.assertTrue(r["implied_marginal_or"]["escapes_conditional_range"])
+        self.assertTrue(r["envelope"]["valid_but_unattained"])
+        self.assertTrue(r["lattice"]["toy"]["attains_both_endpoints"])
+        self.assertTrue(r["lattice"]["headline_x0"]["mismatch"] == 0)
+        self.assertEqual(r["dominance"]["breakdown"], "21/5")
+        self.assertTrue(r["dominance"]["fails_at_5"])
+        self.assertEqual(r["wave"]["tests"]["before"], 589)
+
+
+if __name__ == "__main__":
+    unittest.main()
