@@ -110,3 +110,80 @@ def coverage(ratio, alpha=ALPHA, q=Q, r=R, p0=P0, p1=P1, n=N, n1=None):
     return total
 
 
+def tv_gap(ratio, q=Q, r=R):
+    """TV(Q, Q~) where Q~ is P reweighted by (1, ratio): |r - Q~(X=1)|, exact."""
+    mass = q * ratio + (1 - q)
+    return abs(r - q * ratio / mass)
+
+
+def clip_ratio(cap):
+    """Weight cap: weights (min(1/3, cap), min(3, cap)) -> ratio."""
+    return min(Fraction(3), cap) / min(Fraction(1, 3), cap)
+
+
+def mixture_ratio(lam):
+    """Shrinkage w~ = (1 - lam) + lam * w: Q~ = (1 - lam) P + lam Q, TV gap (1 - lam)/2."""
+    return (1 - lam + 3 * lam) / (1 - lam + lam / 3)
+
+
+def target_ratio(t, q=Q):
+    """Weight ratio whose reweighted covariate law has P~ (X=1) = t."""
+    return t * (1 - q) / (q * (1 - t))
+
+
+def jeffreys(k, m):
+    """Jeffreys-smoothed binomial proportion (never 0 or 1)."""
+    return Fraction(2 * k + 1, 2 * (m + 1))
+
+
+def pilot_ratio(kq, n2, kr, m):
+    """Plug-in ratio from pilot counts kq ~ Bin(n2, q) and kr ~ Bin(m, r)."""
+    qh, rh = jeffreys(kq, n2), jeffreys(kr, m)
+    return rh * (1 - qh) / (qh * (1 - rh))
+
+
+def plug_in_split(n2, m=None, alpha=ALPHA, q=Q, r=R):
+    """Exact coverage of sample-split plug-in weights (pilot n2 from P, m from Q)."""
+    m = n2 if m is None else m
+    pq = [Fraction(comb(n2, k)) * q ** k * (1 - q) ** (n2 - k) for k in range(n2 + 1)]
+    pr = [Fraction(comb(m, k)) * r ** k * (1 - r) ** (m - k) for k in range(m + 1)]
+    tot = Fraction(0)
+    for kq in range(n2 + 1):
+        for kr in range(m + 1):
+            w = pq[kq] * pr[kr]
+            if w:
+                tot += w * coverage(pilot_ratio(kq, n2, kr, m), alpha, q, r)
+    return tot
+
+
+def plug_in_insample(m, alpha=ALPHA, q=Q, r=R):
+    """In-sample plug-in: q~ from the calibration X's themselves (n1), r~ from a pilot m."""
+    pk = [Fraction(comb(m, k)) * r ** k * (1 - r) ** (m - k) for k in range(m + 1)]
+    tot = Fraction(0)
+    for n1 in range(N + 1):
+        pn1 = Fraction(comb(N, n1)) * q ** n1 * (1 - q) ** (N - n1)
+        qh = jeffreys(n1, N)
+        for kr in range(m + 1):
+            if pk[kr]:
+                rh = jeffreys(kr, m)
+                ratio = rh * (1 - qh) / (qh * (1 - rh))
+                tot += pn1 * pk[kr] * coverage(ratio, alpha, q, r, n1=n1)
+    return tot
+
+
+def tv_ball(alpha=ALPHA, den=48):
+    """Sweep every target law on the grid t = i/den: worst coverage at each TV gap."""
+    rows = []
+    for i in range(1, den):
+        t = Fraction(i, den)
+        cov = coverage(target_ratio(t), alpha)
+        d = abs(R - t)
+        rows.append({"t": str(t), "delta": float(d), "coverage": float(cov),
+                     "slack": float(cov - (1 - alpha - d))})
+    breach = [row for row in rows if row["coverage"] < float(1 - alpha)]
+    return {"rows": rows,
+            "delta_star": min((row["delta"] for row in breach), default=None),
+            "min_coverage": min(row["coverage"] for row in rows),
+            "min_bound_slack": min(row["slack"] for row in rows)}
+
+
