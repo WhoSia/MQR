@@ -82,3 +82,85 @@ class CoverageExactnessTest(unittest.TestCase):
         self.assertEqual(c.coverage(F(1), alpha=F(-1, 4)), 1)
 
 
+class FamiliesTest(unittest.TestCase):
+    def test_controls_and_weight_families_cross_the_floor(self):
+        self.assertGreaterEqual(c.coverage(c.TRUE_RATIO), 1 - c.ALPHA)
+        self.assertGreaterEqual(c.coverage(F(1), q=c.Q, r=c.Q), 1 - c.ALPHA)
+        self.assertLess(c.coverage(F(1)), 1 - c.ALPHA)
+        self.assertLess(c.coverage(c.clip_ratio(F(1))), 1 - c.ALPHA)
+        self.assertGreater(c.coverage(c.clip_ratio(F(2))), 1 - c.ALPHA)
+        self.assertLess(c.coverage(c.mixture_ratio(F(1, 2))), 1 - c.ALPHA)
+        self.assertGreater(c.coverage(c.mixture_ratio(F(3, 4))), 1 - c.ALPHA)
+
+    def test_tv_ball_sweep_respects_the_bound_and_finds_a_breach(self):
+        ball = c.tv_ball()
+        self.assertGreaterEqual(ball["min_bound_slack"], 0)
+        self.assertLess(ball["min_coverage"], float(1 - c.ALPHA))
+        self.assertAlmostEqual(ball["delta_star"], 10 / 48)
+        self.assertTrue(all(row["coverage"] >= 1 - float(c.ALPHA) - row["delta"] - 1e-12
+                            for row in ball["rows"]))
+
+    def test_split_pilot_grows_with_pilot_size_and_breaches_at_two(self):
+        vals = [c.plug_in_split(s) for s in (2, 3, 4, 16)]
+        self.assertEqual(vals, sorted(vals))
+        self.assertLess(vals[0], 1 - c.ALPHA)
+        self.assertGreater(vals[-1], 1 - c.ALPHA)
+        self.assertLess(c.plug_in_insample(8), 1)
+
+    def test_two_test_points_break_simultaneous_coverage_bonferroni_repairs(self):
+        q1, q2 = c.simultaneous_two_test_points(c.ALPHA)
+        h1, h2 = c.simultaneous_two_test_points(c.ALPHA / 2)
+        self.assertGreaterEqual(q1, 1 - c.ALPHA)
+        self.assertLess(q2, 1 - c.ALPHA)
+        self.assertGreaterEqual(h2, 1 - c.ALPHA)
+        self.assertGreater(h1, q1)
+
+
+class RepairTest(unittest.TestCase):
+    def test_tv_inflation_restores_coverage_for_misspecified_weights(self):
+        for rho in (c.clip_ratio(F(4, 3)), c.clip_ratio(F(3, 2)), c.clip_ratio(F(2)),
+                    c.mixture_ratio(F(5, 8)), c.mixture_ratio(F(6, 8)), c.mixture_ratio(F(7, 8))):
+            d = c.tv_gap(rho)
+            self.assertLess(d, c.ALPHA)
+            self.assertGreaterEqual(c.coverage(rho, c.ALPHA - d), 1 - c.ALPHA)
+
+    def test_clopper_pearson_grid_interval_covers_every_rational_p(self):
+        n = 4
+        for j in range(0, 21):
+            p = F(j, 20)
+            mass = sum(F(math.comb(n, k)) * p ** k * (1 - p) ** (n - k)
+                       for k in range(n + 1)
+                       if c.cp_interval(k, n)[0] <= p <= c.cp_interval(k, n)[1])
+            self.assertGreaterEqual(mass, 1 - c.BETA)
+        self.assertEqual(c.cp_interval(6, 24), (F(19, 200), F(47, 100)))
+        self.assertEqual(c.cp_interval(0, 8)[0], 0)
+        self.assertEqual(c.cp_interval(8, 8)[1], 1)
+
+    def test_data_driven_repair_is_valid_and_vacuous_at_alpha_quarter(self):
+        rep = c.data_driven_repair(16)
+        self.assertTrue(rep["guaranteed"])
+        self.assertEqual(rep["coverage"], 1.0)
+        self.assertEqual(rep["vacuous_prob"], 1.0)
+
+
+class ReceiptTest(unittest.TestCase):
+    def test_receipt_matches_module_output(self):
+        recorded = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(recorded, json.loads(json.dumps(c.build_results())))
+
+    def test_receipt_records_breaches_controls_and_repairs(self):
+        r = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(r["controls"]["oracle_shift"], 0.75)
+        self.assertGreaterEqual(r["controls"]["no_shift_unweighted"], 0.75)
+        self.assertLess(r["controls"]["unweighted_shift"], 0.75)
+        self.assertTrue(any(row["breach"] for row in r["clip_cap"]))
+        self.assertTrue(any(not row["breach"] for row in r["clip_cap"]))
+        self.assertTrue(all(row["valid"] for row in r["repair_tv_inflation"]))
+        self.assertTrue(r["repair_data_driven"]["alpha_half_pilot24"]["guaranteed"])
+        self.assertTrue(r["repair_data_driven"]["alpha_half_pilot32"]["guaranteed"])
+        self.assertLess(r["cross_lane_two_test_points"]["alpha_quarter"]["simultaneous"], 0.75)
+        self.assertGreaterEqual(r["cross_lane_two_test_points"]["alpha_eighth_bonferroni"]["simultaneous"], 0.75)
+
+
+if __name__ == "__main__":
+    unittest.main()
