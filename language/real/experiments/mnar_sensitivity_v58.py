@@ -426,3 +426,50 @@ def _design_block():
     }
 
 
+def _scan_block():
+    """Receipt part 2: pooling scans, pooling map, lattice rows and dominance."""
+    (p0, q0), (p1, q1) = HEAD_STRATA
+    return {
+        "pooling_scan": [scan_general(lam) for lam in LAMBDAS],
+        "pooling_map": {
+            "equal_pi": [scan_equal_pi(lam) for lam in (Fraction(2), Fraction(3), Fraction(5), Fraction(10))],
+            "equal_q_mismatches": {str(lam): scan_equal_q(lam) for lam in LAMBDAS}},
+        "lattice": {
+            "toy": _lattice_row(Fraction(3), Fraction(1, 2), Fraction(1, 2), 8),
+            "headline_x0": _lattice_row(LAMBDA, p0, q0, 2090),
+            "headline_x1": _lattice_row(LAMBDA, p1, q1, 2090),
+        },
+        "dominance": {
+            "arm_a": [str(ARM_A[0]), str(ARM_A[1])], "arm_b": [str(ARM_B[0]), str(ARM_B[1])],
+            "breakdown": str(dominance_breakdown(ARM_A, ARM_B)),
+            "breakdown_float": float(dominance_breakdown(ARM_A, ARM_B)),
+            "naive_odds_margin": str(naive_odds_margin(ARM_A[1], ARM_B[1])),
+            "naive_over_breakdown": str(naive_odds_margin(ARM_A[1], ARM_B[1])
+                                        / dominance_breakdown(ARM_A, ARM_B)),
+            "holds_at_4": dominance_holds(Fraction(4), ARM_A, ARM_B),
+            "fails_at_5": not dominance_holds(Fraction(5), ARM_A, ARM_B),
+            "rational_breakdowns": rational_breakdowns(),
+            "scan": [dominance_scan(lam) for lam in (Fraction(2), Fraction(3), Fraction(4),
+                                                     Fraction(5), Fraction(10))],
+        },
+    }
+
+
+def build_results():
+    """Assemble the receipt JSON (all numbers derived from the module above)."""
+    return {**_contract_block(), **_design_block(), **_scan_block()}
+
+
+def _lattice_row(lam, pi, q, d):
+    row = lattice_check(lam, pi, q, d)
+    return {"lambda": str(lam), "pi": str(pi), "q": str(q), "d": row["d"], "points": row["points"],
+            "admissible": row["admissible"], "mismatch": row["mismatch"],
+            "min_theta": str(row["min_theta"]), "max_theta": str(row["max_theta"]),
+            "bound_lo": str(row["bound_lo"]), "bound_hi": str(row["bound_hi"]),
+            "attains_both_endpoints": row["min_theta"] == row["bound_lo"]
+                                      and row["max_theta"] == row["bound_hi"],
+            "endpoints_on_grid": row["endpoints_on_grid"]}
+
+
+if __name__ == "__main__":
+    print(json.dumps(build_results(), indent=2))
