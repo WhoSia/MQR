@@ -82,3 +82,58 @@ class BoundsAndAttainmentTest(unittest.TestCase):
             self.assertTrue(row["endpoints_on_grid"])
 
 
+class PooledBreachTest(unittest.TestCase):
+    def test_pooled_breach_headline_is_disjoint_and_witnessed(self):
+        s_lo, s_hi = c.stratified_bounds(c.HEAD_STRATA, c.RHO, c.LAMBDA)
+        p_lo, p_hi = c.pooled_bounds(c.HEAD_STRATA, c.RHO, c.LAMBDA)
+        self.assertEqual((s_lo, s_hi), (F(21037, 62700), F(26167, 62700)))
+        self.assertEqual((p_lo, p_hi), (F(9047, 13700), F(15853, 19300)))
+        self.assertGreater(p_lo, s_hi)
+        self.assertEqual(c.classify(c.HEAD_STRATA, c.RHO, c.LAMBDA)[0], "invalid")
+        witness = sum(w * c.extremal_law(c.LAMBDA, *st, upper=True)["theta"]
+                      for w, st in ((1 - c.RHO, c.HEAD_STRATA[0]), (c.RHO, c.HEAD_STRATA[1])))
+        self.assertEqual(witness, s_hi)
+        self.assertTrue(witness < p_lo)
+
+    def test_pooling_map_equal_pi_valid_loose_and_equal_q_exact(self):
+        strata = ((F(1, 2), F(1, 10)), (F(1, 2), F(9, 10)))
+        self.assertEqual(c.classify(strata, F(1, 2), F(2))[0], "loose")
+        s = c.stratified_bounds(strata, F(1, 2), F(2))
+        p = c.pooled_bounds(strata, F(1, 2), F(2))
+        self.assertTrue(p[0] < s[0] < s[1] < p[1])
+        eq_q = ((F(1, 4), F(1, 2)), (F(3, 4), F(1, 2)))
+        self.assertEqual(c.stratified_bounds(eq_q, F(1, 2), F(2)),
+                         c.pooled_bounds(eq_q, F(1, 2), F(2)))
+        self.assertEqual(c.scan_equal_pi(F(2))["invalid"], 0)
+        self.assertEqual(c.scan_equal_pi(F(2))["loose"], 648)
+        self.assertEqual(c.scan_equal_q(F(2)), 0)
+
+    def test_limits_infinity_manski_equality(self):
+        manski = c.manski_bounds(c.HEAD_STRATA, c.RHO)
+        pi_bar, q_bar = c.marginals(c.HEAD_STRATA, c.RHO)
+        self.assertEqual(manski, (F(83, 300), F(91, 100)))
+        self.assertEqual((pi_bar * q_bar, pi_bar * q_bar + 1 - pi_bar), manski)
+        big = c.stratified_bounds(c.HEAD_STRATA, c.RHO, F(10 ** 9))
+        self.assertAlmostEqual(float(big[0]), float(manski[0]), places=5)
+        self.assertAlmostEqual(float(big[1]), float(manski[1]), places=5)
+
+    def test_implied_marginal_or_escapes_conditional_range(self):
+        lo, hi = c.implied_marginal_or(c.HEAD_STRATA, c.RHO, c.LAMBDA)
+        self.assertEqual((lo, hi), (F(256387, 23814), F(298966, 9963)))
+        self.assertGreater(lo, c.LAMBDA)
+        self.assertGreater(hi, lo)
+
+    def test_envelope_bound_valid_but_unattained(self):
+        s_lo, s_hi = c.stratified_bounds(c.HEAD_STRATA, c.RHO, c.LAMBDA)
+        e_lo, e_hi = c.envelope_bounds(c.HEAD_STRATA, c.RHO, c.LAMBDA)
+        self.assertEqual((e_lo, e_hi), (F(109, 1900), F(1719, 1900)))
+        self.assertLessEqual(e_lo, s_lo)
+        self.assertGreater(e_hi, s_hi)
+
+    def test_scan_counts_at_lambda_two(self):
+        row = c.scan_general(F(2))
+        self.assertEqual((row["invalid"], row["loose"], row["exact"]), (5112, 720, 729))
+        self.assertAlmostEqual(row["max_invalid_gap"], 0.2828643256832374)
+        self.assertEqual(c.scan_general(F(1))["invalid"], 5184)
+
+
