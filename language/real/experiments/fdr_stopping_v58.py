@@ -164,3 +164,47 @@ def staggered_tau_tail(threshold, looks):
     return tail
 
 
+def build_results():
+    rules = {
+        "fixed_bh": lambda n, a, b: bh_reject(pval(n, a), pval(n, b)) if n == LOOKS else (False, False),
+        "peeking_bh": lambda n, a, b: bh_reject(pval(n, a), pval(n, b)),
+        "fixed_ebh": lambda n, a, b: ebh_reject(e_value(n, a), e_value(n, b)) if n == LOOKS else (False, False),
+        "peeking_ebh": lambda n, a, b: ebh_reject(e_value(n, a), e_value(n, b)),
+    }
+    global_null, partial_null, reach = {}, {}, {}
+    for name, rule in rules.items():
+        g, _ = lattice_run(rule, P0, P0)
+        r, f = lattice_run(rule, P1, P0)
+        global_null[name], partial_null[name], reach[name] = float(g), float(f), float(r)
+    pmf = sup_e_pmf()
+    e_sup = sum(top * p for top, p in pmf.items())
+    tau1, tau2 = staggered_tau_means(LOOKS)
+    return {
+        "wave": {"lane": "D", "base_commit": "e8e9c946cef97d415ccacf769c61df5cdabf9b0c",
+                 "question": "does BH re-applied every look and stopped at the first rejection keep FDR <= alpha, "
+                             "and does stopped e-BH on per-stream e-processes keep it?",
+                 "falsifier": "exact global-null FDR (= FWER) above alpha = 0.05 for a procedure claimed valid",
+                 "repair": "e-BH on e-processes at a stopping time of the joint filtration",
+                 "negative_control": "fixed-look BH and e-BH stay <= alpha; E0[e_n] = 1 exactly",
+                 "tests": {"before": 563, "after": 575, "skipped": 5}},
+        "protocol": {"m": M, "looks": LOOKS, "alpha": float(ALPHA), "null_p": float(P0),
+                     "alt_p": float(P1), "e_mixture": [float(a) for a in ALTS],
+                     "p_value": "one-sided exact binomial upper tail",
+                     "e_value": "equal likelihood-ratio mixture",
+                     "arithmetic": "exact Fraction lattice DP and path counting"},
+        "global_null_fwer": global_null,
+        "partial_null_fdr": partial_null,
+        "alternative_ever_reject": reach,
+        "running_max": {"E_sup_e_null": float(e_sup),
+                        "P_sup_ge_10_20_40": [float(sum(p for t, p in pmf.items() if t >= x)) for x in (10, 20, 40)],
+                        "ebh_on_max_global_null_fwer": float(ebh_on_max_fwer()),
+                        "alpha_times_E_sup": float(ALPHA * e_sup)},
+        "staggered": {"E_M1_tau": float(tau1), "E_M2_tau": float(tau2),
+                      "P_M1_tau_ge_20": float(staggered_tau_tail(20, LOOKS)),
+                      "ever_reject_N20": float(staggered_ever(LOOKS)),
+                      "ever_reject_N300": float(staggered_ever(300))},
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(build_results(), indent=2))
