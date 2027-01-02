@@ -13,6 +13,18 @@ MQR investigates how scientific and mathematical knowledge becomes possible, wha
 
 The historical trajectory runs from measurement and observational equivalence (0.X), through scientific individuality and cross-domain lawhood (1.X), evidence transport and prospective validation (3.X), fallible reference standards and physical identifiability (4.X), to sustained philosophical and historical inquiry (5.0–5.1). This is a *selective thematic reconstruction*, not a certification that every intervening version or result has been revalidated.
 
+## Current state — 2027-01-02 (HEAD `d777c72d`)
+
+- **Phase 5.8 stays active** (pointer table: [`doctrine/CURRENT.md`](doctrine/CURRENT.md)); each 5.8 wave declares its contract before the result (lane · question · falsifier · repair · negative control · base commit).
+- **Topic rotation board (owner direction, 2027-01-02):** [`docs/RESEARCH_TOPIC_ROTATION.md`](docs/RESEARCH_TOPIC_ROTATION.md) — lanes A (e-processes) · B (conformal/finite-sample) · C (Pareto/MNAR) · D (adaptive stopping/FDR) · E (numerical verification) · F (counterexample hunting); at most 2 consecutive deep waves per lane, a fresh lane at least every 4 waves.
+- **Latest waves (newest first):**
+  - Q473 lane F — minimal exact counterexamples to stratum pooling (Simpson tie at N=8, reversal at N=9, bias decomposition repair) and conjunctive likelihood ratios (4-atom support, unique N=8 law, Fréchet guarantee) — [note](research/mqr_58_minimal_evidence_counterexamples_20270102.md);
+  - Q470 lane C — binary MNAR odds-ratio sensitivity: sharp stratum bounds, pooled marginal-table shortcut breach, exact dominance breakdown — [note](research/mqr_58_mnar_pooled_sensitivity_20270102.md);
+  - Q467 lane B — weighted split conformal under estimated, clipped or shrunk likelihood ratios: exact finite-sample coverage, TV-gap bound, repair — [note](research/mqr_58_conformal_weight_shift_20270102.md);
+  - Q461 lane D — BH under optional stopping vs e-BH at a stopping time — [note](research/mqr_58_fdr_optional_stopping_20270102.md);
+  - Q441 lane A — studentized gap e-process t-null breach, capped-F repair — [note](research/mqr_58_eprocess_gap_studentized_20270102.md).
+- **Tests at HEAD:** `python3 -m unittest language/real/experiments/test_minimal_evidence_counterexamples_v58.py` → 17 tests OK; the full experiments suite ran 622 tests OK (skipped 5) at the lane F wave (from 605 OK on `7c50e3f`).
+
 ## Canonical workspace
 
 - [MQR 5.0 research notebook](https://app.notion.com/p/400ef561cf9281f9bba6cfc7cfbe7686)
