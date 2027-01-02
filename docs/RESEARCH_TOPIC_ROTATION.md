@@ -55,6 +55,7 @@ The receipt JSON carries the same fields plus exact test counts before and after
 
 | Date | Wave | Lane | Question | Verdict | Note |
 |---|---|---|---|---|---|
+| 2027-01-02 | Q473 | F | minimal exact counterexamples to two evidence-combination claims: stratum pooling (Simpson) with 8/9-person tie and reversal witnesses, bias repair, and conjunctive likelihood ratios (4-atom support, unique 8-count law, Frechet guarantee) | falsified + repaired | `research/mqr_58_minimal_evidence_counterexamples_20270102.md` |
 | 2027-01-02 | Q470 | C | binary MNAR odds-ratio sensitivity: sharp stratum bounds, pooled marginal-table shortcut breach, exact dominance breakdown | falsified + repaired | `research/mqr_58_mnar_pooled_sensitivity_20270102.md` |
 | 2027-01-02 | Q467 | B | weighted split conformal under estimated, clipped or shrunk likelihood ratios: exact finite-sample coverage, TV-gap bound, TV-inflation repair | falsified + repaired | `research/mqr_58_conformal_weight_shift_20270102.md` |
 | 2027-01-02 | Q461 | D | BH under optional stopping vs e-BH at a stopping time; running-max and staggered local-filtration boundaries | falsified + repaired | `research/mqr_58_fdr_optional_stopping_20270102.md` |
