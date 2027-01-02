@@ -164,3 +164,68 @@ class ConjunctionMinimalTest(unittest.TestCase):
         self.assertEqual(pos["first"]["witnesses"], [[(1, 3, 3, 1), (4, 1, 1, 2)]])
         self.assertEqual([r["laws"] for r in pos["rows"]], [0, 0, 0, 1, 4, 10, 20, 35])
         self.assertEqual([r["witnesses"] for r in pos["rows"]], [0, 0, 0, 0, 0, 0, 0, 1])
+
+
+class FrechetRepairTest(unittest.TestCase):
+    def test_frechet_interval_and_guarantee(self):
+        gh, gn = (0, 2, 2, 6), (5, 0, 0, 5)
+        self.assertEqual(c.frechet_interval(gh, gn), (F(6, 5), None))
+        self.assertTrue(c.frechet_guarantee(gh, gn))
+        self.assertEqual(c.frechet_interval(*c.B_POSITIVE_MIN), (F(0), None))
+        self.assertFalse(c.frechet_guarantee(*c.B_POSITIVE_MIN))
+        self.assertTrue(c.frechet_guarantee((0, 2, 2, 6), (4, 1, 1, 4)))
+        self.assertEqual(c.frechet_interval((0, 2, 2, 6), (4, 1, 1, 4))[0], F(3, 5))
+        with self.assertRaises(ValueError):
+            c.frechet_interval((0, 2, 2, 6), (1, 3, 3, 1))
+        with self.assertRaises(ValueError):
+            c.frechet_interval((4, 0, 0, 0), (2, 1, 0, 1))
+        with self.assertRaises(ValueError):
+            c.frechet_guarantee((0, 2, 2, 6), (1, 3, 3, 1))
+
+    def test_couplings_and_extreme_likelihood_ratios(self):
+        self.assertEqual(c.coupling_from_marginals(F(1, 2), F(1, 2), 0),
+                         (F(1, 2), F(1, 2), F(1, 2), F(0)))
+        self.assertEqual(c.coupling_from_marginals(F(1, 2), F(1, 2), F(1, 2)),
+                         (F(1, 2), F(0), F(0), F(1, 2)))
+        with self.assertRaises(ValueError):
+            c.coupling_from_marginals(F(1, 2), F(1, 2), F(3, 5))
+        gh, gn = (0, 2, 2, 6), (5, 0, 0, 5)
+        self.assertEqual(c.extreme_lr(gh, gn, minimize=True)["lr"], F(6, 5))
+        self.assertEqual(c.extreme_lr(gh, gn, minimize=False)["lr"], "inf")
+        self.assertEqual(c.extreme_lr(*c.B_POSITIVE_MIN, minimize=True)["lr"], F(0))
+        self.assertEqual(c.extreme_lr(*c.B_POSITIVE_MIN, minimize=False)["lr"], "inf")
+
+    def test_frechet_check_and_ci_check(self):
+        check = c.frechet_check(6)
+        self.assertEqual(check["pairs"], 5325)
+        self.assertEqual([check[k] for k in ("interval_violations", "min_unattained",
+                                             "max_unattained", "guarantee_mismatch")], [0, 0, 0, 0])
+        ci = c.ci_check(12)
+        self.assertEqual((ci["independent_laws"], ci["favorable_pairs"],
+                          ci["product_failures"], ci["breaches"]), (39, 63, 0, 0))
+        self.assertTrue(c.conditionally_independent((1, 2, 2, 4)))
+        self.assertFalse(c.conditionally_independent((1, 3, 3, 1)))
+        self.assertEqual(c.lr_via_bayes_odds(F(1, 2), F(3, 8)), F(4, 3))
+        self.assertEqual(c.lr_via_bayes_odds(F(0), F(1, 4)), F(0))
+
+
+class ReceiptTest(unittest.TestCase):
+    def test_receipt_json_matches_build_results(self):
+        receipt = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        built = json.loads(json.dumps(c.build_results()))
+        self.assertEqual(receipt, built)
+        self.assertEqual(receipt["wave"]["lane"], "F")
+        self.assertEqual(receipt["wave"]["base_commit"], c.BASE_COMMIT)
+        self.assertEqual(receipt["wave"]["tests"]["before"], 605)
+        self.assertEqual(receipt["wave"]["tests"]["after"], c.TESTS_AFTER)
+        self.assertEqual(receipt["wave"]["tests"]["skipped"], 5)
+        self.assertTrue(receipt["cross_lane"]["claim_a_rate_recount_matches"])
+        self.assertTrue(receipt["cross_lane"]["claim_a_positive_rate_recount_matches"])
+        for row in receipt["cross_lane"]["claim_b_bayes_odds"].values():
+            self.assertTrue(row["matches_triplet"])
+        self.assertEqual(receipt["claim_a_pooling"]["minimal"]["zeros_allowed"]["tie_total"], 8)
+        self.assertEqual(receipt["claim_a_pooling"]["minimal"]["positive_cells"]["reversal_total"], 19)
+        self.assertEqual(
+            receipt["claim_b_conjunction"]["minimal_counts"]["positive_cells"]["first"]["total"], 8)
+        self.assertTrue(receipt["claim_a_pooling"]["controls"]["no_falsifier_below_minimal"])
+        self.assertTrue(receipt["claim_b_conjunction"]["controls"]["support_le_3_blocked"])
