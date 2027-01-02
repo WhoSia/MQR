@@ -278,3 +278,80 @@ def conjunction_census(max_total, positive=False):
             first = {"total": total, "laws": len(ls), "count": len(witnesses),
                      "witnesses": witnesses}
     return {"positive": positive, "rows": rows, "first": first}
+
+
+def atom_table(atom):
+    """The deterministic 2x2 law (counts over 00, 01, 10, 11) that puts all mass on one atom."""
+    x1, x2 = atom
+    cells = [0, 0, 0, 0]
+    cells[2 * x1 + x2] = 1
+    return tuple(cells)
+
+
+def singleton_obstruction(side, atom):
+    """Reason a one-atom law on `side` ('H' or 'notH') at `atom` cannot sit in a falsifier.
+
+    A deterministic H law needs p1 > p1' (p1 = 0 blocks), p2 > p2' (p2 = 0 blocks) and
+    q < q' (q = 1 blocks); a deterministic not-H law needs p1' < p1 (p1' = 1 blocks),
+    p2' < p2 (p2' = 1 blocks) and q' > q (q' = 0 blocks). Returns None if no obstruction.
+    """
+    law = atom_table(atom)
+    p1, p2, q11, n = marginal_counts(law)
+    if side == "H":
+        if p1 == 0:
+            return "p1(H)=0 cannot exceed p1(notH)>=0"
+        if p2 == 0:
+            return "p2(H)=0 cannot exceed p2(notH)>=0"
+        if q11 == n:
+            return "q(H)=1 cannot be below q(notH)<=1"
+    elif side == "notH":
+        if p1 == n:
+            return "p1(notH)=1 cannot be below p1(H)<=1"
+        if p2 == n:
+            return "p2(notH)=1 cannot be below p2(H)<=1"
+        if q11 == 0:
+            return "q(notH)=0 cannot exceed q(H)>=0"
+    else:
+        raise ValueError("side must be 'H' or 'notH'")
+    return None
+
+
+def support_scan():
+    """Enumerate every support pair (S_H, S_notH) with |S_H| + |S_notH| <= 3.
+
+    Total support <= 3 forces one side onto a single atom, and singleton_obstruction blocks
+    every atom on both sides: no falsifier exists with fewer than four atoms.
+    """
+    patterns = blocked = 0
+    for k_h in range(1, 3):
+        for k_n in range(1, 4 - k_h):
+            for s_h in combinations(ATOMS, k_h):
+                for s_n in combinations(ATOMS, k_n):
+                    patterns += 1
+                    if k_h == 1:
+                        hit = singleton_obstruction("H", s_h[0]) is not None
+                    else:
+                        hit = singleton_obstruction("notH", s_n[0]) is not None
+                    blocked += int(hit)
+    return {"patterns": patterns, "blocked": blocked, "all_blocked": patterns == blocked}
+
+
+def _ratio(x, y):
+    if y == 0:
+        return "inf" if x > 0 else None
+    return Fraction(x, y)
+
+
+def lr_triplet(law_h, law_n):
+    """Exact (LR1, LR2, LRjoint) from counts; 'inf' for x>0 over 0, None for 0/0."""
+    if sum(law_h) != sum(law_n):
+        raise ValueError("laws must share a total N")
+    a1, a2, aq, _ = marginal_counts(law_h)
+    b1, b2, bq, _ = marginal_counts(law_n)
+    return _ratio(a1, b1), _ratio(a2, b2), _ratio(aq, bq)
+
+
+def conditionally_independent(law):
+    """2x2 rank-one test n00*n11 == n01*n10: X1 and X2 independent given this law's condition."""
+    n00, n01, n10, n11 = law
+    return n00 * n11 == n01 * n10
