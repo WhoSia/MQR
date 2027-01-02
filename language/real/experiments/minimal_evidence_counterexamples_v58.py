@@ -646,3 +646,30 @@ def _claim_b_block():
                                         for r in zeros["rows"] if r["total"] < 4),
         },
     }
+
+
+def _cross_lane_block():
+    """Lane-E independent recounts: rate-only claim A census and Bayes-odds likelihood ratios."""
+    recomputed = {"zeros_allowed": rate_based_simpson_census(9, False),
+                  "positive_cells": rate_based_simpson_census(19, True)}
+    zeros, pos = simpson_census(9, False), simpson_census(19, True)
+    odds = {}
+    for name, (h, nh) in (("support_min", B_SUPPORT_MIN), ("positive_min", B_POSITIVE_MIN)):
+        ph, pn = marginal_probs(h), marginal_probs(nh)
+        rebuilt = [lr_via_bayes_odds(ph[k], pn[k]) for k in ("p1", "p2", "q11")]
+        odds[name] = {"lr1": str(rebuilt[0]), "lr2": str(rebuilt[1]), "lr_joint": str(rebuilt[2]),
+                      "matches_triplet": [str(v) for v in lr_triplet(h, nh)]
+                                         == [str(v) for v in rebuilt]}
+    return {"claim_a_rate_recount_matches": recomputed["zeros_allowed"] == zeros["rows"],
+            "claim_a_positive_rate_recount_matches": recomputed["positive_cells"] == pos["rows"],
+            "claim_b_bayes_odds": odds}
+
+
+def build_results():
+    """Assemble the receipt JSON (every number derived from the functions above)."""
+    return {**_contract_block(), "claim_a_pooling": _claim_a_block(),
+            "claim_b_conjunction": _claim_b_block(), "cross_lane": _cross_lane_block()}
+
+
+if __name__ == "__main__":
+    print(json.dumps(build_results(), indent=2))
