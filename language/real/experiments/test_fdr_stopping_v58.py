@@ -59,3 +59,85 @@ class DecisionRulesTest(unittest.TestCase):
         self.assertEqual(f.ebh_reject(Fraction(399, 10), Fraction(1)), (False, False))
 
 
+class LatticeTest(unittest.TestCase):
+    def test_lattice_run_matches_path_enumeration(self):
+        looks = 4
+        rule = lambda n, a, b: f.bh_reject(f.pval(n, a), f.pval(n, b))
+        ever, fdr = f.lattice_run(rule, f.P1, f.P0, looks=looks)
+        ever_e, fdr_e = Fraction(0), Fraction(0)
+        for path in itertools.product((0, 1), repeat=2 * looks):
+            prob = Fraction(1)
+            for i in range(looks):
+                prob *= (f.P1 if path[2 * i] else 1 - f.P1) * (f.P0 if path[2 * i + 1] else 1 - f.P0)
+            a = b = 0
+            for n in range(1, looks + 1):
+                a, b = a + path[2 * (n - 1)], b + path[2 * (n - 1) + 1]
+                r1, r2 = rule(n, a, b)
+                if r1 or r2:
+                    ever_e += prob
+                    if r2:
+                        fdr_e += prob / (int(r1) + int(r2))
+                    break
+        self.assertEqual((ever, fdr), (ever_e, fdr_e))
+
+    def test_sup_e_pmf_is_a_probability_law_and_respects_ville(self):
+        pmf = f.sup_e_pmf()
+        self.assertEqual(sum(pmf.values()), Fraction(1))
+        e_sup = sum(top * p for top, p in pmf.items())
+        self.assertGreater(e_sup, 1)
+        for t in (10, 20, 40):
+            self.assertLessEqual(sum(p for top, p in pmf.items() if top >= t), Fraction(1, t))
+        self.assertLessEqual(f.ebh_on_max_fwer(), f.ALPHA)
+        self.assertGreater(f.ebh_on_max_fwer(), 0)
+
+    def test_staggered_tau_means_match_path_enumeration(self):
+        for looks in (1, 2, 3, 5):
+            total1 = total2 = Fraction(0)
+            for u in itertools.product((1, -1), repeat=looks + 1):
+                tau = looks
+                for n in range(1, looks + 1):
+                    if u[n] == -1:
+                        tau = n
+                        break
+                m1 = m2 = Fraction(1)
+                for i in range(tau):
+                    m1 *= Fraction(2 + u[i], 2)
+                    m2 *= Fraction(2 + u[i + 1], 2)
+                total1 += m1
+                total2 += m2
+            self.assertEqual(total1 / 2 ** (looks + 1), 2 - Fraction(3, 4) ** (looks - 1))
+            self.assertEqual(total2 / 2 ** (looks + 1), Fraction(1))
+            self.assertEqual(f.staggered_tau_means(looks), (2 - Fraction(3, 4) ** (looks - 1), Fraction(1)))
+
+    def test_staggered_boundaries_stay_below_alpha_and_tail(self):
+        self.assertLessEqual(f.staggered_ever(20), f.ALPHA)
+        self.assertLessEqual(f.staggered_ever(300), f.ALPHA)
+        self.assertLess(f.staggered_ever(20), f.staggered_ever(300))
+        self.assertEqual(f.staggered_tau_tail(20, f.LOOKS), Fraction(9, 2048))
+        self.assertLessEqual(f.staggered_tau_tail(20, f.LOOKS), Fraction(1, 20))
+        with self.assertRaises(ValueError):
+            f.ebh_reject(Fraction(1), Fraction(1), alpha=0)
+
+
+class ReceiptTest(unittest.TestCase):
+    def test_receipt_matches_module_output(self):
+        recorded = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertEqual(recorded, json.loads(json.dumps(f.build_results())))
+
+    def test_receipt_flags_the_peeking_breach_and_the_repair(self):
+        r = json.loads(RECEIPT.read_text(encoding="utf-8"))
+        self.assertLessEqual(r["global_null_fwer"]["fixed_bh"], float(f.ALPHA))
+        self.assertGreater(r["global_null_fwer"]["peeking_bh"], float(f.ALPHA))
+        self.assertLessEqual(r["global_null_fwer"]["peeking_ebh"], float(f.ALPHA))
+        self.assertLessEqual(r["global_null_fwer"]["fixed_ebh"], float(f.ALPHA))
+        self.assertGreater(r["partial_null_fdr"]["peeking_bh"], r["partial_null_fdr"]["fixed_bh"])
+        self.assertLessEqual(r["partial_null_fdr"]["peeking_ebh"], float(f.ALPHA))
+        self.assertGreater(r["alternative_ever_reject"]["peeking_ebh"],
+                           r["alternative_ever_reject"]["fixed_ebh"])
+        self.assertGreater(r["running_max"]["E_sup_e_null"], 1.0)
+        self.assertGreater(r["staggered"]["E_M1_tau"], 1.0)
+        self.assertEqual(r["staggered"]["E_M2_tau"], 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
