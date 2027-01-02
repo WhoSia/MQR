@@ -8,8 +8,11 @@
 | Literature queue | Google Doc `00_MISSING_LITERATURE` (2026-12-03 block) | 2026-12-03 |
 | Literature learning | Literature-first: prior art is a learning resource, not a novelty veto (2026-11-28 block) | 2026-11-28 |
 | Priority scoring | LIRA-style V/D/F/I/K, no default weighted sum (2026-11-29 block) | 2026-11-29 |
+| Research breadth | Depth + diverse topic rotation, lanes A–F, at most 2 consecutive waves per lane (2027-01-02 block → docs/RESEARCH_TOPIC_ROTATION.md) | 2027-01-02 |
 
 > This table is the only live summary. A new rule edits this table and moves the superseded wording to `doctrine/HISTORY.md`. Older blocks below are historical.
+
+> **DEPTH + DIVERSE TOPIC ROTATION (2027-01-02, explicit user direction):** Go deep on every wave, but rotate the declared topic lane (A sequential/e-process · B conformal/finite-sample · C Pareto/MNAR identification · D adaptive stopping/FDR & selective inference · E real-language/numerical verification · F counterexample hunting). At most two consecutive deep waves in one lane without the anti-local-minimum checklist; a fresh lane at least every fourth wave; every wave declares a falsifier, a repair-or-debt and a negative control. Operational board, pivot triggers and checklist: [docs/RESEARCH_TOPIC_ROTATION.md](../docs/RESEARCH_TOPIC_ROTATION.md) — one rule, one live location.
 
 > **ACTIVE CONTRIBUTION POLICY (2026-12-24, explicit user direction; supersedes inherited human-only/all-history audit clauses):** GPT and Claude may directly create, test, commit and push coherent MQR research changes using the authenticated WhoSia account. Confirm the new commit SHA and recorded actor; do not fabricate human authorship or execution provenance. Retain scientific/source custody gates and no GitHub Actions bot-authored changes. No entire reachable-history authorship audit is required for routine commits.
 
