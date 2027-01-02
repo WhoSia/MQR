@@ -1,0 +1,26 @@
+# MQR 5.8 Lane F — Minimal Exact Counterexamples to Two Evidence-Combination Claims: Stratum Pooling and Conjunctive Likelihood Ratios
+
+2027-01-02 · Lane F (mathematical counterexample hunting), first 5.8 wave in this lane (board: [docs/RESEARCH_TOPIC_ROTATION.md](../docs/RESEARCH_TOPIC_ROTATION.md)) · base main `7c50e3fa281740f8c50e6052719fc0d4831faadb` (fresh lane, no prior 5.8 MQR experiment in it).
+
+Code: [`language/real/experiments/minimal_evidence_counterexamples_v58.py`](../language/real/experiments/minimal_evidence_counterexamples_v58.py) · controls: [`test_minimal_evidence_counterexamples_v58.py`](../language/real/experiments/test_minimal_evidence_counterexamples_v58.py) · receipt: [`data/mqr_58_minimal_evidence_counterexamples_20270102.json`](../data/mqr_58_minimal_evidence_counterexamples_20270102.json). This section is committed before the experiment runs; the result sections are appended after.
+
+## Wave contract (declared before the numbers)
+
+- **lane** F · **question** two evidence-combination claims drop a condition. (A) Pooling (Simpson 1951): if one arm's success rate is strictly higher in every stratum of a 2×2×2 table, is it strictly higher in the pooled table? (B) Conjunctive evidence: if each of two binary observations has likelihood ratio above 1 for H over ¬H, that is `P(X_i=1|H) > P(X_i=1|¬H)`, does the conjunction `(X1=1, X2=1)` also have likelihood ratio above 1 — what the product rule `LR(X1,X2) = LR(X1)·LR(X2)` gives under conditional independence given H and given ¬H? What are the **smallest exact counterexamples** (integer count tables / support atoms), are they minimal under exhaustive enumeration, and what is the **sharp repair** of each claim?
+- **falsifier** (A) integer stratum tables with `a·d > b·c` in both strata and pooled `A·D ≤ B·C` (tie) or `< 0` (strict reversal); (B) 2×2 count tables under H and ¬H with `p1(H) > p1(¬H)`, `p2(H) > p2(¬H)` and `q(H) < q(¬H)` where `q = P(X1=1, X2=1)`.
+- **repair** (A) the exact decomposition `pooled difference = Σ_i w_i δ_i + (w_1 − v_1)(s_1 − s_2)` with `w_i`, `v_i` the arm stratum shares and `s_i` the control rate: the claim survives whenever `w = v` (balanced arm weights) or the bias term `B = (w_1 − v_1)(s_1 − s_2) ≥ 0`, and a falsifier exists exactly when `B < 0` and `s_1, s_2 < 1`; (B) conditional independence given H and ¬H restores `LR_joint = LR1·LR2 > 1`, and without it the sharp distribution-free condition is the Fréchet guarantee `max(0, p1+p2−1) > min(p1',p2')`, under which **every** coupling with the four marginals has `LR_joint > 1`.
+- **negative_control** (A) no falsifier below the minimal total; with balanced arm shares (`w = v`) zero falsifiers in the exhaustive scan; the decomposition identity holds exactly on every enumerated pair; (B) no falsifier with three or fewer atoms; none with all cells positive below `N = 8`; under conditional independence every favourable pair has `LR_joint = LR1·LR2 > 1`; the Fréchet interval endpoints are attained by explicit couplings.
+- **base_commit** `7c50e3fa281740f8c50e6052719fc0d4831faadb`.
+- Protocol fixed a priori: exact integer counts and exact `Fraction` only, no sampling. A stratum table is `(a, b, c, d)` = treated successes, treated failures, control successes, control failures; totals are scanned from the smallest upward, once with zero cells allowed and once with all four cells strictly positive. A conditional law of `(X1, X2)` is the 2×2 count tuple `(n00, n01, n10, n11)` under a common total `N` for H and ¬H (`p1 = P(X1=1)`, `p2 = P(X2=1)`, `q = P(X1=1, X2=1)`); `N` is scanned from 1 upward, and a zero denominator with a positive numerator counts as an infinite likelihood ratio (still > 1).
+
+## Anti-local-minimum checklist (answered before the experiment)
+
+- Named an assumption that the last repair still rests on? **Y** — lanes A–C repaired weighted, stratified and conformal procedures whose guarantees live in conditions (known weights, within-stratum odds-ratio bounds); this wave attacks the two elementary "add the strata / add the evidence" moves themselves and names the condition each drops (balanced arm weights for pooling; conditional independence for the likelihood-ratio product).
+- Would a sharp adversary change a conclusion (not only a constant)? **Y** — one 8-patient table and one 8-count law flip the sign of the conclusion (tie at `N = 8`, reversal at `N = 9`; joint LR `1/2` from two marginal LRs of `4/3`), so the missing conditions move conclusions, not constants.
+- Is there an unvisited lane with a nondominated candidate? **Y** — lane F is fresh this wave (no prior 5.8 MQR experiment in this lane).
+- Compared against prior art for the fresh lane (literature-first policy)? **Y** — Simpson (1951), Blyth (1972), Bickel, Hammel & O'Connell (1975) and the published minimum-size Simpson puzzles (Bending, 1997/2011); for conjunctive evidence Stegenga & Menon (2017), Renooij (2016), Pilditch, Hahn & Lagnado (2025), Tversky & Kahneman (1983); Fréchet–Hoeffding bounds in Nelsen (2006).
+- Testing a claim, not tuning a parameter? **Y** — the falsifier, the protocols and the minimal totals are fixed before any computation; nothing is tuned.
+
+## Result
+
+(appended after the experiment)
