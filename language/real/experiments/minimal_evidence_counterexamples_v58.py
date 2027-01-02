@@ -225,3 +225,56 @@ def rate_based_simpson_census(max_total, positive=False):
                         reversals += 1
         rows.append({"total": total, "ties": ties, "reversals": reversals})
     return rows
+
+
+# ----------------------------------------------------------------- claim B: conjunctive evidence
+
+def marginal_counts(law):
+    """(p1 count, p2 count, joint-11 count, N) for the 2x2 law (n00, n01, n10, n11)."""
+    n00, n01, n10, n11 = law
+    if len(law) != 4 or min(law) < 0 or n00 + n01 + n10 + n11 < 1:
+        raise ValueError("a law is four non-negative counts with a positive total")
+    return n10 + n11, n01 + n11, n11, n00 + n01 + n10 + n11
+
+
+def marginal_probs(law):
+    """Exact Fractions p1 = P(X1=1), p2 = P(X2=1), q11 = P(X1=1, X2=1) and total N."""
+    p1, p2, q11, n = marginal_counts(law)
+    return {"p1": Fraction(p1, n), "p2": Fraction(p2, n), "q11": Fraction(q11, n), "N": n}
+
+
+def conjunction_falsifier(law_h, law_n):
+    """True when each observation alone favours H but the conjunction (X1=1, X2=1) does not."""
+    if sum(law_h) != sum(law_n):
+        raise ValueError("laws must share a total N")
+    a1, a2, aq, _ = marginal_counts(law_h)
+    b1, b2, bq, _ = marginal_counts(law_n)
+    return a1 > b1 and a2 > b2 and aq < bq
+
+
+@lru_cache(maxsize=None)
+def laws(total, positive=False):
+    """All 2x2 count laws (n00, n01, n10, n11) with total counts (all cells > 0 if positive)."""
+    low = 1 if positive else 0
+    out = []
+    for n00 in range(low, total + 1):
+        for n01 in range(low, total + 1 - n00):
+            for n10 in range(low, total + 1 - n00 - n01):
+                n11 = total - n00 - n01 - n10
+                if n11 >= low:
+                    out.append((n00, n01, n10, n11))
+    return tuple(out)
+
+
+def conjunction_census(max_total, positive=False):
+    """Exhaustive census of claim B falsifiers by common total N (ordered law pairs)."""
+    rows, first = [], None
+    for total in range(1, max_total + 1):
+        ls = laws(total, positive)
+        witnesses = [[h, nh] for h in ls for nh in ls if conjunction_falsifier(h, nh)]
+        rows.append({"total": total, "laws": len(ls), "pairs": len(ls) ** 2,
+                     "witnesses": len(witnesses)})
+        if witnesses and first is None:
+            first = {"total": total, "laws": len(ls), "count": len(witnesses),
+                     "witnesses": witnesses}
+    return {"positive": positive, "rows": rows, "first": first}
