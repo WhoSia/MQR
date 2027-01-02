@@ -415,3 +415,61 @@ def frechet_guarantee(law_h, law_n):
     return max(0, a1 + a2 - n) > min(b1, b2)
 
 
+def frechet_check(max_total):
+    """Exhaustively verify the Frechet interval, its attainment and the guarantee over pairs."""
+    c = {"pairs": 0, "interval_violations": 0, "min_unattained": 0, "max_unattained": 0,
+         "guarantee_mismatch": 0}
+    for total in range(2, max_total + 1):
+        ls = [l for l in laws(total) if all(0 < v < total for v in marginal_counts(l)[:2])]
+        for h in ls:
+            for nh in ls:
+                p1, p2, q11, _ = marginal_counts(h)
+                r1, r2, rq, _ = marginal_counts(nh)
+                l_min, l_max = frechet_interval(h, nh)
+                actual = _ratio(q11, rq)
+                c["pairs"] += 1
+                if actual == "inf":
+                    if l_max is not None:
+                        c["interval_violations"] += 1
+                elif actual is not None:
+                    if not l_min <= actual:
+                        c["interval_violations"] += 1
+                    if l_max is not None and not actual <= l_max:
+                        c["interval_violations"] += 1
+                if extreme_lr(h, nh, minimize=True)["lr"] != l_min:
+                    c["min_unattained"] += 1
+                hi = extreme_lr(h, nh, minimize=False)["lr"]
+                if l_max is None:
+                    if hi != "inf":
+                        c["max_unattained"] += 1
+                elif hi != l_max:
+                    c["max_unattained"] += 1
+                if frechet_guarantee(h, nh) != (l_min > 1):
+                    c["guarantee_mismatch"] += 1
+    return c
+
+
+def ci_check(max_total):
+    """Over conditionally independent law pairs: LR splits exactly and favourable stays above 1."""
+    c = {"independent_laws": 0, "favorable_pairs": 0, "product_failures": 0, "breaches": 0}
+    for total in range(2, max_total + 1):
+        ls = [l for l in laws(total)
+              if all(0 < v < total for v in marginal_counts(l)[:2]) and conditionally_independent(l)]
+        c["independent_laws"] += len(ls)
+        for h in ls:
+            for nh in ls:
+                l1, l2, lj = lr_triplet(h, nh)
+                if l1 != "inf" and l1 > 1 and l2 != "inf" and l2 > 1:
+                    c["favorable_pairs"] += 1
+                    if lj != l1 * l2:
+                        c["product_failures"] += 1
+                    if not lj > 1:
+                        c["breaches"] += 1
+    return c
+
+
+def lr_via_bayes_odds(p_event_h, p_event_n):
+    """Likelihood ratio rebuilt from Bayes' rule with a fair prior: odds(H|E) = LR."""
+    p_event_h, p_event_n = Fraction(p_event_h), Fraction(p_event_n)
+    posterior = p_event_h / (p_event_h + p_event_n)
+    return posterior / (1 - posterior)
