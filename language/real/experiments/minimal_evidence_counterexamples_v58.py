@@ -590,3 +590,59 @@ def _claim_a_block():
             "balanced_falsifiers": scan["balanced_pooled_nonpositive"],
         },
     }
+
+
+def _inf(value):
+    """Print a Fraction, or 'inf' for the unbounded None endpoint."""
+    return "inf" if value is None else str(value)
+
+
+def _claim_b_witness(h, nh):
+    """Compact receipt row for one claim B counterexample (laws, marginals, LRs)."""
+    l1, l2, lj = lr_triplet(h, nh)
+    mh, mn = marginal_probs(h), marginal_probs(nh)
+    return {
+        "H": _tab(h), "notH": _tab(nh),
+        "support": sum(x > 0 for x in h) + sum(x > 0 for x in nh), "N": sum(h),
+        "marginals_H": {"p1": str(mh["p1"]), "p2": str(mh["p2"]), "q11": str(mh["q11"])},
+        "marginals_notH": {"p1": str(mn["p1"]), "p2": str(mn["p2"]), "q11": str(mn["q11"])},
+        "lr1": str(l1), "lr2": str(l2), "lr_joint": str(lj), "naive_product": str(l1 * l2),
+        "product_over_conjunction": "inf" if lj == 0 else str((l1 * l2) / lj),
+        "falsifier": conjunction_falsifier(h, nh),
+        "rank_one_H": conditionally_independent(h),
+        "rank_one_notH": conditionally_independent(nh),
+    }
+
+
+def _claim_b_block():
+    zeros, pos = conjunction_census(4, False), conjunction_census(8, True)
+    sup = support_scan()
+    gh, gn = (0, 2, 2, 6), (5, 0, 0, 5)
+    gl1, gl2, glj = lr_triplet(gh, gn)
+    return {
+        "minimal_support": {"scan": sup, "witness": _claim_b_witness(*B_SUPPORT_MIN)},
+        "minimal_counts": {
+            "zeros_allowed": {"first": _first_rows(zeros["first"]), "rows": zeros["rows"]},
+            "positive_cells": {"first": _first_rows(pos["first"]), "rows": pos["rows"]},
+        },
+        "witness_positive": _claim_b_witness(*B_POSITIVE_MIN),
+        "frechet": {
+            "check": frechet_check(6),
+            "guaranteed_example": {
+                "H": _tab(gh), "notH": _tab(gn), "lr1": str(gl1), "lr2": str(gl2),
+                "lr_joint": str(glj),
+                "interval": [_inf(v) for v in frechet_interval(gh, gn)],
+                "guaranteed": frechet_guarantee(gh, gn),
+                "rank_one_H": conditionally_independent(gh),
+                "rank_one_notH": conditionally_independent(gn)},
+            "witness_interval": [_inf(v) for v in frechet_interval(*B_POSITIVE_MIN)],
+        },
+        "conditional_independence": ci_check(12),
+        "controls": {
+            "support_le_3_blocked": sup["all_blocked"],
+            "no_positive_falsifier_below_8": all(r["witnesses"] == 0
+                                                 for r in pos["rows"] if r["total"] < 8),
+            "no_falsifier_below_4": all(r["witnesses"] == 0
+                                        for r in zeros["rows"] if r["total"] < 4),
+        },
+    }
