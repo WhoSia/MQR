@@ -269,3 +269,69 @@ def dominance_breakdown(arm_a, arm_b):
     return None
 
 
+def dominance_scan(lam):
+    """Quarter-grid arms with q_a > q_b: does the naive odds-margin rule ('dominant iff
+    odds(q_a)/odds(q_b) > Lambda') agree with the exact criterion theta_a^- > theta_b^+?"""
+    npass = breach = 0
+    for pa, qa, pb, qb in product(QUARTER, repeat=4):
+        if qa <= qb:
+            continue
+        if naive_odds_margin(qa, qb) > lam:
+            npass += 1
+            if not dominance_holds(lam, (pa, qa), (pb, qb)):
+                breach += 1
+    return {"lambda": str(lam), "naive_pass": npass, "breach": breach}
+
+
+def rational_breakdowns():
+    """All quarter-grid arm pairs (q_a > q_b) with a rational breakdown Lambda*, with the naive margin."""
+    rows = []
+    for pa, qa, pb, qb in product(QUARTER, repeat=4):
+        if qa <= qb:
+            continue
+        r = dominance_breakdown((pa, qa), (pb, qb))
+        if r is not None:
+            rows.append({"arm_a": [str(pa), str(qa)], "arm_b": [str(pb), str(qb)],
+                         "breakdown": str(r), "naive_odds_margin": str(naive_odds_margin(qa, qb))})
+    return rows
+
+
+def _contract_block():
+    """Receipt part 1: the declared wave contract and the protocol."""
+    (p0, q0), (p1, q1) = HEAD_STRATA
+    return {
+        "wave": {
+            "lane": "C",
+            "base_commit": "8491e58e42c4f847bfddc2837d53b7a430c18cd5",
+            "question": "under the stratum-conditional binary marginal sensitivity model MSM(Lambda), "
+                        "what is the sharp interval for the marginal prevalence theta = P(Y=1), is the "
+                        "pooled marginal-table shortcut with the same Lambda a valid and sharp bound, and "
+                        "when is an observed complete-case ranking of two arms robust to MSM(Lambda)?",
+            "falsifier": "an explicit stratum design and an admissible joint law (OR_x in [1/Lambda, Lambda] "
+                         "in every stratum) with theta outside the pooled interval [theta_min(Lambda; pi_bar, "
+                         "q_bar), theta_max(Lambda; pi_bar, q_bar)]; or two arms with odds(q_a)/odds(q_b) > "
+                         "Lambda while theta_a^-(Lambda) <= theta_b^+(Lambda)",
+            "repair": "stratum-wise sharp bounds averaged with the known P(X=x) weights, attained by explicit "
+                      "extremal laws (OR_x = Lambda at theta_x^- and OR_x = 1/Lambda at theta_x^+); exact "
+                      "dominance criterion theta_a^-(Lambda) > theta_b^+(Lambda) with rational breakdown Lambda*",
+            "negative_control": "Lambda -> infinity collapses pooled and stratified to the same Manski "
+                                "bounds exactly; at Lambda = 1 with equal pi the two rules coincide; with "
+                                "q_0 = q_1 the pooled rule is exact for every Lambda; extremal laws have "
+                                "OR = Lambda (lower) and OR = 1/Lambda (upper) by two derivations; every "
+                                "admissible lattice point lies inside the sharp interval",
+            "tests": {"before": TESTS_BEFORE, "after": TESTS_AFTER, "skipped": SKIPPED},
+        },
+        "protocol": {
+            "rho_headline": str(RHO),
+            "strata_headline": {"x0": {"pi": str(p0), "q": str(q0)},
+                                "x1": {"pi": str(p1), "q": str(q1)}},
+            "lambda_headline": str(LAMBDA),
+            "scan_grid": [str(v) for v in GRID], "scan_rho": str(SCAN_RHO),
+            "lambdas": [str(v) for v in LAMBDAS],
+            "dominance": {"arm_a": [str(ARM_A[0]), str(ARM_A[1])],
+                          "arm_b": [str(ARM_B[0]), str(ARM_B[1])]},
+            "arithmetic": "exact Fraction; no sampling",
+        },
+    }
+
+
