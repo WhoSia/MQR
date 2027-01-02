@@ -355,3 +355,63 @@ def conditionally_independent(law):
     """2x2 rank-one test n00*n11 == n01*n10: X1 and X2 independent given this law's condition."""
     n00, n01, n10, n11 = law
     return n00 * n11 == n01 * n10
+
+
+def frechet_interval(law_h, law_n):
+    """Sharp range [L_min, L_max] of the joint LR over all couplings with the four marginals.
+
+    Frechet-Hoeffding: P(11|H) in [max(0, p1+p2-1), min(p1,p2)] and P(11|not-H) in
+    [max(0, p1'+p2'-1), min(p1',p2')] under each hypothesis independently, so
+        L_min = max(0, p1+p2-1) / min(p1',p2'),  L_max = min(p1,p2) / max(0, p1'+p2'-1).
+    L_max is None when its denominator is zero (unbounded). Marginals must lie in (0, N).
+    """
+    if sum(law_h) != sum(law_n):
+        raise ValueError("laws must share a total N")
+    n = sum(law_h)
+    a1, a2, _, _ = marginal_counts(law_h)
+    b1, b2, _, _ = marginal_counts(law_n)
+    if not all(0 < v < n for v in (a1, a2, b1, b2)):
+        raise ValueError("marginals must lie strictly inside (0, N)")
+    l_min = Fraction(max(0, a1 + a2 - n), min(b1, b2))
+    denom = max(0, b1 + b2 - n)
+    l_max = None if denom == 0 else Fraction(min(a1, a2), denom)
+    return l_min, l_max
+
+
+def coupling_from_marginals(p1, p2, joint11):
+    """2x2 probability law (00, 01, 10, 11) with marginals p1, p2 and P(11) = joint11."""
+    p1, p2, joint11 = Fraction(p1), Fraction(p2), Fraction(joint11)
+    law = (1 - p1 - p2 + joint11, p2 - joint11, p1 - joint11, joint11)
+    if min(law) < 0:
+        raise ValueError("joint11 outside the Frechet interval of the marginals")
+    return law
+
+
+def extreme_lr(law_h, law_n, minimize=True):
+    """Joint LR at the coupling that minimises (or maximises) it given the four marginals."""
+    ph, pn = marginal_probs(law_h), marginal_probs(law_n)
+    if minimize:
+        jh = max(Fraction(0), ph["p1"] + ph["p2"] - 1)
+        jn = min(pn["p1"], pn["p2"])
+    else:
+        jh = min(ph["p1"], ph["p2"])
+        jn = max(Fraction(0), pn["p1"] + pn["p2"] - 1)
+    ch = coupling_from_marginals(ph["p1"], ph["p2"], jh)
+    cn = coupling_from_marginals(pn["p1"], pn["p2"], jn)
+    return {"joint_H": ch[3], "joint_notH": cn[3], "lr": _ratio(ch[3], cn[3])}
+
+
+def frechet_guarantee(law_h, law_n):
+    """True when every coupling with these four marginals keeps the joint LR above 1.
+
+    Equivalent to max(0, p1+p2-1) > min(p1',p2'): the Frechet worst case under H against the
+    Frechet best case under not-H.
+    """
+    if sum(law_h) != sum(law_n):
+        raise ValueError("laws must share a total N")
+    n = sum(law_h)
+    a1, a2, _, _ = marginal_counts(law_h)
+    b1, b2, _, _ = marginal_counts(law_n)
+    return max(0, a1 + a2 - n) > min(b1, b2)
+
+
