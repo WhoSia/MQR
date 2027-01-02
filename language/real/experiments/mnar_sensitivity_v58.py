@@ -335,3 +335,94 @@ def _contract_block():
     }
 
 
+def _design_block():
+    """Receipt part 2: controls, strata, attainment, headline, implied odds ratio, envelope."""
+    (p0, q0), (p1, q1) = HEAD_STRATA
+    s_lo, s_hi = stratified_bounds(HEAD_STRATA, RHO, LAMBDA)
+    p_lo, p_hi = pooled_bounds(HEAD_STRATA, RHO, LAMBDA)
+    pi_bar, q_bar = marginals(HEAD_STRATA, RHO)
+    label, gap = classify(HEAD_STRATA, RHO, LAMBDA)
+
+    strata_rows = {}
+    for name, (pi, q) in (("x0", (p0, q0)), ("x1", (p1, q1))):
+        lo, hi = theta_bounds(LAMBDA, pi, q)
+        u_lo, u_hi = missing_bounds(LAMBDA, pi, q)
+        strata_rows[name] = {
+            "pi": str(pi), "q": str(q), "u_min": str(u_lo), "u_max": str(u_hi),
+            "theta_min": str(lo), "theta_max": str(hi),
+            "theta_min_float": float(lo), "theta_max_float": float(hi),
+            "or_at_theta_min": str(selection_or(pi, q, u_lo)),
+            "or_at_theta_max": str(selection_or(pi, q, u_hi)),
+        }
+
+    attainment = {}
+    for name, (pi, q) in (("x0", (p0, q0)), ("x1", (p1, q1))):
+        for side, upper in (("lower", False), ("upper", True)):
+            law = extremal_law(LAMBDA, pi, q, upper)
+            attainment[f"{name}_{side}"] = {
+                "u": str(law["u"]), "theta": str(law["theta"]), "or": str(law["or"]),
+                "or_bayes": str(law["or_bayes"]),
+                "cells": {k: str(v) for k, v in law["cells"].items()},
+            }
+
+    # Controls that must hold.
+    one_lo, one_hi = stratified_bounds(HEAD_STRATA, RHO, Fraction(1))
+    weighted_q = (1 - RHO) * q0 + RHO * q1
+    eq_pi_strata = ((Fraction(1, 2), Fraction(1, 4)), (Fraction(1, 2), Fraction(3, 4)))
+    eq_pi_one = (stratified_bounds(eq_pi_strata, Fraction(1, 2), Fraction(1)),
+                 pooled_bounds(eq_pi_strata, Fraction(1, 2), Fraction(1)))
+    eq_q_strata = ((Fraction(1, 4), Fraction(1, 2)), (Fraction(3, 4), Fraction(1, 2)))
+    eq_q = (stratified_bounds(eq_q_strata, Fraction(1, 2), LAMBDA),
+            pooled_bounds(eq_q_strata, Fraction(1, 2), LAMBDA))
+    manski = manski_bounds(HEAD_STRATA, RHO)
+    pooled_limit = (pi_bar * q_bar, pi_bar * q_bar + 1 - pi_bar)
+    controls = {
+        "lambda_one_sharp_is_weighted_complete_case": {
+            "value": str(one_lo), "float": float(one_lo),
+            "equals_weighted_q": one_lo == one_hi == weighted_q},
+        "lambda_one_equal_pi_pooled_matches": {
+            "stratified": str(eq_pi_one[0][0]), "pooled": str(eq_pi_one[1][0]),
+            "equal": eq_pi_one[0] == eq_pi_one[1]},
+        "lambda_infinity_manski": {
+            "manski": [str(manski[0]), str(manski[1])],
+            "pooled_limit": [str(pooled_limit[0]), str(pooled_limit[1])],
+            "equal": tuple(pooled_limit) == manski},
+        "equal_q_pooled_equals_stratified": {
+            "stratified": [str(v) for v in eq_q[0]], "pooled": [str(v) for v in eq_q[1]],
+            "equal": eq_q[0] == eq_q[1]},
+        "extremal_or_identities": {
+            "x0_lower_or": strata_rows["x0"]["or_at_theta_min"],
+            "x0_upper_or": strata_rows["x0"]["or_at_theta_max"],
+            "x1_lower_or": strata_rows["x1"]["or_at_theta_min"],
+            "x1_upper_or": strata_rows["x1"]["or_at_theta_max"]},
+    }
+
+    implied = implied_marginal_or(HEAD_STRATA, RHO, LAMBDA)
+    env_lo, env_hi = envelope_bounds(HEAD_STRATA, RHO, LAMBDA)
+    return {
+        "controls": controls,
+        "strata": strata_rows,
+        "attainment": attainment,
+        "headline": {
+            "marginals": {"pi_bar": str(pi_bar), "q_bar": str(q_bar)},
+            "sharp": {"min": str(s_lo), "max": str(s_hi), "min_float": float(s_lo),
+                      "max_float": float(s_hi)},
+            "pooled": {"min": str(p_lo), "max": str(p_hi), "min_float": float(p_lo),
+                       "max_float": float(p_hi)},
+            "classification": label, "gap": float(gap),
+            "sharp_exceeds_pooled_max": s_hi > p_hi,
+            "pooled_min_exceeds_sharp_min": p_lo > s_lo,
+            "disjoint": p_lo > s_hi,
+        },
+        "implied_marginal_or": {
+            "min": str(implied[0]), "max": str(implied[1]),
+            "min_float": float(implied[0]), "max_float": float(implied[1]),
+            "conditional_range": [str(1 / LAMBDA), str(LAMBDA)],
+            "escapes_conditional_range": implied[0] > LAMBDA or implied[1] < 1 / LAMBDA},
+        "envelope": {
+            "min": str(env_lo), "max": str(env_hi), "min_float": float(env_lo),
+            "max_float": float(env_hi), "sharp_max": str(s_hi),
+            "valid_but_unattained": env_lo <= s_lo and env_hi >= s_hi and env_hi > s_hi},
+    }
+
+
