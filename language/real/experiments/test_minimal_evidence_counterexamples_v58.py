@@ -174,7 +174,7 @@ class FrechetRepairTest(unittest.TestCase):
         self.assertEqual(c.frechet_interval(*c.B_POSITIVE_MIN), (F(0), None))
         self.assertFalse(c.frechet_guarantee(*c.B_POSITIVE_MIN))
         self.assertTrue(c.frechet_guarantee((0, 2, 2, 6), (4, 1, 1, 4)))
-        self.assertEqual(c.frechet_interval((0, 2, 2, 6), (4, 1, 1, 4))[0], F(3, 5))
+        self.assertEqual(c.frechet_interval((0, 2, 2, 6), (4, 1, 1, 4))[0], F(6, 5))
         with self.assertRaises(ValueError):
             c.frechet_interval((0, 2, 2, 6), (1, 3, 3, 1))
         with self.assertRaises(ValueError):
@@ -184,7 +184,7 @@ class FrechetRepairTest(unittest.TestCase):
 
     def test_couplings_and_extreme_likelihood_ratios(self):
         self.assertEqual(c.coupling_from_marginals(F(1, 2), F(1, 2), 0),
-                         (F(1, 2), F(1, 2), F(1, 2), F(0)))
+                         (F(0), F(1, 2), F(1, 2), F(0)))
         self.assertEqual(c.coupling_from_marginals(F(1, 2), F(1, 2), F(1, 2)),
                          (F(1, 2), F(0), F(0), F(1, 2)))
         with self.assertRaises(ValueError):
