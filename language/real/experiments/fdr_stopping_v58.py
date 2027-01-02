@@ -92,3 +92,75 @@ def lattice_run(rule, p1, p2, looks=LOOKS):
     return ever, fdr
 
 
+def sup_e_pmf(looks=LOOKS):
+    """Exact law of max_{1<=n<=looks} e_n(S_n) under the null p = 1/2 (single stream)."""
+    dist = {(0, Fraction(1)): Fraction(1)}
+    for n in range(1, looks + 1):
+        nxt = defaultdict(Fraction)
+        for (s, top), prob in dist.items():
+            for x in (0, 1):
+                ev = e_value(n, s + x)
+                nxt[(s + x, top if top >= ev else ev)] += prob * P0
+        dist = nxt
+    pmf = defaultdict(Fraction)
+    for (_, top), prob in dist.items():
+        pmf[top] += prob
+    return dict(pmf)
+
+
+def ebh_on_max_fwer():
+    """Exact global-null e-BH FWER when each e-value is replaced by its running maximum."""
+    pmf = sup_e_pmf()
+    p40 = sum(p for top, p in pmf.items() if top >= 40)
+    p20 = sum(p for top, p in pmf.items() if top >= 20)
+    return 2 * p40 - 2 * p40 * p20 + p20 * p20
+
+
+def staggered_ever(looks, alpha=ALPHA):
+    """Exact P(stopped e-BH rejects at some look <= looks) in the d = 1 staggered model.
+
+    U_1..U_{looks+1} iid +-1; stream 1 sees U_1..U_n, stream 2 sees U_2..U_{n+1} (each an
+    iid Rademacher(1/2) stream under the null), M_n = prod (1 + U/2) = 3^heads / 2^n. The
+    local e-processes are valid locally but not on the joint filtration.
+    """
+    alive = {(0, 0): 1, (1, 1): 1}  # after U_1: (heads, U_1 is head) -> prefix count
+    hit = 0
+    for n in range(1, looks + 1):
+        nxt = {}
+        for (h, u1), cnt in alive.items():
+            for step in (0, 1):
+                e1 = Fraction(3 ** h, 2 ** n)
+                e2 = Fraction(3 ** (h - u1 + step), 2 ** n)
+                r1, r2 = ebh_reject(e1, e2, alpha)
+                if r1 or r2:
+                    hit += cnt * 2 ** (looks - n)
+                else:
+                    key = (h + step, u1)
+                    nxt[key] = nxt.get(key, 0) + cnt
+        alive = nxt
+    return Fraction(hit, 2 ** (looks + 1))
+
+
+def staggered_tau_means(looks):
+    """Exact E[M_1(tau_N)] = 2 - (3/4)^(N-1) and E[M_2(tau_N)] = 1 on the staggered model.
+
+    tau_N = min{n <= N: Y2_n = -1}, or N if none: a stopping time of the joint filtration
+    and of stream 2's own filtration, but not of stream 1's. Closed form checked against
+    path enumeration in the controls.
+    """
+    return 2 - Fraction(3, 4) ** (looks - 1), Fraction(1)
+
+
+def staggered_tau_tail(threshold, looks):
+    """Exact P(M_1(tau_N) >= threshold) on the staggered model."""
+    tail = Fraction(0)
+    for n in range(1, looks):
+        for u1 in (0, 1):
+            if Fraction(3 ** (u1 + n - 1), 2 ** n) >= threshold:
+                tail += Fraction(1, 2 ** (n + 1))
+    for u1 in (0, 1):
+        if Fraction(3 ** (u1 + looks - 1), 2 ** looks) >= threshold:
+            tail += Fraction(1, 2 ** looks)
+    return tail
+
+
