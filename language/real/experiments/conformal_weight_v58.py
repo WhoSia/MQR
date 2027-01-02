@@ -51,3 +51,62 @@ def _binom_row(nn, g, D):
     return tuple(row), tuple(suffix)
 
 
+def coverage(ratio, alpha=ALPHA, q=Q, r=R, p0=P0, p1=P1, n=N, n1=None):
+    """Exact weighted split conformal coverage with weights (1, ratio); score = label y.
+
+    Sums over multinomial counts in integers over one common denominator. With n1 given,
+    conditions on the number of calibration points with X = 1. alpha <= 0 means the set
+    is everything (coverage 1).
+    """
+    if ratio <= 0:
+        raise ValueError("ratio must be positive")
+    if alpha <= 0:
+        return Fraction(1)
+    if alpha >= 1:
+        raise ValueError("alpha must lie in (0, 1)")
+    p0, p1 = tuple(p0), tuple(p1)
+    kk = len(p0)
+    D = 1
+    for f in (q, *p0, *p1):
+        D = lcm(D, f.denominator)
+    qn = int(q * D)
+    b = ([int(x * D) for x in p0], [int(x * D) for x in p1])
+    surv = ([0] * (kk + 1), [0] * (kk + 1))
+    for x in (0, 1):
+        for y in range(kk - 1, -1, -1):
+            surv[x][y] = surv[x][y + 1] + b[x][y]
+    Pn, Qr = ratio.numerator, ratio.denominator
+    A, B = alpha.numerator, alpha.denominator
+    n1s = range(n + 1) if n1 is None else (n1,)
+    total = Fraction(0)
+    for x in (0, 1):
+        tx = r if x == 1 else 1 - r
+        wx = Pn if x == 1 else Qr
+        for y in range(kk):
+            if b[x][y] == 0:
+                continue
+            g0, g1 = surv[0][y], surv[1][y]
+            acc = 0
+            for nn1 in n1s:
+                pn1 = comb(n, nn1) * qn ** nn1 * (D - qn) ** (n - nn1)
+                if pn1 == 0:
+                    continue
+                row1, _ = _binom_row(nn1, g1, D)
+                _, suf0 = _binom_row(n - nn1, g0, D)
+                rhs = A * (Pn * nn1 + Qr * (n - nn1) + wx)
+                inner = 0
+                for a in range(nn1 + 1):
+                    if row1[a] == 0:
+                        continue
+                    rem = rhs - B * (Pn * a + wx)
+                    cmin = rem // (B * Qr) + 1
+                    if cmin <= 0:
+                        inner += row1[a] * suf0[0]
+                    elif cmin <= n - nn1:
+                        inner += row1[a] * suf0[cmin]
+                acc += pn1 * inner if n1 is None else inner
+            den = D ** (2 * n) if n1 is None else D ** n
+            total += tx * Fraction(b[x][y], D) * Fraction(acc, den)
+    return total
+
+
