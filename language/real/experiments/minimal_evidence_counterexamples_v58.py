@@ -473,3 +473,74 @@ def lr_via_bayes_odds(p_event_h, p_event_n):
     p_event_h, p_event_n = Fraction(p_event_h), Fraction(p_event_n)
     posterior = p_event_h / (p_event_h + p_event_n)
     return posterior / (1 - posterior)
+
+
+# ----------------------------------------------------------------------------- receipt blocks
+
+def _tab(table):
+    """Compact table string such as '1,0,2,1' for receipt rows."""
+    return ",".join(str(v) for v in table)
+
+
+def _pair(a, b):
+    """Join a two-part row as 'a | b'."""
+    return f"{a} | {b}"
+
+
+def _first_rows(first):
+    """Compact a census 'first falsifier' record (total, count, witness pairs)."""
+    return {"total": first["total"], "count": first["count"],
+            "witnesses": [_pair(_tab(w[0]), _tab(w[1])) for w in first["witnesses"]]}
+
+
+def _decomp_row(strata):
+    """Compact receipt row of decompose() with every Fraction as an exact string."""
+    d = decompose(strata)
+    return {"w": _pair(str(d["w"][0]), str(d["w"][1])),
+            "v": _pair(str(d["v"][0]), str(d["v"][1])),
+            "s": _pair(str(d["s"][0]), str(d["s"][1])),
+            "delta": _pair(str(d["delta"][0]), str(d["delta"][1])),
+            "weighted_effect": str(d["weighted_effect"]), "bias": str(d["bias"]),
+            "pooled_diff": str(d["pooled_diff"]), "identity_holds": d["identity_holds"],
+            "balanced": d["balanced"], "bias_negative": d["bias_negative"]}
+
+
+def _contract_block():
+    return {
+        "wave": {
+            "lane": "F",
+            "base_commit": BASE_COMMIT,
+            "question": "two evidence-combination claims drop a condition: (A) if an arm's success "
+                        "rate is strictly higher in every stratum of a 2x2x2 table, is it strictly "
+                        "higher in the pooled table; (B) if each of two binary observations has "
+                        "likelihood ratio above 1 for H over not-H, does the conjunction (X1=1, "
+                        "X2=1) also have likelihood ratio above 1? What are the smallest exact "
+                        "counterexamples (integer count tables / support atoms), are they minimal "
+                        "under exhaustive enumeration, and what is the sharp repair of each claim?",
+            "falsifier": "(A) integer stratum tables with a*d > b*c in both strata and pooled "
+                         "A*D <= B*C (tie) or < 0 (reversal); (B) 2x2 count tables under H and "
+                         "not-H with p1(H) > p1(not-H), p2(H) > p2(not-H) and q(H) < q(not-H)",
+            "repair": "(A) pooled difference = sum_i w_i delta_i + (w_1 - v_1)(s_1 - s_2): the claim "
+                      "survives whenever the arm stratum shares coincide (w = v) or the bias term is "
+                      "non-negative; a falsifier exists exactly when bias < 0 and s_1, s_2 < 1; "
+                      "(B) conditional independence given H and not-H restores LR_joint = LR1*LR2 > 1, "
+                      "and without it the sharp distribution-free condition is the Frechet guarantee "
+                      "max(0, p1+p2-1) > min(p1',p2'), under which every coupling has LR_joint > 1",
+            "negative_control": "(A) no falsifier below the minimal total; with balanced arm shares "
+                                "(w = v) zero falsifiers in the exhaustive scan; the decomposition "
+                                "identity holds exactly everywhere; (B) no falsifier with 3 or fewer "
+                                "atoms; none with all cells positive below N = 8; under conditional "
+                                "independence every favorable pair has LR_joint = LR1*LR2 > 1; the "
+                                "Frechet interval endpoints are attained by explicit couplings",
+            "tests": {"before": TESTS_BEFORE, "after": TESTS_AFTER, "skipped": SKIPPED},
+        },
+        "protocol": {
+            "claim_a": "stratum table (a, b, c, d): treated a/(a+b) against control c/(c+d); "
+                       "totals scanned from the smallest upward, zeros allowed and all cells positive",
+            "claim_b": "2x2 law (n00, n01, n10, n11) under a common total N for H and not-H; "
+                       "LR(X_i=1) = P(X_i=1|H)/P(X_i=1|not-H); total N scanned from 1 upward",
+            "arithmetic": "exact integers and Fraction; no sampling",
+        },
+    }
+
+
