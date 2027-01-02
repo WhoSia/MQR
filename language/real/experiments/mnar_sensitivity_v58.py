@@ -91,3 +91,81 @@ def selection_or_bayes(pi, q, u):
     return odds(pi * q / theta) / odds(pi * (1 - q) / (1 - theta))
 
 
+def extremal_law(lam, pi, q, upper):
+    """The two-by-two stratum law attaining theta^+ (upper=True) or theta^- (upper=False)."""
+    u_lo, u_hi = missing_bounds(lam, pi, q)
+    u = u_hi if upper else u_lo
+    return {"u": u, "theta": pi * q + u, "or": selection_or(pi, q, u),
+            "or_bayes": selection_or_bayes(pi, q, u),
+            "cells": {"11": pi * q, "10": pi * (1 - q), "01": u, "00": 1 - pi - u}}
+
+
+def marginals(strata, rho):
+    """Pooled (pi_bar, q_bar) of the marginal two-by-two table when X has P(X=1) = rho."""
+    (p0, q0), (p1, q1) = strata
+    pi_bar = (1 - rho) * p0 + rho * p1
+    return pi_bar, ((1 - rho) * p0 * q0 + rho * p1 * q1) / pi_bar
+
+
+def stratified_bounds(strata, rho, lam):
+    """Sharp marginal interval: the rho-weighted average of the stratum intervals."""
+    (p0, q0), (p1, q1) = strata
+    lo0, hi0 = theta_bounds(lam, p0, q0)
+    lo1, hi1 = theta_bounds(lam, p1, q1)
+    return (1 - rho) * lo0 + rho * lo1, (1 - rho) * hi0 + rho * hi1
+
+
+def pooled_bounds(strata, rho, lam):
+    """The pooled-table shortcut: theta_bounds(lam, pi_bar, q_bar) with the same Lambda."""
+    pi_bar, q_bar = marginals(strata, rho)
+    return theta_bounds(lam, pi_bar, q_bar)
+
+
+def manski_bounds(strata, rho):
+    """Worst-case (no selection assumption) bounds: the Lambda -> infinity limit of both rules."""
+    (p0, q0), (p1, q1) = strata
+    lo = (1 - rho) * p0 * q0 + rho * p1 * q1
+    hi = (1 - rho) * (p0 * q0 + 1 - p0) + rho * (p1 * q1 + 1 - p1)
+    return lo, hi
+
+
+def classify(strata, rho, lam):
+    """Compare the pooled shortcut with the sharp stratified interval.
+
+    Returns ('invalid', gap) when the pooled interval misses admissible theta, ('loose', gap)
+    when the pooled interval strictly contains the sharp interval, ('exact', 0) otherwise.
+    """
+    s = stratified_bounds(strata, rho, lam)
+    p = pooled_bounds(strata, rho, lam)
+    if s[1] > p[1] or s[0] < p[0]:
+        return "invalid", max(s[1] - p[1], p[0] - s[0])
+    if p[0] < s[0] or p[1] > s[1]:
+        return "loose", max(s[0] - p[0], p[1] - s[1])
+    return "exact", Fraction(0)
+
+
+def envelope_bounds(strata, rho, lam):
+    """Naive envelope [min_x theta_x^-, max_x theta_x^+]: valid, not attained by any mixture."""
+    (p0, q0), (p1, q1) = strata
+    lo = min(theta_bounds(lam, p0, q0)[0], theta_bounds(lam, p1, q1)[0])
+    hi = max(theta_bounds(lam, p0, q0)[1], theta_bounds(lam, p1, q1)[1])
+    return lo, hi
+
+
+def implied_marginal_or(strata, rho, lam):
+    """Range of the pooled-table odds ratio over admissible laws (min, max).
+
+    The pooled table has P(Y=1,R=1) = A, P(Y=0,R=1) = B and P(Y=1,R=0) = W; OR = A(1-pi_bar-W)/(B W)
+    decreases in W, so its extremes sit at W^- and W^+ (sums of the stratum u bounds).
+    """
+    (p0, q0), (p1, q1) = strata
+    pi_bar, _ = marginals(strata, rho)
+    a = (1 - rho) * p0 * q0 + rho * p1 * q1
+    b = pi_bar - a
+    u0 = missing_bounds(lam, p0, q0)
+    u1 = missing_bounds(lam, p1, q1)
+    w_lo = (1 - rho) * u0[0] + rho * u1[0]
+    w_hi = (1 - rho) * u0[1] + rho * u1[1]
+    return a * (1 - pi_bar - w_hi) / (b * w_hi), a * (1 - pi_bar - w_lo) / (b * w_lo)
+
+
