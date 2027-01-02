@@ -282,3 +282,63 @@ def simultaneous_two_test_points(alpha=ALPHA):
     return e1, e2
 
 
+def build_results():
+    clip = []
+    for cap in CAPS:
+        rho = clip_ratio(cap)
+        cov, d = coverage(rho), tv_gap(rho)
+        clip.append({"cap": str(cap), "ratio": str(rho), "delta": float(d), "coverage": float(cov),
+                     "bound": float(1 - ALPHA - d), "breach": cov < 1 - ALPHA})
+    mix = []
+    for lam in MIXTURES:
+        rho = mixture_ratio(lam)
+        cov, d = coverage(rho), tv_gap(rho)
+        mix.append({"lam": str(lam), "ratio": str(rho), "delta": float(d), "coverage": float(cov),
+                    "bound": float(1 - ALPHA - d), "breach": cov < 1 - ALPHA})
+    inflate = []
+    for name, rho in (("clip_4/3", clip_ratio(Fraction(4, 3))), ("clip_3/2", clip_ratio(Fraction(3, 2))),
+                      ("clip_2", clip_ratio(Fraction(2))), ("mix_5/8", mixture_ratio(Fraction(5, 8))),
+                      ("mix_6/8", mixture_ratio(Fraction(6, 8))), ("mix_7/8", mixture_ratio(Fraction(7, 8)))):
+        d = tv_gap(rho)
+        a2 = ALPHA - d
+        cov2 = coverage(rho, a2)
+        inflate.append({"name": name, "ratio": str(rho), "delta": float(d), "alpha_prime": float(a2),
+                        "coverage": float(cov2), "valid": cov2 >= 1 - ALPHA})
+    q1, q2 = simultaneous_two_test_points(ALPHA)
+    h1, h2 = simultaneous_two_test_points(ALPHA / 2)
+    return {
+        "wave": {"lane": "B", "base_commit": "cdf3bfcb94f19ea4f0d37115060c3f4b998e60d1",
+                 "question": "what is the exact finite-sample coverage of weighted split conformal when the "
+                             "likelihood-ratio weights are estimated, clipped or shrunk, and which finite-sample "
+                             "corrections restore coverage >= 1 - alpha?",
+                 "falsifier": "exact coverage below 1 - alpha = 0.75 for any w~ != w, or any cell violating "
+                              "coverage >= 1 - alpha - TV(Q, Q~)",
+                 "repair": "TV-inflated level alpha - delta with the exact delta = TV(Q, Q~) (oracle) or "
+                           "alpha - dbar(D) - beta with a Clopper-Pearson upper bound dbar from pilot counts",
+                 "negative_control": "no-shift split conformal (r = q, w = 1) and oracle weighted conformal stay "
+                                     ">= 1 - alpha; the TV-gap bound holds in every cell",
+                 "tests": {"before": 575, "after": None, "skipped": 5}},
+        "protocol": {"q": str(Q), "r": str(R), "alpha": str(ALPHA), "n": N, "scores": K,
+                     "p0": [str(x) for x in P0], "p1": [str(x) for x in P1],
+                     "true_ratio": str(TRUE_RATIO), "arithmetic": "exact Fraction over integer multinomial sums"},
+        "controls": {"oracle_shift": float(coverage(TRUE_RATIO)),
+                     "no_shift_unweighted": float(coverage(Fraction(1), q=Q, r=Q)),
+                     "unweighted_shift": float(coverage(Fraction(1)))},
+        "clip_cap": clip,
+        "mixture": mix,
+        "tv_ball": tv_ball(),
+        "plug_in": {"split": {str(s): float(plug_in_split(s)) for s in PILOTS},
+                    "insample_pilot8": float(plug_in_insample(8))},
+        "repair_tv_inflation": inflate,
+        "repair_data_driven": {
+            "alpha_quarter_pilot16": data_driven_repair(16),
+            "alpha_half_pilot24": data_driven_repair(24, alpha=Fraction(1, 2)),
+            "alpha_half_pilot32": data_driven_repair(32, alpha=Fraction(1, 2))},
+        "cross_lane_two_test_points": {
+            "alpha_quarter": {"marginal": float(q1), "simultaneous": float(q2)},
+            "alpha_eighth_bonferroni": {"marginal": float(h1), "simultaneous": float(h2)}},
+    }
+
+
+if __name__ == "__main__":
+    print(json.dumps(build_results(), indent=2))
