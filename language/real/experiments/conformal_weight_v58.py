@@ -317,7 +317,7 @@ def build_results():
                            "alpha - dbar(D) - beta with a Clopper-Pearson upper bound dbar from pilot counts",
                  "negative_control": "no-shift split conformal (r = q, w = 1) and oracle weighted conformal stay "
                                      ">= 1 - alpha; the TV-gap bound holds in every cell",
-                 "tests": {"before": 575, "after": None, "skipped": 5}},
+                 "tests": {"before": 575, "after": 589, "skipped": 5}},
         "protocol": {"q": str(Q), "r": str(R), "alpha": str(ALPHA), "n": N, "scores": K,
                      "p0": [str(x) for x in P0], "p1": [str(x) for x in P1],
                      "true_ratio": str(TRUE_RATIO), "arithmetic": "exact Fraction over integer multinomial sums"},
