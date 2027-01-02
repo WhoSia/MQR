@@ -31,7 +31,7 @@ from math import lcm
 
 BASE_COMMIT = "7c50e3fa281740f8c50e6052719fc0d4831faadb"
 TESTS_BEFORE = 605
-TESTS_AFTER = 0
+TESTS_AFTER = 622
 SKIPPED = 5
 
 # Headline minimal witnesses: stratum tables are (a, b, c, d); laws are (n00, n01, n10, n11).
