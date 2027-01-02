@@ -1,0 +1,523 @@
+{
+  "wave": {
+    "lane": "F",
+    "base_commit": "7c50e3fa281740f8c50e6052719fc0d4831faadb",
+    "question": "two evidence-combination claims drop a condition: (A) if an arm's success rate is strictly higher in every stratum of a 2x2x2 table, is it strictly higher in the pooled table; (B) if each of two binary observations has likelihood ratio above 1 for H over not-H, does the conjunction (X1=1, X2=1) also have likelihood ratio above 1? What are the smallest exact counterexamples (integer count tables / support atoms), are they minimal under exhaustive enumeration, and what is the sharp repair of each claim?",
+    "falsifier": "(A) integer stratum tables with a*d > b*c in both strata and pooled A*D <= B*C (tie) or < 0 (reversal); (B) 2x2 count tables under H and not-H with p1(H) > p1(not-H), p2(H) > p2(not-H) and q(H) < q(not-H)",
+    "repair": "(A) pooled difference = sum_i w_i delta_i + (w_1 - v_1)(s_1 - s_2): the claim survives whenever the arm stratum shares coincide (w = v) or the bias term is non-negative; a falsifier exists exactly when bias < 0 and s_1, s_2 < 1; (B) conditional independence given H and not-H restores LR_joint = LR1*LR2 > 1, and without it the sharp distribution-free condition is the Frechet guarantee max(0, p1+p2-1) > min(p1',p2'), under which every coupling has LR_joint > 1",
+    "negative_control": "(A) no falsifier below the minimal total; with balanced arm shares (w = v) zero falsifiers in the exhaustive scan; the decomposition identity holds exactly everywhere; (B) no falsifier with 3 or fewer atoms; none with all cells positive below N = 8; under conditional independence every favorable pair has LR_joint = LR1*LR2 > 1; the Frechet interval endpoints are attained by explicit couplings",
+    "tests": {
+      "before": 605,
+      "after": 622,
+      "skipped": 5
+    }
+  },
+  "protocol": {
+    "claim_a": "stratum table (a, b, c, d): treated a/(a+b) against control c/(c+d); totals scanned from the smallest upward, zeros allowed and all cells positive",
+    "claim_b": "2x2 law (n00, n01, n10, n11) under a common total N for H and not-H; LR(X_i=1) = P(X_i=1|H)/P(X_i=1|not-H); total N scanned from 1 upward",
+    "arithmetic": "exact integers and Fraction; no sampling"
+  },
+  "claim_a_pooling": {
+    "minimal": {
+      "zeros_allowed": {
+        "tie_total": 8,
+        "tie": {
+          "total": 8,
+          "count": 2,
+          "witnesses": [
+            "1,0,2,1 | 1,2,0,1",
+            "1,2,0,1 | 1,0,2,1"
+          ]
+        },
+        "reversal_total": 9,
+        "reversal": {
+          "total": 9,
+          "count": 4,
+          "witnesses": [
+            "1,0,2,1 | 1,3,0,1",
+            "1,2,0,1 | 1,0,3,1",
+            "1,0,3,1 | 1,2,0,1",
+            "1,3,0,1 | 1,0,2,1"
+          ]
+        }
+      },
+      "positive_cells": {
+        "tie_total": 16,
+        "tie": {
+          "total": 16,
+          "count": 2,
+          "witnesses": [
+            "2,1,3,2 | 2,3,1,2",
+            "2,3,1,2 | 2,1,3,2"
+          ]
+        },
+        "reversal_total": 19,
+        "reversal": {
+          "total": 19,
+          "count": 8,
+          "witnesses": [
+            "2,1,3,2 | 2,5,1,3",
+            "2,1,3,2 | 3,5,1,2",
+            "2,3,1,2 | 2,1,5,3",
+            "2,3,1,2 | 3,1,5,2",
+            "2,1,5,3 | 2,3,1,2",
+            "2,5,1,3 | 2,1,3,2",
+            "3,1,5,2 | 2,3,1,2",
+            "3,5,1,2 | 2,1,3,2"
+          ]
+        }
+      }
+    },
+    "census": {
+      "zeros_allowed": [
+        {
+          "total": 2,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 3,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 4,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 5,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 6,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 7,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 8,
+          "ties": 2,
+          "reversals": 0
+        },
+        {
+          "total": 9,
+          "ties": 4,
+          "reversals": 4
+        }
+      ],
+      "positive_cells": [
+        {
+          "total": 4,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 5,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 6,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 7,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 8,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 9,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 10,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 11,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 12,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 13,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 14,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 15,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 16,
+          "ties": 2,
+          "reversals": 0
+        },
+        {
+          "total": 17,
+          "ties": 0,
+          "reversals": 0
+        },
+        {
+          "total": 18,
+          "ties": 20,
+          "reversals": 0
+        },
+        {
+          "total": 19,
+          "ties": 0,
+          "reversals": 8
+        }
+      ]
+    },
+    "witness_rates": {
+      "tie_min": {
+        "strata": "1,0,2,1 | 1,2,0,1",
+        "stratum_diffs": "1/3 | 1/3",
+        "pooled": "2,2,2,2",
+        "pooled_diff": "0",
+        "total": 8,
+        "falsifier": true
+      },
+      "reversal_min": {
+        "strata": "1,0,2,1 | 1,3,0,1",
+        "stratum_diffs": "1/3 | 1/4",
+        "pooled": "2,3,2,2",
+        "pooled_diff": "-1/10",
+        "total": 9,
+        "falsifier": true
+      },
+      "pos_tie_min": {
+        "strata": "2,1,3,2 | 2,3,1,2",
+        "stratum_diffs": "1/15 | 1/15",
+        "pooled": "4,4,4,4",
+        "pooled_diff": "0",
+        "total": 16,
+        "falsifier": true
+      },
+      "pos_reversal_min": {
+        "strata": "2,1,3,2 | 2,5,1,3",
+        "stratum_diffs": "1/15 | 1/28",
+        "pooled": "4,6,4,5",
+        "pooled_diff": "-2/45",
+        "total": 19,
+        "falsifier": true
+      }
+    },
+    "decomposition": {
+      "tie_min": {
+        "w": "1/4 | 3/4",
+        "v": "3/4 | 1/4",
+        "s": "2/3 | 0",
+        "delta": "1/3 | 1/3",
+        "weighted_effect": "1/3",
+        "bias": "-1/3",
+        "pooled_diff": "0",
+        "identity_holds": true,
+        "balanced": false,
+        "bias_negative": true
+      },
+      "reversal_min": {
+        "w": "1/5 | 4/5",
+        "v": "3/4 | 1/4",
+        "s": "2/3 | 0",
+        "delta": "1/3 | 1/4",
+        "weighted_effect": "4/15",
+        "bias": "-11/30",
+        "pooled_diff": "-1/10",
+        "identity_holds": true,
+        "balanced": false,
+        "bias_negative": true
+      },
+      "pos_tie_min": {
+        "w": "3/8 | 5/8",
+        "v": "5/8 | 3/8",
+        "s": "3/5 | 1/3",
+        "delta": "1/15 | 1/15",
+        "weighted_effect": "1/15",
+        "bias": "-1/15",
+        "pooled_diff": "0",
+        "identity_holds": true,
+        "balanced": false,
+        "bias_negative": true
+      },
+      "pos_reversal_min": {
+        "w": "3/10 | 7/10",
+        "v": "5/9 | 4/9",
+        "s": "3/5 | 1/4",
+        "delta": "1/15 | 1/28",
+        "weighted_effect": "9/200",
+        "bias": "-161/1800",
+        "pooled_diff": "-2/45",
+        "identity_holds": true,
+        "balanced": false,
+        "bias_negative": true
+      }
+    },
+    "characterization": {
+      "pairs": 2396,
+      "bias_negative": 982,
+      "pooled_nonpositive": 36,
+      "pooled_nonpositive_with_nonneg_bias": 0,
+      "balanced_pairs": 240,
+      "balanced_pooled_nonpositive": 0,
+      "identity_failures": 0
+    },
+    "constructed": [
+      {
+        "strata": "10,2,30,15 | 8,40,0,15",
+        "scale": 120,
+        "eps": "1/6",
+        "pooled_diff": "-1/5",
+        "verified": true
+      },
+      {
+        "strata": "33,7,120,40 | 117,243,60,180",
+        "scale": 800,
+        "eps": "3/40",
+        "pooled_diff": "-3/40",
+        "verified": true
+      }
+    ],
+    "controls": {
+      "no_falsifier_below_minimal": true,
+      "positive_no_falsifier_below_16": true,
+      "identity_failures": 0,
+      "nonneg_bias_falsifiers": 0,
+      "balanced_falsifiers": 0
+    }
+  },
+  "claim_b_conjunction": {
+    "minimal_support": {
+      "scan": {
+        "patterns": 64,
+        "blocked": 64,
+        "all_blocked": true
+      },
+      "witness": {
+        "H": "0,2,2,0",
+        "notH": "3,0,0,1",
+        "support": 4,
+        "N": 4,
+        "marginals_H": {
+          "p1": "1/2",
+          "p2": "1/2",
+          "q11": "0"
+        },
+        "marginals_notH": {
+          "p1": "1/4",
+          "p2": "1/4",
+          "q11": "1/4"
+        },
+        "lr1": "2",
+        "lr2": "2",
+        "lr_joint": "0",
+        "naive_product": "4",
+        "product_over_conjunction": "inf",
+        "falsifier": true,
+        "rank_one_H": false,
+        "rank_one_notH": false
+      }
+    },
+    "minimal_counts": {
+      "zeros_allowed": {
+        "first": {
+          "total": 4,
+          "count": 1,
+          "witnesses": [
+            "0,2,2,0 | 3,0,0,1"
+          ]
+        },
+        "rows": [
+          {
+            "total": 1,
+            "laws": 4,
+            "pairs": 16,
+            "witnesses": 0
+          },
+          {
+            "total": 2,
+            "laws": 10,
+            "pairs": 100,
+            "witnesses": 0
+          },
+          {
+            "total": 3,
+            "laws": 20,
+            "pairs": 400,
+            "witnesses": 0
+          },
+          {
+            "total": 4,
+            "laws": 35,
+            "pairs": 1225,
+            "witnesses": 1
+          }
+        ]
+      },
+      "positive_cells": {
+        "first": {
+          "total": 8,
+          "count": 1,
+          "witnesses": [
+            "1,3,3,1 | 4,1,1,2"
+          ]
+        },
+        "rows": [
+          {
+            "total": 1,
+            "laws": 0,
+            "pairs": 0,
+            "witnesses": 0
+          },
+          {
+            "total": 2,
+            "laws": 0,
+            "pairs": 0,
+            "witnesses": 0
+          },
+          {
+            "total": 3,
+            "laws": 0,
+            "pairs": 0,
+            "witnesses": 0
+          },
+          {
+            "total": 4,
+            "laws": 1,
+            "pairs": 1,
+            "witnesses": 0
+          },
+          {
+            "total": 5,
+            "laws": 4,
+            "pairs": 16,
+            "witnesses": 0
+          },
+          {
+            "total": 6,
+            "laws": 10,
+            "pairs": 100,
+            "witnesses": 0
+          },
+          {
+            "total": 7,
+            "laws": 20,
+            "pairs": 400,
+            "witnesses": 0
+          },
+          {
+            "total": 8,
+            "laws": 35,
+            "pairs": 1225,
+            "witnesses": 1
+          }
+        ]
+      }
+    },
+    "witness_positive": {
+      "H": "1,3,3,1",
+      "notH": "4,1,1,2",
+      "support": 8,
+      "N": 8,
+      "marginals_H": {
+        "p1": "1/2",
+        "p2": "1/2",
+        "q11": "1/8"
+      },
+      "marginals_notH": {
+        "p1": "3/8",
+        "p2": "3/8",
+        "q11": "1/4"
+      },
+      "lr1": "4/3",
+      "lr2": "4/3",
+      "lr_joint": "1/2",
+      "naive_product": "16/9",
+      "product_over_conjunction": "32/9",
+      "falsifier": true,
+      "rank_one_H": false,
+      "rank_one_notH": false
+    },
+    "frechet": {
+      "check": {
+        "pairs": 5325,
+        "interval_violations": 0,
+        "min_unattained": 0,
+        "max_unattained": 0,
+        "guarantee_mismatch": 0
+      },
+      "guaranteed_example": {
+        "H": "0,2,2,6",
+        "notH": "5,0,0,5",
+        "lr1": "8/5",
+        "lr2": "8/5",
+        "lr_joint": "6/5",
+        "interval": [
+          "6/5",
+          "inf"
+        ],
+        "guaranteed": true,
+        "rank_one_H": false,
+        "rank_one_notH": false
+      },
+      "witness_interval": [
+        "0",
+        "inf"
+      ]
+    },
+    "conditional_independence": {
+      "independent_laws": 39,
+      "favorable_pairs": 63,
+      "product_failures": 0,
+      "breaches": 0
+    },
+    "controls": {
+      "support_le_3_blocked": true,
+      "no_positive_falsifier_below_8": true,
+      "no_falsifier_below_4": true
+    }
+  },
+  "cross_lane": {
+    "claim_a_rate_recount_matches": true,
+    "claim_a_positive_rate_recount_matches": true,
+    "claim_b_bayes_odds": {
+      "support_min": {
+        "lr1": "2",
+        "lr2": "2",
+        "lr_joint": "0",
+        "matches_triplet": true
+      },
+      "positive_min": {
+        "lr1": "4/3",
+        "lr2": "4/3",
+        "lr_joint": "1/2",
+        "matches_triplet": true
+      }
+    }
+  }
+}
