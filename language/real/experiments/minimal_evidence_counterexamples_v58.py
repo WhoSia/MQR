@@ -88,3 +88,58 @@ def pooled_cross(strata):
     """Sign carrier of the pooled rate difference: A*D - B*C for the summed table."""
     t1, t2 = strata
     return (t1[0] + t2[0]) * (t1[3] + t2[3]) - (t1[1] + t2[1]) * (t1[2] + t2[2])
+
+
+def simpson_census(max_total, positive=False):
+    """Exhaustive census of claim A falsifiers by total count N.
+
+    A falsifier is an ordered pair of stratum tables with totals summing to N, both strata
+    favouring treated (a*d > b*c), and pooled A*D <= B*C: a tie (== 0) or a strict reversal.
+    """
+    rows, first_tie, first_reversal = [], None, None
+    low = 4 if positive else 2
+    for total in range(low, max_total + 1):
+        ties, reversals = [], []
+        for k1 in range(low, total - low + 1):
+            for t1 in favorable_strata(k1, positive):
+                for t2 in favorable_strata(total - k1, positive):
+                    v = pooled_cross((t1, t2))
+                    if v <= 0:
+                        (ties if v == 0 else reversals).append([t1, t2])
+        rows.append({"total": total, "ties": len(ties), "reversals": len(reversals)})
+        if ties and first_tie is None:
+            first_tie = {"total": total, "count": len(ties), "witnesses": ties}
+        if reversals and first_reversal is None:
+            first_reversal = {"total": total, "count": len(reversals), "witnesses": reversals}
+    return {"positive": positive, "rows": rows,
+            "first_tie": first_tie, "first_reversal": first_reversal}
+
+
+def _bias_terms(strata):
+    """(w, v, r, s, delta, weighted_effect, bias, pooled) as exact Fractions for two strata."""
+    t1, t2 = strata
+    n = (t1[0] + t1[1], t2[0] + t2[1])
+    m = (t1[2] + t1[3], t2[2] + t2[3])
+    nt, nc = n[0] + n[1], m[0] + m[1]
+    w = (Fraction(n[0], nt), Fraction(n[1], nt))
+    v = (Fraction(m[0], nc), Fraction(m[1], nc))
+    r = (Fraction(t1[0], n[0]), Fraction(t2[0], n[1]))
+    s = (Fraction(t1[2], m[0]), Fraction(t2[2], m[1]))
+    delta = (r[0] - s[0], r[1] - s[1])
+    effect = w[0] * delta[0] + w[1] * delta[1]
+    bias = (w[0] - v[0]) * (s[0] - s[1])
+    return w, v, r, s, delta, effect, bias, pooled_rate_diff(strata)
+
+
+def decompose(strata):
+    """Exact decomposition of the pooled rate difference into weighted effect plus bias.
+
+    With w_i the treated arm's share of stratum i, v_i the control arm's share, s_i the
+    control rate and delta_i the within-stratum difference,
+        pooled difference = sum_i w_i delta_i + (w_1 - v_1)(s_1 - s_2).
+    """
+    w, v, r, s, delta, effect, bias, pooled = _bias_terms(strata)
+    return {"w": w, "v": v, "r": r, "s": s, "delta": delta,
+            "weighted_effect": effect, "bias": bias, "pooled_diff": pooled,
+            "identity_holds": pooled == effect + bias, "balanced": w == v,
+            "bias_negative": bias < 0}
