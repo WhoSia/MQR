@@ -1,0 +1,65 @@
+{
+  "wave": {
+    "lane": "D",
+    "base_commit": "e8e9c946cef97d415ccacf769c61df5cdabf9b0c",
+    "question": "does BH re-applied every look and stopped at the first rejection keep FDR <= alpha, and does stopped e-BH on per-stream e-processes keep it?",
+    "falsifier": "exact global-null FDR (= FWER) above alpha = 0.05 for a procedure claimed valid",
+    "repair": "e-BH on e-processes at a stopping time of the joint filtration",
+    "negative_control": "fixed-look BH and e-BH stay <= alpha; E0[e_n] = 1 exactly",
+    "tests": {
+      "before": 563,
+      "after": 575,
+      "skipped": 5
+    }
+  },
+  "protocol": {
+    "m": 2,
+    "looks": 20,
+    "alpha": 0.05,
+    "null_p": 0.5,
+    "alt_p": 0.8,
+    "e_mixture": [
+      0.6,
+      0.75,
+      0.9
+    ],
+    "p_value": "one-sided exact binomial upper tail",
+    "e_value": "equal likelihood-ratio mixture",
+    "arithmetic": "exact Fraction lattice DP and path counting"
+  },
+  "global_null_fwer": {
+    "fixed_bh": 0.040961193371913396,
+    "peeking_bh": 0.10440413834294304,
+    "fixed_ebh": 0.002596517493657302,
+    "peeking_ebh": 0.016874357087544922
+  },
+  "partial_null_fdr": {
+    "fixed_bh": 0.012373300102008713,
+    "peeking_bh": 0.03470392677648539,
+    "fixed_ebh": 0.0023374514742259623,
+    "peeking_ebh": 0.007848933969001633
+  },
+  "alternative_ever_reject": {
+    "fixed_bh": 0.8082596529975513,
+    "peeking_bh": 0.8577679481482744,
+    "fixed_ebh": 0.41321536118020663,
+    "peeking_ebh": 0.5309891961150509
+  },
+  "running_max": {
+    "E_sup_e_null": 4.022157308749317,
+    "P_sup_ge_10_20_40": [
+      0.04290008544921875,
+      0.021117210388183594,
+      0.00844573974609375
+    ],
+    "ebh_on_max_global_null_fwer": 0.016980715140562097,
+    "alpha_times_E_sup": 0.20110786543746584
+  },
+  "staggered": {
+    "E_M1_tau": 1.9957717174147547,
+    "E_M2_tau": 1.0,
+    "P_M1_tau_ge_20": 0.00439453125,
+    "ever_reject_N20": 0.01529836654663086,
+    "ever_reject_N300": 0.03099750448375437
+  }
+}
