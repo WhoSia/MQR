@@ -237,3 +237,48 @@ def data_driven_repair(n2, m=None, alpha=ALPHA, beta=BETA, q=Q, r=R):
             "guaranteed": float(total) >= float(1 - alpha)}
 
 
+def _configs(n, c):
+    """All count vectors of length c summing to n with multinomial coefficients."""
+    if c == 1:
+        yield (n,), 1
+        return
+    for first in range(n + 1):
+        for rest, mult in _configs(n - first, c - 1):
+            yield (first,) + rest, comb(n, first) * mult
+
+
+def simultaneous_two_test_points(alpha=ALPHA):
+    """Lane D cross-check: conditional coverage c(D) on a 3-level cell, n = 8, oracle weights.
+
+    Returns (E[c(D)], E[c(D)^2]); E[c] is marginal coverage, E[c^2] = P(two independent
+    test points on one calibration set are both covered).
+    """
+    kk, n = 3, 8
+    p0 = (Fraction(1, 6), Fraction(1, 2), Fraction(1, 3))
+    p1 = (Fraction(1), Fraction(0), Fraction(0))
+    w = (Fraction(1), TRUE_RATIO)
+    probs = [(1 - Q) * p0[y] for y in range(kk)] + [Q * p1[y] for y in range(kk)]
+    e1 = e2 = Fraction(0)
+    for cnt, mult in _configs(n, 2 * kk):
+        pr = Fraction(mult)
+        for c, pp in zip(cnt, probs):
+            pr *= pp ** c
+        if pr == 0:
+            continue
+        W = sum(w[x] * sum(cnt[x * kk:(x + 1) * kk]) for x in (0, 1))
+        mass = [sum(w[0] * cnt[j] + w[1] * cnt[kk + j] for j in range(y, kk)) for y in range(kk)]
+        tops = []
+        for wx in w:
+            m = -1
+            for y in range(kk):
+                if mass[y] + wx > alpha * (W + wx):
+                    m = y
+            tops.append(m)
+        c0 = sum(p0[:tops[0] + 1]) if tops[0] >= 0 else Fraction(0)
+        c1 = sum(p1[:tops[1] + 1]) if tops[1] >= 0 else Fraction(0)
+        cd = (1 - R) * c0 + R * c1
+        e1 += pr * cd
+        e2 += pr * cd * cd
+    return e1, e2
+
+
