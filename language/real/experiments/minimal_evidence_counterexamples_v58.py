@@ -544,3 +544,49 @@ def _contract_block():
     }
 
 
+def _claim_a_block():
+    zeros, pos = simpson_census(9, False), simpson_census(19, True)
+    rates = {}
+    for name, strata in (("tie_min", A_TIE_MIN), ("reversal_min", A_REVERSAL_MIN),
+                         ("pos_tie_min", A_POS_TIE_MIN), ("pos_reversal_min", A_POS_REVERSAL_MIN)):
+        d1, d2 = stratum_rate_diff(strata[0]), stratum_rate_diff(strata[1])
+        rates[name] = {"strata": _pair(_tab(strata[0]), _tab(strata[1])),
+                       "stratum_diffs": _pair(str(d1), str(d2)), "pooled": _tab(pool(strata)),
+                       "pooled_diff": str(pooled_rate_diff(strata)),
+                       "total": sum(sum(t) for t in strata),
+                       "falsifier": d1 > 0 and d2 > 0 and pooled_rate_diff(strata) <= 0}
+    scan = characterization_scan(10, False)
+    built = [construct_falsifier(Fraction(1, 5), Fraction(3, 4), Fraction(2, 3), 0),
+             construct_falsifier(Fraction(1, 10), Fraction(4, 10), Fraction(3, 4), Fraction(1, 4))]
+    constructed = [{"strata": _pair(_tab(d["strata"][0]), _tab(d["strata"][1])),
+                    "scale": d["scale"], "eps": str(d["eps"]),
+                    "pooled_diff": str(d["pooled_diff"]), "verified": d["verified"]} for d in built]
+    decomposition = {name: _decomp_row(strata) for name, strata in
+                     (("tie_min", A_TIE_MIN), ("reversal_min", A_REVERSAL_MIN),
+                      ("pos_tie_min", A_POS_TIE_MIN), ("pos_reversal_min", A_POS_REVERSAL_MIN))}
+    return {
+        "minimal": {
+            "zeros_allowed": {"tie_total": zeros["first_tie"]["total"],
+                              "tie": _first_rows(zeros["first_tie"]),
+                              "reversal_total": zeros["first_reversal"]["total"],
+                              "reversal": _first_rows(zeros["first_reversal"])},
+            "positive_cells": {"tie_total": pos["first_tie"]["total"],
+                               "tie": _first_rows(pos["first_tie"]),
+                               "reversal_total": pos["first_reversal"]["total"],
+                               "reversal": _first_rows(pos["first_reversal"])},
+        },
+        "census": {"zeros_allowed": zeros["rows"], "positive_cells": pos["rows"]},
+        "witness_rates": rates,
+        "decomposition": decomposition,
+        "characterization": scan,
+        "constructed": constructed,
+        "controls": {
+            "no_falsifier_below_minimal": all(r["ties"] == 0 and r["reversals"] == 0
+                                              for r in zeros["rows"] if r["total"] < 8),
+            "positive_no_falsifier_below_16": all(r["ties"] == 0 and r["reversals"] == 0
+                                                  for r in pos["rows"] if r["total"] < 16),
+            "identity_failures": scan["identity_failures"],
+            "nonneg_bias_falsifiers": scan["pooled_nonpositive_with_nonneg_bias"],
+            "balanced_falsifiers": scan["balanced_pooled_nonpositive"],
+        },
+    }
