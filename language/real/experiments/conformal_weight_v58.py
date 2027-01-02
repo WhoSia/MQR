@@ -187,3 +187,53 @@ def tv_ball(alpha=ALPHA, den=48):
             "min_bound_slack": min(row["slack"] for row in rows)}
 
 
+@lru_cache(maxsize=None)
+def cp_interval(k, m):
+    """Exact Clopper-Pearson interval on the grid j/GRID at level 1 - BETA (rational)."""
+    D = GRID
+    denom = D ** m
+    half = BETA / 2
+    hd, hn = half.denominator, half.numerator
+    pL, pU = 0, D
+    found_u = False
+    for j in range(D + 1):
+        le = sum(comb(m, i) * j ** i * (D - j) ** (m - i) for i in range(k + 1))
+        lt = le - comb(m, k) * j ** k * (D - j) ** (m - k)
+        if not found_u and le * hd <= denom * hn:
+            pU, found_u = j, True
+        if k > 0 and lt * hd >= denom * (hd - hn):
+            pL = j
+    return Fraction(pL, D), Fraction(pU, D)
+
+
+def delta_bound(kq, n2, kr, m):
+    """Data-driven upper bound dbar on TV(Q, Q~) over the CP rectangle of (q, r)."""
+    qh, rh = jeffreys(kq, n2), jeffreys(kr, m)
+    ratio = rh * (1 - qh) / (qh * (1 - rh))
+    qL, qU = cp_interval(kq, n2)
+    rL, rU = cp_interval(kr, m)
+    f = lambda qq: qq * ratio / (qq * ratio + (1 - qq))
+    return max(abs(rr - f(qq)) for qq in (qL, qU) for rr in (rL, rU))
+
+
+def data_driven_repair(n2, m=None, alpha=ALPHA, beta=BETA, q=Q, r=R):
+    """Oracle-free TV inflation: level alpha - dbar(D) - beta; exact overall coverage."""
+    m = n2 if m is None else m
+    pq = [Fraction(comb(n2, k)) * q ** k * (1 - q) ** (n2 - k) for k in range(n2 + 1)]
+    pr = [Fraction(comb(m, k)) * r ** k * (1 - r) ** (m - k) for k in range(m + 1)]
+    total, vacuous = Fraction(0), Fraction(0)
+    for kq in range(n2 + 1):
+        for kr in range(m + 1):
+            w = pq[kq] * pr[kr]
+            if not w:
+                continue
+            a2 = alpha - delta_bound(kq, n2, kr, m) - beta
+            if a2 <= 0:
+                total += w
+                vacuous += w
+            else:
+                total += w * coverage(pilot_ratio(kq, n2, kr, m), a2, q, r)
+    return {"coverage": float(total), "vacuous_prob": float(vacuous),
+            "guaranteed": float(total) >= float(1 - alpha)}
+
+
