@@ -21,6 +21,52 @@ Code: [`language/real/experiments/minimal_evidence_counterexamples_v58.py`](../l
 - Compared against prior art for the fresh lane (literature-first policy)? **Y** — Simpson (1951), Blyth (1972), Bickel, Hammel & O'Connell (1975) and the published minimum-size Simpson puzzles (Bending, 1997/2011); for conjunctive evidence Stegenga & Menon (2017), Renooij (2016), Pilditch, Hahn & Lagnado (2025), Tversky & Kahneman (1983); Fréchet–Hoeffding bounds in Nelsen (2006).
 - Testing a claim, not tuning a parameter? **Y** — the falsifier, the protocols and the minimal totals are fixed before any computation; nothing is tuned.
 
-## Result
+## Result (appended after the experiment)
 
-(appended after the experiment)
+**Verdict: falsified + repaired**, both claims, with the smallest exact counterexamples and exhaustive minimality. Every number below is in the receipt JSON.
+
+### Claim A — stratum pooling (Simpson)
+
+| cell regime | minimal tie `N` | tie ordered pairs | minimal reversal `N` | reversal ordered pairs |
+|---|---:|---:|---:|---:|
+| zero cells allowed | **8** | 2 (1 up to stratum swap) | **9** | 4 (2 unordered) |
+| all four cells positive | **16** | 2 (1 up to stratum swap) | **19** | 8 (4 unordered, 2 classes modulo arm↔outcome transposition) |
+
+- Tie at `N = 8`: stratum 1 `(a,b,c,d) = (1,0,2,1)` (treated 1/1, control 2/3) and stratum 2 `(1,2,0,1)` (treated 1/3, control 0/1) → pooled treated 2/4 = control 2/4. Strict in both strata, tied overall.
+- Reversal at `N = 9`: `(1,0,2,1)` and `(1,3,0,1)` (treated 1/4, control 0/1) → pooled 2/5 = 0.4 < 2/4 = 0.5 (difference −1/10).
+- Positive tie at `N = 16`: `(2,1,3,2)` (treated 2/3, control 3/5) and `(2,3,1,2)` (2/5 against 1/3) → pooled 4/8 = 4/8.
+- Positive reversal at `N = 19`: `(2,1,3,2)` and `(2,5,1,3)` (2/7 against 1/4) → pooled 4/10 < 4/9 (difference −2/45); its 8 ordered pairs are the two essentially different 19-person solutions of Bending's (2011) search and their arm↔outcome transposes.
+- Exhaustive minimality: the census scans every ordered pair of favourable strata at each total. Totals 2–7 (zeros allowed) and 4–15 (all-positive) have zero falsifiers; `N = 8` has exactly 2 ordered ties and no reversal; `N = 9` has 4 ties and 4 reversals; `N = 16` has 2 ties; `N = 19` has 8 reversals. Census rows are in the receipt.
+- **Sharp repair.** `pooled difference = Σ_i w_i δ_i + B` with `B = (w_1 − v_1)(s_1 − s_2)`, `w_i`/`v_i` the treated/control arm's share of stratum `i`, `s_i` the control rate and `δ_i` the within-stratum difference. Identity exact on all 2396 favourable pairs up to `N = 10` (0 failures). With `δ_i > 0`: no falsifier when `w = v` (balanced arm weights) or `B ≥ 0` (among the 2396 pairs: 240 balanced, 0 with a non-positive pooled difference; 982 with `B < 0`, of which 36 are non-positive, all with `B < 0`). A falsifier exists **exactly when** `B < 0` and `s_1, s_2 < 1`, and `construct_falsifier` builds integer witnesses from the margins, e.g. `w_1 = 1/5, v_1 = 3/4`, control rates `2/3, 0` → strata `10,2,30,15 | 8,40,0,15`, pooled difference −1/5; and `w_1 = 1/10, v_1 = 4/10`, rates `3/4, 1/4` → `33,7,120,40 | 117,243,60,180`, pooled difference −3/40.
+- Witness decomposition, `N = 9`: `w = (1/5, 4/5)`, `v = (3/4, 1/4)`, `s = (2/3, 0)`, `δ = (1/3, 1/4)`, `Σ w δ = 4/15`, `B = −11/30`, pooled `−1/10`. At the `N = 8` tie: `w = (1/4, 3/4)`, `v = (3/4, 1/4)`, `δ = (1/3, 1/3)`, `Σ w δ = 1/3`, `B = −1/3`, pooled `0`.
+
+### Claim B — conjunctive likelihood ratios
+
+- **Minimal support = 4 atoms** (zero cells allowed): H law `(n00, n01, n10, n11) = (0,2,2,0)/4`, i.e. `(X1, X2) = (0,1)` or `(1,0)` with probability 1/2 each; ¬H law `(3,0,0,1)/4`, i.e. `(0,0)` 3/4 and `(1,1)` 1/4. Marginals H `p1 = p2 = 1/2, q = 0`; ¬H `p1' = p2' = 1/4, q' = 1/4` → `LR1 = LR2 = 2` but `LR_joint = 0`. Minimality: any support of ≤ 3 atoms leaves one side a single atom; of the 64 support patterns `(S_H, S_notH)` with total size ≤ 3, all 64 are blocked, because every one of the 8 (side, atom) pairs is obstructed (deterministic H: `p1 = 0`, `p2 = 0` or `q = 1`; deterministic ¬H: `p1' = 1`, `p2' = 1` or `q' = 0`).
+- **All cells positive: `N = 8` is the minimum and the witness is unique**: H `(1,3,3,1)`, ¬H `(4,1,1,2)`; H `p1 = p2 = 1/2, q = 1/8`, ¬H `p1' = p2' = 3/8, q' = 1/4` → `LR1 = LR2 = 4/3` but `LR_joint = 1/2`. The naive product `16/9` exceeds the conjunction by the factor `32/9`. Census: `N = 1…3` (16, 100, 400 pairs) and `N = 4…7` (1, 16, 100, 400 pairs) have **no** witness; `N = 8` has 1225 pairs and exactly 1 witness.
+- **Repairs.** (i) Conditional independence given H and given ¬H: over the 39 rank-one laws with all marginals positive (`N ≤ 12`), 63 favourable pairs, `LR_joint = LR1·LR2` exactly in every one and never ≤ 1 (0 product failures, 0 breaches); the minimal witnesses are not rank-one. (ii) Sharp distribution-free repair: with the four marginals fixed, `LR_joint` ranges over `[L_min, L_max]` with `L_min = max(0, p1+p2−1) / min(p1',p2')` and `L_max = min(p1,p2) / max(0, p1'+p2'−1)` (Fréchet–Hoeffding under each hypothesis independently), so the claim holds for **every** coupling iff `max(0, p1+p2−1) > min(p1',p2')`. Verified on 5325 pairs (`N ≤ 6`): 0 interval violations, both endpoints attained by explicit couplings (0 unattained), guarantee ⇔ `L_min > 1` (0 mismatches). Example where the guarantee holds without conditional independence: H `(0,2,2,6)`, ¬H `(5,0,0,5)` → `LR1 = LR2 = 8/5`, `L_min = 6/5 > 1`, realised `LR_joint = 6/5`, and the H law is not rank-one. The minimal positive witness has `L_min = 0` — flagged as not guaranteed.
+
+**Cross-lane check (lane E).** The rate-only recount (exact `Fraction` rates, no cross-product shortcut) reproduces both claim A censuses row for row; the likelihood-ratio triplets are rebuilt from Bayes' rule with a fair prior (`odds(H|E) = LR`) and match on both claim B witnesses; the `N = 19` positive reversal census reproduces Bending's (2011) 19-person minimum and its two essentially different solutions.
+
+## Prior art and custody
+
+- Simpson (1951), *The Interpretation of Interaction in Contingency Tables*, JRSS-B 13(2):238–241, DOI 10.1111/j.2517-6161.1951.tb00088.x — the pooling reversal; record only.
+- Blyth (1972), *On Simpson's Paradox and the Sure-Thing Principle*, JASA 67(338):364–366, DOI 10.1080/01621459.1972.10482387 — record only.
+- Bickel, Hammel & O'Connell (1975), *Sex Bias in Graduate Admissions: Data from Berkeley*, Science 187(4175):398–404, DOI 10.1126/science.187.4175.398 — empirical case; abstract only.
+- Bending (1997/2011), *Simpson's paradox: spoiler*, thomasbending.co.uk puzzle page (read) — reports an exhaustive search: 19 people with zeros disallowed (two essentially different solutions) and 9 with zeros allowed. Our census reproduces 19 and those two solutions, but under the weak reading we find a tie witness of total **8** (`1,0,2,1 | 1,2,0,1`), one fewer than the page's 9-person example; the page does not state its search constraints, so this is flagged rather than resolved. The page's 3-level and greengrocer variants are not analysed here.
+- Escherium (Koswara), *Simpson's Paradox* puzzle — states the strict three-inequality form and asks the minimum total; our strict reversal minimum with zeros allowed is 9. Page read; no answer shown there.
+- Greenland, Robins & Pearl (1999), Statistical Science 14(1):29–46, DOI 10.1214/ss/1009211805 — non-collapsibility (already queued from Q470).
+- Stegenga & Menon (2017), *Robustness and Independent Evidence*, Philosophy of Science 84(3):414–435, DOI 10.1086/692141 — conditional independence given H yields `LR(E1∧E2) = LR(E1)·LR(E2)`; excerpt read.
+- Renooij (2016), *Evidence Evaluation: a Study of Likelihoods and Independence*, PMLR 52:426–437 — error of `P(e|h)` when one conditional dependence is neglected, `α(1−α)(β1−β2)` (Prop. 3); excerpt read.
+- Pilditch, Hahn & Lagnado (2025), *The problem of dependency*, Synthese 205(4), DOI 10.1007/s11229-025-04969-w — dependent reports; excerpt read.
+- Dawid (1979), *Conditional Independence in Statistical Theory*, JRSS-B 41(1):1–15, DOI 10.1111/j.2517-6161.1979.tb01052.x — record only.
+- Tversky & Kahneman (1983), *Extensional versus intuitive reasoning: the conjunction fallacy in probability judgment*, Psychological Review 90(4):293–315, DOI 10.1037/0033-295X.90.4.293 — abstract only; a different (probability-ordering) claim.
+- Nelsen (2006), *An Introduction to Copulas* (2nd ed.), Springer, DOI 10.1007/0-387-28678-0 — Fréchet–Hoeffding bounds.
+
+All sources were read from search excerpts, abstracts or records only and bibliographic fields were checked against Crossref; none is held in Drive, so custody is NOT_HELD and no out-of-repo edits were made. Candidate acquisitions for `00_MISSING_LITERATURE`: Stegenga & Menon (2017) DOI 10.1086/692141; Renooij (2016) PMLR v52:426–437; Pilditch, Hahn & Lagnado (2025) DOI 10.1007/s11229-025-04969-w; Blyth (1972) DOI 10.1080/01621459.1972.10482387; Bickel et al. (1975) DOI 10.1126/science.187.4175.398.
+
+## Scope and non-claims
+
+Two strata, binary treatment and outcome, population probabilities with exact integer counts; two binary observations and a binary hypothesis. The pooling census is exhaustive for integer tables up to the stated totals, not a claim about larger totals; claim B's minimality is exhaustive for support ≤ 3 atoms and for all-positive tables up to `N = 8`. The repairs are elementary (a two-term algebraic identity; Fréchet–Hoeffding bounds) and no new theorem is claimed — the contribution is the exact minimal witnesses (unique all-positive law at `N = 8`; singleton-obstruction proof of the 4-atom minimum), the exhaustive minimality, the sharp bias and Fréchet criteria and their control file. No claim about three or more strata or observations, covariate-dependent weights, continuous observations or data; no claim of novelty for the 19-person positive minimum (a verification of Bending 2011). No empirical data; Drive/Notion/Muse writes none.
+
+Reproduce: `python3 -m unittest language/real/experiments/test_minimal_evidence_counterexamples_v58.py` (17 tests, 0.4 s); the full experiments suite ran **622 tests OK (skipped 5)**, from 605 OK (skipped 5) on `7c50e3f`. Receipt regenerated by `python3 language/real/experiments/minimal_evidence_counterexamples_v58.py` (≈0.4 s).
