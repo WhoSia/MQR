@@ -1,0 +1,562 @@
+{
+  "wave": {
+    "lane": "C",
+    "base_commit": "8491e58e42c4f847bfddc2837d53b7a430c18cd5",
+    "question": "under the stratum-conditional binary marginal sensitivity model MSM(Lambda), what is the sharp interval for the marginal prevalence theta = P(Y=1), is the pooled marginal-table shortcut with the same Lambda a valid and sharp bound, and when is an observed complete-case ranking of two arms robust to MSM(Lambda)?",
+    "falsifier": "an explicit stratum design and an admissible joint law (OR_x in [1/Lambda, Lambda] in every stratum) with theta outside the pooled interval [theta_min(Lambda; pi_bar, q_bar), theta_max(Lambda; pi_bar, q_bar)]; or two arms with odds(q_a)/odds(q_b) > Lambda while theta_a^-(Lambda) <= theta_b^+(Lambda)",
+    "repair": "stratum-wise sharp bounds averaged with the known P(X=x) weights, attained by explicit extremal laws (OR_x = Lambda at theta_x^- and OR_x = 1/Lambda at theta_x^+); exact dominance criterion theta_a^-(Lambda) > theta_b^+(Lambda) with rational breakdown Lambda*",
+    "negative_control": "Lambda -> infinity collapses pooled and stratified to the same Manski bounds exactly; at Lambda = 1 with equal pi the two rules coincide; with q_0 = q_1 the pooled rule is exact for every Lambda; extremal laws have OR = Lambda (lower) and OR = 1/Lambda (upper) by two derivations; every admissible lattice point lies inside the sharp interval",
+    "tests": {
+      "before": 589,
+      "after": 605,
+      "skipped": 5
+    }
+  },
+  "protocol": {
+    "rho_headline": "1/3",
+    "strata_headline": {
+      "x0": {
+        "pi": "1/10",
+        "q": "1/10"
+      },
+      "x1": {
+        "pi": "9/10",
+        "q": "9/10"
+      }
+    },
+    "lambda_headline": "2",
+    "scan_grid": [
+      "1/10",
+      "1/5",
+      "3/10",
+      "2/5",
+      "1/2",
+      "3/5",
+      "7/10",
+      "4/5",
+      "9/10"
+    ],
+    "scan_rho": "1/2",
+    "lambdas": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "10",
+      "100"
+    ],
+    "dominance": {
+      "arm_a": [
+        "1/4",
+        "3/4"
+      ],
+      "arm_b": [
+        "1/4",
+        "1/4"
+      ]
+    },
+    "arithmetic": "exact Fraction; no sampling"
+  },
+  "controls": {
+    "lambda_one_sharp_is_weighted_complete_case": {
+      "value": "11/30",
+      "float": 0.36666666666666664,
+      "equals_weighted_q": true
+    },
+    "lambda_one_equal_pi_pooled_matches": {
+      "stratified": "1/2",
+      "pooled": "1/2",
+      "equal": true
+    },
+    "lambda_infinity_manski": {
+      "manski": [
+        "83/300",
+        "91/100"
+      ],
+      "pooled_limit": [
+        "83/300",
+        "91/100"
+      ],
+      "equal": true
+    },
+    "equal_q_pooled_equals_stratified": {
+      "stratified": [
+        "5/12",
+        "7/12"
+      ],
+      "pooled": [
+        "5/12",
+        "7/12"
+      ],
+      "equal": true
+    },
+    "extremal_or_identities": {
+      "x0_lower_or": "2",
+      "x0_upper_or": "1/2",
+      "x1_lower_or": "2",
+      "x1_upper_or": "1/2"
+    }
+  },
+  "strata": {
+    "x0": {
+      "pi": "1/10",
+      "q": "1/10",
+      "u_min": "9/190",
+      "u_max": "9/55",
+      "theta_min": "109/1900",
+      "theta_max": "191/1100",
+      "theta_min_float": 0.057368421052631575,
+      "theta_max_float": 0.17363636363636364,
+      "or_at_theta_min": "2",
+      "or_at_theta_max": "1/2"
+    },
+    "x1": {
+      "pi": "9/10",
+      "q": "9/10",
+      "u_min": "9/110",
+      "u_max": "9/95",
+      "theta_min": "981/1100",
+      "theta_max": "1719/1900",
+      "theta_min_float": 0.8918181818181818,
+      "theta_max_float": 0.9047368421052632,
+      "or_at_theta_min": "2",
+      "or_at_theta_max": "1/2"
+    }
+  },
+  "attainment": {
+    "x0_lower": {
+      "u": "9/190",
+      "theta": "109/1900",
+      "or": "2",
+      "or_bayes": "2",
+      "cells": {
+        "11": "1/100",
+        "10": "9/100",
+        "01": "9/190",
+        "00": "81/95"
+      }
+    },
+    "x0_upper": {
+      "u": "9/55",
+      "theta": "191/1100",
+      "or": "1/2",
+      "or_bayes": "1/2",
+      "cells": {
+        "11": "1/100",
+        "10": "9/100",
+        "01": "9/55",
+        "00": "81/110"
+      }
+    },
+    "x1_lower": {
+      "u": "9/110",
+      "theta": "981/1100",
+      "or": "2",
+      "or_bayes": "2",
+      "cells": {
+        "11": "81/100",
+        "10": "9/100",
+        "01": "9/110",
+        "00": "1/55"
+      }
+    },
+    "x1_upper": {
+      "u": "9/95",
+      "theta": "1719/1900",
+      "or": "1/2",
+      "or_bayes": "1/2",
+      "cells": {
+        "11": "81/100",
+        "10": "9/100",
+        "01": "9/95",
+        "00": "1/190"
+      }
+    }
+  },
+  "headline": {
+    "marginals": {
+      "pi_bar": "11/30",
+      "q_bar": "83/110"
+    },
+    "sharp": {
+      "min": "21037/62700",
+      "max": "26167/62700",
+      "min_float": 0.335518341307815,
+      "max_float": 0.4173365231259968
+    },
+    "pooled": {
+      "min": "9047/13700",
+      "max": "15853/19300",
+      "min_float": 0.6603649635036496,
+      "max_float": 0.82139896373057
+    },
+    "classification": "invalid",
+    "gap": 0.32484662219583466,
+    "sharp_exceeds_pooled_max": false,
+    "pooled_min_exceeds_sharp_min": true,
+    "disjoint": true
+  },
+  "implied_marginal_or": {
+    "min": "256387/23814",
+    "max": "298966/9963",
+    "min_float": 10.766229948769631,
+    "max_float": 30.00762822443039,
+    "conditional_range": [
+      "1/2",
+      "2"
+    ],
+    "escapes_conditional_range": true
+  },
+  "envelope": {
+    "min": "109/1900",
+    "max": "1719/1900",
+    "min_float": 0.057368421052631575,
+    "max_float": 0.9047368421052632,
+    "sharp_max": "26167/62700",
+    "valid_but_unattained": true
+  },
+  "pooling_scan": [
+    {
+      "lambda": "1",
+      "invalid": 5184,
+      "loose": 0,
+      "exact": 1377,
+      "max_invalid_gap": 0.32
+    },
+    {
+      "lambda": "2",
+      "invalid": 5112,
+      "loose": 720,
+      "exact": 729,
+      "max_invalid_gap": 0.2828643256832374
+    },
+    {
+      "lambda": "3",
+      "invalid": 4892,
+      "loose": 940,
+      "exact": 729,
+      "max_invalid_gap": 0.24789915966386555
+    },
+    {
+      "lambda": "5",
+      "invalid": 4640,
+      "loose": 1192,
+      "exact": 729,
+      "max_invalid_gap": 0.1964466271847465
+    },
+    {
+      "lambda": "10",
+      "invalid": 4380,
+      "loose": 1452,
+      "exact": 729,
+      "max_invalid_gap": 0.1299537863297363
+    },
+    {
+      "lambda": "100",
+      "invalid": 4012,
+      "loose": 1820,
+      "exact": 729,
+      "max_invalid_gap": 0.02058396653597218
+    }
+  ],
+  "pooling_map": {
+    "equal_pi": [
+      {
+        "lambda": "2",
+        "invalid": 0,
+        "loose": 648,
+        "exact": 81,
+        "max_loose": 0.09186602870813397
+      },
+      {
+        "lambda": "3",
+        "invalid": 0,
+        "loose": 648,
+        "exact": 81,
+        "max_loose": 0.12857142857142856
+      },
+      {
+        "lambda": "5",
+        "invalid": 0,
+        "loose": 648,
+        "exact": 81,
+        "max_loose": 0.14906832298136646
+      },
+      {
+        "lambda": "10",
+        "invalid": 0,
+        "loose": 648,
+        "exact": 81,
+        "max_loose": 0.13628476786371524
+      }
+    ],
+    "equal_q_mismatches": {
+      "1": 0,
+      "2": 0,
+      "3": 0,
+      "5": 0,
+      "10": 0,
+      "100": 0
+    }
+  },
+  "lattice": {
+    "toy": {
+      "lambda": "3",
+      "pi": "1/2",
+      "q": "1/2",
+      "d": 8,
+      "points": 5,
+      "admissible": 3,
+      "mismatch": 0,
+      "min_theta": "3/8",
+      "max_theta": "5/8",
+      "bound_lo": "3/8",
+      "bound_hi": "5/8",
+      "attains_both_endpoints": true,
+      "endpoints_on_grid": true
+    },
+    "headline_x0": {
+      "lambda": "2",
+      "pi": "1/10",
+      "q": "1/10",
+      "d": 2090,
+      "points": 1882,
+      "admissible": 244,
+      "mismatch": 0,
+      "min_theta": "109/1900",
+      "max_theta": "191/1100",
+      "bound_lo": "109/1900",
+      "bound_hi": "191/1100",
+      "attains_both_endpoints": true,
+      "endpoints_on_grid": true
+    },
+    "headline_x1": {
+      "lambda": "2",
+      "pi": "9/10",
+      "q": "9/10",
+      "d": 2090,
+      "points": 210,
+      "admissible": 28,
+      "mismatch": 0,
+      "min_theta": "981/1100",
+      "max_theta": "1719/1900",
+      "bound_lo": "981/1100",
+      "bound_hi": "1719/1900",
+      "attains_both_endpoints": true,
+      "endpoints_on_grid": true
+    }
+  },
+  "dominance": {
+    "arm_a": [
+      "1/4",
+      "3/4"
+    ],
+    "arm_b": [
+      "1/4",
+      "1/4"
+    ],
+    "breakdown": "21/5",
+    "breakdown_float": 4.2,
+    "naive_odds_margin": "9",
+    "naive_over_breakdown": "15/7",
+    "holds_at_4": true,
+    "fails_at_5": true,
+    "rational_breakdowns": [
+      {
+        "arm_a": [
+          "1/4",
+          "1/2"
+        ],
+        "arm_b": [
+          "3/4",
+          "1/4"
+        ],
+        "breakdown": "3",
+        "naive_odds_margin": "3"
+      },
+      {
+        "arm_a": [
+          "1/4",
+          "3/4"
+        ],
+        "arm_b": [
+          "1/4",
+          "1/4"
+        ],
+        "breakdown": "21/5",
+        "naive_odds_margin": "9"
+      },
+      {
+        "arm_a": [
+          "1/4",
+          "3/4"
+        ],
+        "arm_b": [
+          "1/2",
+          "1/4"
+        ],
+        "breakdown": "39/7",
+        "naive_odds_margin": "9"
+      },
+      {
+        "arm_a": [
+          "1/4",
+          "3/4"
+        ],
+        "arm_b": [
+          "3/4",
+          "1/4"
+        ],
+        "breakdown": "9",
+        "naive_odds_margin": "9"
+      },
+      {
+        "arm_a": [
+          "1/4",
+          "3/4"
+        ],
+        "arm_b": [
+          "3/4",
+          "1/2"
+        ],
+        "breakdown": "3",
+        "naive_odds_margin": "3"
+      },
+      {
+        "arm_a": [
+          "1/2",
+          "1/2"
+        ],
+        "arm_b": [
+          "1/2",
+          "1/4"
+        ],
+        "breakdown": "3",
+        "naive_odds_margin": "3"
+      },
+      {
+        "arm_a": [
+          "1/2",
+          "3/4"
+        ],
+        "arm_b": [
+          "1/4",
+          "1/4"
+        ],
+        "breakdown": "39/7",
+        "naive_odds_margin": "9"
+      },
+      {
+        "arm_a": [
+          "1/2",
+          "3/4"
+        ],
+        "arm_b": [
+          "1/2",
+          "1/4"
+        ],
+        "breakdown": "9",
+        "naive_odds_margin": "9"
+      },
+      {
+        "arm_a": [
+          "1/2",
+          "3/4"
+        ],
+        "arm_b": [
+          "1/2",
+          "1/2"
+        ],
+        "breakdown": "3",
+        "naive_odds_margin": "3"
+      },
+      {
+        "arm_a": [
+          "1/2",
+          "3/4"
+        ],
+        "arm_b": [
+          "3/4",
+          "1/4"
+        ],
+        "breakdown": "33",
+        "naive_odds_margin": "9"
+      },
+      {
+        "arm_a": [
+          "3/4",
+          "1/2"
+        ],
+        "arm_b": [
+          "1/4",
+          "1/4"
+        ],
+        "breakdown": "3",
+        "naive_odds_margin": "3"
+      },
+      {
+        "arm_a": [
+          "3/4",
+          "3/4"
+        ],
+        "arm_b": [
+          "1/4",
+          "1/4"
+        ],
+        "breakdown": "9",
+        "naive_odds_margin": "9"
+      },
+      {
+        "arm_a": [
+          "3/4",
+          "3/4"
+        ],
+        "arm_b": [
+          "1/4",
+          "1/2"
+        ],
+        "breakdown": "3",
+        "naive_odds_margin": "3"
+      },
+      {
+        "arm_a": [
+          "3/4",
+          "3/4"
+        ],
+        "arm_b": [
+          "1/2",
+          "1/4"
+        ],
+        "breakdown": "33",
+        "naive_odds_margin": "9"
+      }
+    ],
+    "scan": [
+      {
+        "lambda": "2",
+        "naive_pass": 27,
+        "breach": 0
+      },
+      {
+        "lambda": "3",
+        "naive_pass": 9,
+        "breach": 0
+      },
+      {
+        "lambda": "4",
+        "naive_pass": 9,
+        "breach": 0
+      },
+      {
+        "lambda": "5",
+        "naive_pass": 9,
+        "breach": 1
+      },
+      {
+        "lambda": "10",
+        "naive_pass": 0,
+        "breach": 0
+      }
+    ]
+  }
+}
