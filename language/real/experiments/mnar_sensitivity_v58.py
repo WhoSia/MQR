@@ -169,3 +169,103 @@ def implied_marginal_or(strata, rho, lam):
     return a * (1 - pi_bar - w_hi) / (b * w_hi), a * (1 - pi_bar - w_lo) / (b * w_lo)
 
 
+def lattice_check(lam, pi, q, d):
+    """Exhaustive check over u = k/d in [0, 1-pi] (d*(1-pi) must be an integer).
+
+    Verifies at every lattice point that 1/lam <= OR <= lam holds exactly when u lies in
+    [u^-, u^+], and reports the extreme admissible theta values on the lattice.
+    """
+    u_lo, u_hi = missing_bounds(lam, pi, q)
+    top = (1 - pi) * d
+    if top.denominator != 1:
+        raise ValueError("d must make d*(1-pi) an integer")
+    admissible, mismatch = [], 0
+    for k in range(int(top) + 1):
+        u = Fraction(k, d)
+        o = selection_or(pi, q, u)
+        ok = o is not None and 1 / lam <= o <= lam
+        if ok != (u_lo <= u <= u_hi):
+            mismatch += 1
+        if ok:
+            admissible.append(u)
+    lo, hi = theta_bounds(lam, pi, q)
+    return {"d": d, "points": int(top) + 1, "admissible": len(admissible), "mismatch": mismatch,
+            "min_theta": pi * q + min(admissible), "max_theta": pi * q + max(admissible),
+            "bound_lo": lo, "bound_hi": hi,
+            "endpoints_on_grid": u_lo in admissible and u_hi in admissible}
+
+
+def scan_general(lam, rho=SCAN_RHO):
+    """Classify all 9^4 tenth-grid designs (pi_0, q_0, pi_1, q_1) at one Lambda."""
+    counts = {"invalid": 0, "loose": 0, "exact": 0}
+    max_gap = Fraction(0)
+    for p0, q0, p1, q1 in product(GRID, repeat=4):
+        label, gap = classify(((p0, q0), (p1, q1)), rho, lam)
+        counts[label] += 1
+        if label == "invalid" and gap > max_gap:
+            max_gap = gap
+    return {"lambda": str(lam), **counts, "max_invalid_gap": float(max_gap)}
+
+
+def scan_equal_pi(lam, rho=SCAN_RHO):
+    """Pooling map with equal response rates pi_0 = pi_1 (Jensen regime): valid but loose."""
+    counts = {"invalid": 0, "loose": 0, "exact": 0}
+    max_loose = Fraction(0)
+    for pi in GRID:
+        for q0, q1 in product(GRID, repeat=2):
+            label, gap = classify(((pi, q0), (pi, q1)), rho, lam)
+            counts[label] += 1
+            if label == "loose" and gap > max_loose:
+                max_loose = gap
+    return {"lambda": str(lam), **counts, "max_loose": float(max_loose)}
+
+
+def scan_equal_q(lam, rho=SCAN_RHO):
+    """Pooling map with equal complete-case rates q_0 = q_1: the pooled rule is exact."""
+    return sum(classify(((p0, q), (p1, q)), rho, lam)[0] != "exact"
+               for q in GRID for p0, p1 in product(GRID, repeat=2))
+
+
+def dominance_holds(lam, arm_a, arm_b):
+    """Robust dominance: theta_a > theta_b for every pair of admissible laws."""
+    return theta_bounds(lam, *arm_a)[0] > theta_bounds(lam, *arm_b)[1]
+
+
+def naive_odds_margin(q_a, q_b):
+    """Naive dominance threshold: the complete-case odds ratio odds(q_a)/odds(q_b)."""
+    return odds(q_a) / odds(q_b)
+
+
+def dominance_breakdown(arm_a, arm_b):
+    """Exact Lambda* > 1 solving theta_a^-(Lambda) = theta_b^+(Lambda); None if irrational.
+
+    theta_a^- = a + c/(Lambda A1 + q_a) and theta_b^+ = b + Lambda d/(Lambda q_b + B1) with
+    a = pi_a q_a, c = q_a(1-pi_a), A1 = 1-q_a, b = pi_b q_b, d = q_b(1-pi_b), B1 = 1-q_b.
+    Cross-multiplying gives a quadratic in Lambda; only a rational root is returned.
+    """
+    (pa, qa), (pb, qb) = arm_a, arm_b
+    a, c, a1 = pa * qa, qa * (1 - pa), 1 - qa
+    b, d, b1 = pb * qb, qb * (1 - pb), 1 - qb
+    c2 = (a - b) * a1 * qb - d * a1
+    c1 = (a - b) * (a1 * b1 + qa * qb) + c * qb - d * qa
+    c0 = (a - b) * qa * b1 + c * b1
+    roots = []
+    if c2 == 0:
+        if c1 != 0:
+            roots.append(-c0 / c1)
+    else:
+        den = lcm(c2.denominator, lcm(c1.denominator, c0.denominator))
+        a2, bb, cc = int(c2 * den), int(c1 * den), int(c0 * den)
+        disc = bb * bb - 4 * a2 * cc
+        if disc < 0:
+            return None
+        s = isqrt(disc)
+        if s * s != disc:
+            return None
+        roots = [Fraction(-bb + s, 2 * a2), Fraction(-bb - s, 2 * a2)]
+    for r in roots:
+        if r > 1 and theta_bounds(r, pa, qa)[0] == theta_bounds(r, pb, qb)[1]:
+            return r
+    return None
+
+
