@@ -32,6 +32,13 @@ MQR is a long-horizon history-and-philosophy-of-science programme on measurement
 - Before a run meant to confirm something, commit the question, the method and the result that would refute it. Report failed and negative runs next to successful ones.
 - Handing work to another model: in the lab's Notion page, newest at the bottom, write sender, receiver, time, base commit and numbered requests. Re-read the page and fetch before saying what the other side did or did not do.
 
+## Research breadth (owner, 2027-01-02)
+
+Go deep, but rotate topics: every substantive wave declares its lane from the six-lane board in
+[docs/RESEARCH_TOPIC_ROTATION.md](docs/RESEARCH_TOPIC_ROTATION.md) — at most two consecutive deep
+waves per lane, a fresh lane at least every fourth wave, a pre-declared falsifier and a negative
+control per wave. Follow its pivot triggers and anti-local-minimum checklist.
+
 ## Knowledge inbox
 
 Shared research inbox procedure moved verbatim to [docs/agents/knowledge-inbox.md](docs/agents/knowledge-inbox.md) — read it before substantive research.
